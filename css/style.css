@@ -110,10 +110,9 @@ a:hover .link-arrow__txt,
   z-index: 100;
   color: var(--c-white);
   padding: 15.5px 20px;
-  border: 1px solid transparent;
   border-radius: 6px;
   transition-duration: .3s;
-  transition-property: height, border-color, background-color, color;
+  transition-property: height, background-color, color;
   transition-timing-function: cubic-bezier(.215, .61, .355, 1);
 }
 .header__inner { display: flex; align-items: center; justify-content: space-between; }
@@ -132,7 +131,6 @@ a:hover .link-arrow__txt,
 .header.is-scrolled {  /* FVを過ぎたら、白50%のすりガラス */
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   background-color: var(--color-white-50);
-  border-color: var(--color-gray-B3-20);
   color: var(--c-text);
 }
 .header.is-scrolled .gnav__contact a { background: var(--c-green); color: var(--c-white); }
