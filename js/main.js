@@ -9,6 +9,14 @@
     const hero = document.querySelector('.hero');
     const passed = hero ? hero.getBoundingClientRect().bottom <= header.offsetHeight + 20 : true;
     header.classList.toggle('is-scrolled', passed || header.hasAttribute('data-solid'));
+    // ヘッダーの真ん中の高さに暗いセクション（data-header="dark"）があれば、文字を白に
+    const hr = header.getBoundingClientRect();
+    const y = hr.top + hr.height / 2;
+    const onDark = [...document.querySelectorAll('[data-header="dark"]')].some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top <= y && r.bottom >= y;
+    });
+    header.classList.toggle('is-on-dark', onDark);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

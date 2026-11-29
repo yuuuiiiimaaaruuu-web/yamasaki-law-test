@@ -132,6 +132,10 @@ a:hover .link-arrow__txt,
   color: var(--c-text);
 }
 .header.is-scrolled .gnav__contact a { background: var(--c-green); color: var(--c-white); }
+/* 暗いセクション（三つの強み）の上では、文字とロゴを白に切り替える */
+.header.is-scrolled.is-on-dark { color: var(--c-white); }
+.header.is-scrolled.is-on-dark .gnav__contact a { background: var(--c-white); color: var(--c-text); }
+.gnav__contact a { transition: background-color .4s, color .4s; }
 .hamburger { display: none; }
 
 /* ===== Hero ===== */
