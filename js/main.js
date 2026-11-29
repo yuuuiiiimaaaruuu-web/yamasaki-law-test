@@ -5,7 +5,10 @@
 
   // スクロールでヘッダー背景を付ける
   const onScroll = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 80 || header.hasAttribute('data-solid'));
+    // FV（動画）を過ぎたら背景を付ける。下層ページは最初から付ける
+    const hero = document.querySelector('.hero');
+    const passed = hero ? hero.getBoundingClientRect().bottom <= header.offsetHeight + 20 : true;
+    header.classList.toggle('is-scrolled', passed || header.hasAttribute('data-solid'));
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
