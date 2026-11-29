@@ -13,8 +13,6 @@
   --c-green-dark: #0b3a35;
   --c-line: #dadada;         /* line-gray */
   --c-black: #1a1a1a;
-  --color-white-50: rgba(255, 255, 255, .5);
-  --color-gray-B3-20: rgba(179, 179, 179, .2);
   --c-white: #fff;
   --ff-serif: "Zen Old Mincho", "Yu Mincho", serif;
   --ff-gothic: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
@@ -104,18 +102,16 @@ a:hover .link-arrow__txt,
 
 /* ===== Header ===== */
 .header {
-  /* 画面の上から20px、左右中央に浮かぶヘッダー */
-  position: fixed; top: 20px; left: 0; right: 0; margin-inline: auto;
-  width: calc(100% - 4rem); max-width: 1400px;
+  position: fixed; inset: 0 0 auto 0;
   z-index: 100;
   color: var(--c-white);
-  padding: 15.5px 20px;
-  border-radius: 6px;
-  transition-duration: .3s;
-  transition-property: height, background-color, color;
-  transition-timing-function: cubic-bezier(.215, .61, .355, 1);
+  transition: background-color .4s, color .4s, box-shadow .4s;
 }
-.header__inner { display: flex; align-items: center; justify-content: space-between; }
+.header__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 84px;
+  padding-inline: 48px 56px;
+}
 .header__logo { display: block; position: relative; z-index: 2; line-height: 0; }
 .logo { display: block; height: auto; }
 .header__logo .logo { width: 248px; }  /* ロゴの色は文字色（currentColor）に連動：最初は白 */
@@ -128,13 +124,11 @@ a:hover .link-arrow__txt,
   background: var(--c-white); color: var(--c-text);
   border-radius: 2px;
 }
-.header.is-scrolled {  /* FVを過ぎたら、白50%のすりガラス */
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  background-color: var(--color-white-50);
+.header.is-scrolled {
+  background: var(--c-bg);
   color: var(--c-text);
 }
 .header.is-scrolled .gnav__contact a { background: var(--c-green); color: var(--c-white); }
-.gnav__contact a { transition: background-color .4s, color .4s; }
 .hamburger { display: none; }
 
 /* ===== Hero ===== */
@@ -430,6 +424,7 @@ a:hover .link-arrow__txt,
    ========================================================= */
 @media (max-width: 1200px) {
   :root { --gutter: 48px; }
+  .header__inner { padding-inline: 32px; }
   .gnav__list { gap: 24px; }
   .hero__content { left: 48px; }
   .hero__title { font-size: 54px; }
@@ -457,7 +452,7 @@ a:hover .link-arrow__txt,
   .sec-head { margin-bottom: 40px; }
 
   /* Header / メニュー */
-  .header { padding: 10px 8px 10px 16px; }
+  .header__inner { height: 64px; padding-inline: 20px 16px; }
   .header__logo .logo { width: 196px; }
   .hamburger { display: block; position: relative; z-index: 2; width: 40px; height: 40px; }
   .hamburger span { position: absolute; left: 6px; width: 28px; height: 1px; background: currentColor; transition: transform .3s, top .3s; }
@@ -472,7 +467,7 @@ a:hover .link-arrow__txt,
     opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s;
   }
   .is-menu-open .gnav { opacity: 1; visibility: visible; }
-  .is-menu-open .header { color: var(--c-text); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .is-menu-open .header { color: var(--c-text); }
   .gnav__list { flex-direction: column; align-items: stretch; gap: 0; }
   .gnav__list li { border-bottom: 1px solid var(--c-line); }
   .gnav__list a { display: block; padding: 18px 0; font-size: 16px; }
@@ -572,7 +567,7 @@ a:hover .link-arrow__txt,
 /* =========================================================
    下層ページ：お問い合わせ
    ========================================================= */
-.page { padding-top: 104px; }  /* ヘッダーの上の20px＋高さ84px */
+.page { padding-top: 84px; }
 .page-head {
   max-width: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto;
@@ -645,7 +640,7 @@ a:hover .link-arrow__txt,
 .done__title { text-align: center; font-family: var(--ff-serif); font-size: 28px; letter-spacing: .06em; margin-bottom: 32px; }
 
 @media (max-width: 767px) {
-  .page { padding-top: 84px; }
+  .page { padding-top: 64px; }
   .page-head { padding: 24px var(--gutter) 40px; }
   .breadcrumb ol { font-size: 12px; gap: 0 12px; }
   .breadcrumb li + li::before { margin-right: 12px; }
