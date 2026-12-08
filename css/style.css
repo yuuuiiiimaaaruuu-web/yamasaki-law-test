@@ -745,20 +745,20 @@ a:hover .link-arrow__txt,
 .ab-greeting__text p + p { margin-top: 8px; }
 
 .ab-career {
-  margin-top: 80px; padding: 40px 56px 40px 80px;
-  display: grid; grid-template-columns: 120px minmax(0, 1fr);
-  background: var(--c-beige); border-radius: 6px;
+  margin-top: 80px; padding: 56px 40px 56px 84px;
+  display: grid; grid-template-columns: 126px minmax(0, 1fr);
+  background: #f3f1ef; border: 1px solid var(--c-line-gray, #dadada); border-radius: 6px;
 }
-.ab-career__label { font-size: 15px; font-weight: 400; line-height: 1.6; }
+.ab-career__label { font-size: 15px; font-weight: 400; line-height: 1.7; font-family: var(--ff-serif); }
 .ab-career__row {
-  display: grid; grid-template-columns: 104px minmax(0, 1fr);
-  padding: 9px 0; border-bottom: 1px solid var(--c-line);
+  display: grid; grid-template-columns: 110px minmax(0, 1fr);
   font-size: 14px; line-height: 1.7;
 }
-.ab-career__row:first-child { padding-top: 0; }
-.ab-career__row:last-child { padding-bottom: 0; border-bottom: 0; }
+.ab-career__list { margin: 0; }
+.ab-career__row + .ab-career__row { margin-top: 16px; }
 .ab-career__row dd { margin: 0; }
 .ab-career__row dd span { display: block; }
+.ab-career__row dd span + span { margin-top: 16px; }
 
 /* 基本姿勢 */
 .ab-principle { padding: 48px 0; border-top: 1px solid var(--c-line); }
@@ -781,7 +781,7 @@ a:hover .link-arrow__txt,
 /* 事務所概要 */
 .ab-outline { padding-top: 40px; padding-bottom: 128px; }
 .ab-outline-table { margin: 0; }
-.ab-outline-table__row { display: grid; grid-template-columns: 180px minmax(0, 1fr); }
+.ab-outline-table__row { display: grid; grid-template-columns: 126px minmax(0, 1fr); }
 .ab-outline-table dt, .ab-outline-table dd { margin: 0; padding: 32px 0; font-size: 14px; line-height: 1.7; letter-spacing: .03em; }
 .ab-outline-table dt { font-weight: 500; border-bottom: 1px solid var(--c-line-strong); }
 .ab-outline-table dd { border-bottom: 1px solid var(--c-line); }
@@ -799,8 +799,8 @@ a:hover .link-arrow__txt,
   .ab-greeting__body { margin-top: 48px; }
   .ab-profile { width: 200px; }
   .ab-profile__name { font-size: 22px; }
-  .ab-career { padding: 32px 32px 32px 40px; grid-template-columns: 88px minmax(0, 1fr); }
-  .ab-career__row { grid-template-columns: 88px minmax(0, 1fr); }
+  .ab-career { padding: 48px 32px 48px 48px; grid-template-columns: 112px minmax(0, 1fr); }
+  .ab-career__row { grid-template-columns: 96px minmax(0, 1fr); }
   .ab-principle__title { font-size: 21px; }
   .ab-band { margin-top: 112px; }
   .ab-outline { padding-bottom: 96px; }
@@ -858,7 +858,7 @@ a:hover .link-arrow__txt,
 .sv-detail { padding-top: 128px; padding-bottom: 0; }
 .sv-card {
   max-width: 966px; margin-inline: auto; padding: 80px 40px 96px;
-  background: var(--c-bg); box-shadow: 0 0 48px rgba(26, 26, 26, .07);
+  background: var(--c-bg); box-shadow: inset 0 0 50px rgba(0, 0, 0, .07);
 }
 .sv-card__title { text-align: center; font-family: var(--ff-serif); font-weight: 400; font-size: 32px; line-height: 1.5; letter-spacing: .08em; }
 .sv-card__body { max-width: 626px; margin: 72px auto 0; }
