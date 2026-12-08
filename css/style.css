@@ -903,6 +903,9 @@ a:hover .link-arrow__txt,
   .sv-group__list li::before { left: -16px; top: .7em; }
   .sv-group__more { padding-left: 20px; font-size: 12px; }
   .page-sv .contact-sec { padding-top: 72px; padding-bottom: 80px; }
+}
+
+/* =========================================================
    下層ページ：業務詳細（国際取引 ほか）
    ========================================================= */
 /* 日本語の改行：文節で改行（Chrome 119+）／最終行に1〜2文字だけ残るのを抑える */
