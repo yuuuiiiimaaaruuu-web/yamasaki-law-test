@@ -690,3 +690,159 @@ a:hover .link-arrow__txt,
   .arrow { width: 40px; height: 20px; }
   .arrow::before { background-size: 12px 7px; }
 }
+
+/* =========================================================
+   下層ページ：事務所案内
+   ========================================================= */
+.page-about { --c-beige: #f1efe8; --c-line-strong: #a9a9a9; }
+
+/* ページ見出し：右に写真 */
+.page-about .page-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); column-gap: 48px;
+  padding-bottom: 40px;
+}
+.page-about .page-head__text { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
+.page-about .page-head__titlebox { align-self: center; }
+.page-about .page-head__title { margin-top: 0; }
+.page-head__img img { width: 100%; aspect-ratio: 958 / 614; object-fit: cover; }
+.ab-anchors { display: flex; flex-wrap: wrap; gap: 16px 40px; }
+.ab-anchors a { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; line-height: 1.4; }
+.ab-anchors__icon {
+  position: relative; width: 24px; height: 24px; border-radius: 50%; background: var(--c-footer);
+}
+.ab-anchors__icon::before {
+  content: ""; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1.5v7M2 5.8l3 3 3-3' fill='none' stroke='%231a1a1a' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat center / 10px 10px;
+}
+.ab-anchors a:hover .ab-anchors__icon::before { animation: arrowFlowDown .5s cubic-bezier(.5,0,.3,1); }
+@keyframes arrowFlowDown {
+  0%   { transform: translateY(0); }
+  45%  { transform: translateY(110%); }
+  46%  { transform: translateY(-110%); }
+  100% { transform: translateY(0); }
+}
+.ab-anchors__icon { overflow: hidden; }
+
+/* セクション共通：左に見出し、右に本文 */
+.ab-sec {
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto; padding: 128px var(--gutter) 0;
+  scroll-margin-top: 84px;
+}
+.ab-split { display: grid; grid-template-columns: 360px minmax(0, 1fr); column-gap: 60px; }
+.page-about .sec-label__en { font-size: 15px; }
+.page-about .sec-label__ja { font-size: 38px; }
+
+/* 弁護士あいさつ */
+.ab-greeting__body { margin-top: 64px; }
+.ab-profile { width: 277px; }
+.ab-profile img { width: 100%; aspect-ratio: 556 / 742; object-fit: cover; }
+.ab-profile figcaption { display: grid; justify-items: center; margin-top: 28px; text-align: center; }
+.ab-profile__role { font-size: 13px; line-height: 1.6; }
+.ab-profile__name { margin-top: 6px; font-size: 28px; line-height: 1.4; letter-spacing: .04em; }
+.ab-profile__en { margin-top: 8px; font-family: var(--ff-en); font-size: 14px; letter-spacing: .12em; line-height: 1.4; }
+.ab-greeting__text { font-size: 16px; line-height: 2; letter-spacing: .03em; padding-top: 12px; }
+.ab-greeting__text p + p { margin-top: 8px; }
+
+.ab-career {
+  margin-top: 80px; padding: 40px 56px 40px 80px;
+  display: grid; grid-template-columns: 120px minmax(0, 1fr);
+  background: var(--c-beige); border-radius: 6px;
+}
+.ab-career__label { font-size: 15px; font-weight: 400; line-height: 1.6; }
+.ab-career__row {
+  display: grid; grid-template-columns: 104px minmax(0, 1fr);
+  padding: 9px 0; border-bottom: 1px solid var(--c-line);
+  font-size: 14px; line-height: 1.7;
+}
+.ab-career__row:first-child { padding-top: 0; }
+.ab-career__row:last-child { padding-bottom: 0; border-bottom: 0; }
+.ab-career__row dd { margin: 0; }
+.ab-career__row dd span { display: block; }
+
+/* 基本姿勢 */
+.ab-principle { padding: 48px 0; border-top: 1px solid var(--c-line); }
+.ab-principle:first-child { padding-top: 56px; }
+.ab-principle:last-child { border-bottom: 1px solid var(--c-line); }
+.ab-principle__title { font-family: var(--ff-serif); font-weight: 400; font-size: 24px; line-height: 1.6; letter-spacing: .02em; }
+.ab-principle__en { margin-top: 6px; font-family: var(--ff-en); font-size: 12px; line-height: 1.6; letter-spacing: .06em; color: var(--c-gray); }
+.ab-principle__body { margin-top: 28px; font-size: 15px; line-height: 1.8; letter-spacing: .03em; }
+
+/* 写真（左端まで広げる） */
+.ab-band {
+  display: grid; grid-template-columns: 61% 17.85%; column-gap: 2.8%; align-items: start;
+  max-width: 1600px; margin-top: 144px;
+}
+.ab-band img { width: 100%; object-fit: cover; }
+.ab-band__wide img { aspect-ratio: 1756 / 872; }
+.ab-band__doc { margin-top: 15.9vw; }
+.ab-band__doc img { aspect-ratio: 514 / 764; }
+
+/* 事務所概要 */
+.ab-outline { padding-top: 40px; padding-bottom: 128px; }
+.ab-outline-table { margin: 0; }
+.ab-outline-table__row { display: grid; grid-template-columns: 180px minmax(0, 1fr); }
+.ab-outline-table dt, .ab-outline-table dd { margin: 0; padding: 32px 0; font-size: 14px; line-height: 1.7; letter-spacing: .03em; }
+.ab-outline-table dt { font-weight: 500; border-bottom: 1px solid var(--c-line-strong); }
+.ab-outline-table dd { border-bottom: 1px solid var(--c-line); }
+.ab-outline-table__row:first-child dt, .ab-outline-table__row:first-child dd { padding-top: 0; }
+
+.page-about .contact-sec { padding-bottom: 130px; }
+
+/* Tablet */
+@media (max-width: 1200px) {
+  .page-about .page-head { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: 32px; }
+  .page-about .page-head__title { font-size: 52px; }
+  .ab-sec { padding-top: 96px; }
+  .ab-split { grid-template-columns: 240px minmax(0, 1fr); column-gap: 40px; }
+  .page-about .sec-label__ja { font-size: 32px; }
+  .ab-greeting__body { margin-top: 48px; }
+  .ab-profile { width: 200px; }
+  .ab-profile__name { font-size: 22px; }
+  .ab-career { padding: 32px 32px 32px 40px; grid-template-columns: 88px minmax(0, 1fr); }
+  .ab-career__row { grid-template-columns: 88px minmax(0, 1fr); }
+  .ab-principle__title { font-size: 21px; }
+  .ab-band { margin-top: 112px; }
+  .ab-outline { padding-bottom: 96px; }
+  .ab-outline-table__row { grid-template-columns: 140px minmax(0, 1fr); }
+}
+
+/* SP */
+@media (max-width: 767px) {
+  .page-about .page-head { grid-template-columns: minmax(0, 1fr); row-gap: 28px; padding-bottom: 32px; }
+  .page-about .page-head__text { grid-template-rows: auto auto auto; row-gap: 28px; }
+  .page-about .page-head__titlebox { align-self: start; }
+  .page-about .page-head__title { font-size: 40px; margin-top: 12px; }
+  .page-head__img { order: 2; margin-inline: calc(var(--gutter) * -1); }
+  .ab-anchors { gap: 12px 24px; }
+
+  .ab-sec { padding-top: 72px; scroll-margin-top: 64px; }
+  .ab-split { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .page-about .sec-label__ja { font-size: 28px; }
+  .page-about .sec-label__en { font-size: 13px; }
+
+  .ab-greeting__body { margin-top: 32px; row-gap: 32px; }
+  .ab-profile { width: min(240px, 66%); }
+  .ab-profile figcaption { margin-top: 20px; }
+  .ab-profile__name { font-size: 24px; }
+  .ab-greeting__text { font-size: 15px; line-height: 1.95; padding-top: 0; }
+  .ab-career { margin-top: 48px; padding: 28px 24px; grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .ab-career__row { grid-template-columns: 76px minmax(0, 1fr); font-size: 13px; }
+
+  .ab-principle { padding: 32px 0; }
+  .ab-principle:first-child { padding-top: 32px; }
+  .ab-principle__title { font-size: 19px; }
+  .ab-principle__body { margin-top: 20px; font-size: 14px; line-height: 1.9; }
+
+  .ab-band { grid-template-columns: minmax(0, 1fr); margin-top: 72px; }
+  .ab-band__wide img { aspect-ratio: 4 / 3; }
+  .ab-band__doc { width: 52%; margin: 20px var(--gutter) 0 auto; }
+
+  .ab-outline { padding-top: 56px; padding-bottom: 72px; }
+  .ab-outline-table__row { grid-template-columns: minmax(0, 1fr); }
+  .ab-outline-table dt { padding: 20px 0 2px; border-bottom: 0; font-size: 12px; color: var(--c-gray); }
+  .ab-outline-table dd { padding: 0 0 20px; }
+  .ab-outline-table__row:first-child dt, .ab-outline-table__row:first-child dd { padding-top: 0; }
+  .ab-outline-table__row:first-child dt { padding-bottom: 2px; }
+  .page-about .contact-sec { padding-bottom: 80px; }
+}
