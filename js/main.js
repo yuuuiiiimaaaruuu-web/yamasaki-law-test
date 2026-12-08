@@ -149,3 +149,48 @@
     });
   });
 })();
+
+/* ===== コラム一覧：カテゴリーで絞り込み（?cat=xxx） ===== */
+(() => {
+  const list = document.querySelector('.col-list');
+  if (!list) return;
+  const cat = new URLSearchParams(location.search).get('cat') || 'all';
+  document.querySelectorAll('.col-cat a').forEach((a) => {
+    const on = a.dataset.cat === cat;
+    a.classList.toggle('is-current', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  if (cat === 'all') return;
+  let shown = 0;
+  list.querySelectorAll('.col-item').forEach((li) => {
+    const hit = li.dataset.cat === cat;
+    li.hidden = !hit;
+    if (hit) shown++;
+  });
+  document.querySelector('.col-list__empty').hidden = shown > 0;
+  const pager = document.querySelector('.pager');
+  if (pager) pager.hidden = true;  // 静的なダミーのため、絞り込み時はページ送りを隠す
+})();
+
+/* ===== コラム記事：本文の h2 から目次を自動生成 ===== */
+(() => {
+  const toc = document.querySelector('.toc');
+  const body = document.querySelector('.post-body');
+  if (!toc || !body) return;
+  const heads = body.querySelectorAll('h2');
+  if (!heads.length) return;
+  const ol = toc.querySelector('.toc__list');
+  heads.forEach((h, i) => {
+    if (!h.id) h.id = 'sec-' + (i + 1);
+    const li = document.createElement('li');
+    const num = document.createElement('span');
+    num.className = 'toc__num';
+    num.textContent = String(i + 1).padStart(2, '0');
+    const a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    li.append(num, a);
+    ol.append(li);
+  });
+  toc.hidden = false;
+})();
