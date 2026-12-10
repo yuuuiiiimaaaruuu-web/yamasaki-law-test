@@ -1,6 +1,6 @@
 /* 本文の太さ・色の比較用（テスト専用）。確定後に削除する */
 (function () {
-  var types = [['r', 'R #1a1a1a'], ['l', 'L #1a1a1a'], ['l444', 'L #444'], ['el444', 'EL #444']];
+  var types = [['r', 'R #1a1a1a'], ['r444', 'R #444'], ['l', 'L #1a1a1a'], ['l444', 'L #444'], ['el444', 'EL #444']];
   var q = new URLSearchParams(location.search).get('type');
   var cur = q || (function () { try { return sessionStorage.getItem('type'); } catch (e) { return null; } })() || 'r';
   function apply(t) {

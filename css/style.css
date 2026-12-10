@@ -1235,6 +1235,7 @@ a.tag:hover { background: #f1efe8; }
    本文の太さ・色の比較用（テスト専用。確定後に削除）
    ?type=r | l | l444 | el444 ／ 画面左下のボタンでも切り替え
    ========================================================= */
+html[data-type="r444"]  { --w-body: 400; --w-mid: 500; --c-body: #444; --ls-body: .03em; }
 html[data-type="l"]     { --w-body: 300; --w-mid: 300; --c-body: #1a1a1a; --ls-body: 0; }
 html[data-type="l444"]  { --w-body: 300; --w-mid: 300; --c-body: #444; --ls-body: .03em; }
 html[data-type="el444"] { --w-body: 200; --w-mid: 200; --c-body: #444; --ls-body: .03em; }
