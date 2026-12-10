@@ -123,7 +123,7 @@ a:hover .link-arrow__txt,
 .gnav__contact a {
   display: inline-block; min-width: 170px; text-align: center;
   padding: 8px 24px;
-  background: var(--c-white); color: var(--c-text);
+  background: var(--c-green); color: var(--c-white);
   border-radius: 2px;
 }
 .header.is-scrolled {
@@ -160,14 +160,14 @@ a:hover .link-arrow__txt,
 }
 .hero__title { line-height: 0; margin-bottom: 40px; }
 .hero__title img {  /* タイトルはSVG（白）＋ドロップシャドウ */
-  display: block; width: 443px; height: auto;
+  display: block; width: 400px; height: auto;
   filter: drop-shadow(0 2px 12px rgba(0,0,0,.28));
 }
 .hero__tags { display: flex; gap: 20px; }
 .hero__tags a {
   display: inline-block; min-width: 104px; text-align: center;
   padding: 10px 26px;
-  border: 1px solid rgba(255,255,255,.75);
+  border: 1px solid rgba(255,255,255,.5);
   background: rgba(68,68,68,.16);
   -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
   font-size: 24px; letter-spacing: 0; line-height: 1.4;
@@ -436,7 +436,7 @@ a:hover .link-arrow__txt,
   .gnav__list a { font-size: 13px; white-space: nowrap; letter-spacing: .03em; }
   .gnav__contact a { min-width: 0; padding: 8px 16px; white-space: nowrap; }
   .hero__content { left: 48px; right: 48px; }
-  .hero__title img { width: 374px; }
+  .hero__title img { width: 340px; }
   .hero__tags a { font-size: 20px; padding: 9px 28px; }
   .about__inner { padding-inline: var(--gutter); }
   .about__lead { font-size: 34px; }
@@ -488,7 +488,7 @@ a:hover .link-arrow__txt,
   .hero__content { left: 24px; right: 24px; bottom: 56px; }
   .hero__en { position: static; text-align: left; font-size: 13px; line-height: 1.75; margin-bottom: 12px; }
   .hero__title { margin-bottom: 24px; }
-  .hero__title img { width: 252px; }
+  .hero__title img { width: 228px; }
   .hero__tags { gap: 8px; flex-wrap: wrap; }
   .hero__tags a { min-width: 0; font-size: 15px; padding: 7px 14px; }
   .hero__overlay {
