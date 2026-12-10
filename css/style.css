@@ -1230,3 +1230,152 @@ a.tag:hover { background: #f1efe8; }
 
 /* TOP 取扱業務：タイトル横の矢印は正方形にする */
 .service-card__head .arrow, .service-row__head .arrow { width: 24px; }
+
+/* =========================================================
+   下層ページ：相続・事業承継
+   ========================================================= */
+/* アンカー */
+.inh-anchors { display: flex; justify-content: center; gap: 16px; padding: 20px var(--gutter) 0; }
+.inh-anchors a {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 392px; max-width: 100%; height: 58px; padding: 0 24px;
+  background: #f1efe8; font-size: 15px; font-weight: 350; line-height: 1.4;
+}
+.inh-anchors__icon { position: relative; flex: none; width: 24px; height: 24px; overflow: hidden; }
+.inh-anchors__icon::before {
+  content: ""; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1.5v7M2 5.8l3 3 3-3' fill='none' stroke='%23444' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat center / 12px 12px;
+}
+.inh-anchors a:hover .inh-anchors__icon::before { animation: arrowFlowDown .5s cubic-bezier(.5,0,.3,1); }
+
+/* リード（相続／事業承継） */
+.inh-lead { padding: 88px 0 120px; scroll-margin-top: 84px; }
+.inh-lead--succession { padding-top: 96px; }
+.inh-lead .dtl-lead__text { line-height: 2; }
+.inh-label {
+  display: inline-block; min-width: 106px; margin-bottom: 24px; padding: 5px 20px;
+  background: var(--c-green); color: var(--c-white);
+  font-family: var(--ff-serif); font-size: 16px; line-height: 1.6; letter-spacing: .08em; text-align: center;
+}
+
+/* このような時ご相談ください */
+.inh-consult { padding-bottom: 120px; }
+.inh-consult__box { max-width: 1200px; margin-inline: auto; padding: 54px 64px 64px; background: var(--c-white); border-radius: 8px; }
+.inh-consult__head { position: relative; }
+.inh-consult__head::before { content: ""; position: absolute; left: -64px; top: 0; bottom: 0; width: 8px; background: var(--c-green); }
+.inh-consult__en { font-family: var(--ff-en); font-size: 20px; letter-spacing: .08em; line-height: 1.4; }
+.inh-consult__ja { font-family: var(--ff-serif); font-weight: 400; font-size: 32px; letter-spacing: .14em; line-height: 1.4; margin-top: 6px; }
+.inh-consult__list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 48px; margin-top: 48px; }
+.inh-consult__list li {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 0 16px; border-bottom: 1px dashed #c9c9c9;
+  font-size: 18px; line-height: 1.6;
+}
+.inh-consult__list li::before {
+  content: ""; flex: none; width: 24px; height: 24px;
+  background: var(--c-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat center / 14px 11px;
+}
+
+/* 対応内容 */
+.inh-handle { padding: 96px 0 120px; background: var(--c-footer); }
+.inh-handle__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1200px; margin: 64px auto 0; }
+.inh-hcard { background: var(--c-white); border-radius: 8px; overflow: hidden; }
+.inh-hcard__head {
+  padding: 20px; background: var(--c-green); color: var(--c-white); text-align: center;
+  font-family: var(--ff-serif); font-weight: 400; font-size: 24px; line-height: 1.5; letter-spacing: .1em;
+}
+.inh-hcard--blue .inh-hcard__head { background: #073e6b; }
+.inh-hcard__body { padding: 48px 64px 56px; }
+.inh-hcard__group + .inh-hcard__group { margin-top: 44px; }
+.inh-hcard__ttl { margin: 0; font-family: var(--ff-serif); font-weight: 400; font-size: 22px; line-height: 1.6; letter-spacing: .06em; }
+.inh-hcard__list { margin-top: 12px; }
+.inh-hcard__list li { position: relative; padding-left: 16px; margin-top: 6px; font-size: 15px; line-height: 1.8; }
+.inh-hcard__list li::before { content: ""; position: absolute; left: 0; top: .82em; width: 6px; height: 6px; background: var(--c-green); }
+.inh-hcard--blue .inh-hcard__list li::before { background: #4a78a8; }
+
+/* 解決事例 */
+.inh-case { padding: 120px 0; }
+.inh-case__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; }
+.inh-case__head .dtl-ttl { position: sticky; top: 104px; }
+.inh-case__card { padding: 48px 56px 56px; background: var(--c-white); border-radius: 8px; }
+.inh-case__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; }
+.inh-tag { padding: 2px 12px; border: 1px solid var(--c-green); color: var(--c-green); font-size: 14px; line-height: 1.6; }
+.inh-case__title { margin-top: 12px; font-family: var(--ff-serif); font-weight: 400; font-size: 24px; line-height: 1.6; letter-spacing: .06em; }
+.inh-case__text { margin-top: 28px; font-size: 14px; line-height: 2.1; }
+.inh-case__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.inh-case__lbl { padding: 6px 16px; background: var(--c-green); color: var(--c-white); font-size: 15px; line-height: 1.6; }
+.inh-case__lbl--gold { background: #bd9a12; }
+.inh-case__body { padding: 20px 16px 0; font-size: 15px; line-height: 1.9; }
+
+/* FAQ */
+.inh-faq { padding: 120px 0 160px; }
+.inh-faq__list { max-width: 1200px; margin: 72px auto 0; border-bottom: 1px solid var(--c-line); }
+.inh-faq__item { border-top: 1px solid var(--c-line); }
+.inh-faq__item summary {
+  display: flex; align-items: center; gap: 24px; padding: 32px 0; cursor: pointer; list-style: none;
+}
+.inh-faq__item summary::-webkit-details-marker { display: none; }
+.inh-faq__item summary::after {
+  content: ""; flex: none; width: 20px; height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2v16M2 10h16' fill='none' stroke='%2310584c' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center / 20px 20px;
+}
+.inh-faq__item[open] summary::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 10h16' fill='none' stroke='%2310584c' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+.inh-faq__q {
+  flex: none; width: 36px; height: 36px; display: grid; place-items: center;
+  background: var(--c-green); color: var(--c-white); border-radius: 2px;
+  font-family: var(--ff-serif); font-size: 18px; line-height: 1;
+}
+.inh-faq__text { flex: 1; font-size: 16px; line-height: 1.7; }
+.inh-faq__a { padding: 0 0 32px 60px; font-size: 15px; line-height: 2; }
+
+/* 区切り線 */
+.inh-divider { margin: 0; border: 0; border-top: 1px solid var(--c-line); }
+
+/* 対応できること：M&Aボタン */
+.help-card__more { display: flex; justify-content: flex-end; margin-top: 24px; }
+.help-card__btn {
+  display: inline-flex; align-items: center; gap: 16px; padding: 10px 24px;
+  background: var(--c-green); color: var(--c-white); border-radius: 2px; font-size: 14px; line-height: 1.5;
+}
+.help-card__btn .arrow { width: 16px; height: 10px; background: none; }
+.help-card__btn .arrow::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M0 4h13M9.5.5 13 4 9.5 7.5' fill='none' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E"); }
+.page-inheritance .bg-light { padding-top: 120px; }
+
+@media (max-width: 1200px) {
+  .inh-case__inner { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .inh-case__head .dtl-ttl { position: static; }
+}
+@media (max-width: 767px) {
+  .inh-anchors { flex-direction: column; gap: 12px; padding-top: 16px; }
+  .inh-anchors a { width: 100%; }
+  .inh-lead { padding: 64px 0 80px; }
+  .inh-lead--succession { padding-top: 64px; }
+  .inh-lead .dtl-lead__text { line-height: 1.9; }
+  .inh-consult { padding-bottom: 80px; }
+  .inh-consult__box { padding: 32px 24px 40px; }
+  .inh-consult__head::before { left: -24px; width: 6px; }
+  .inh-consult__en { font-size: 15px; }
+  .inh-consult__ja { font-size: 19px; letter-spacing: .06em; }
+  .inh-consult__list { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; margin-top: 28px; }
+  .inh-consult__list li { font-size: 15px; padding: 14px 0 12px; }
+  .inh-handle { padding: 64px 0 80px; }
+  .inh-handle__grid { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
+  .inh-hcard__head { font-size: 20px; padding: 16px; }
+  .inh-hcard__body { padding: 32px 24px 36px; }
+  .inh-hcard__ttl { font-size: 18px; }
+  .inh-case { padding: 72px 0; }
+  .inh-case__card { padding: 32px 24px 36px; }
+  .inh-case__title { font-size: 18px; }
+  .inh-case__cols { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
+  .inh-faq { padding: 72px 0 80px; }
+  .inh-faq__list { margin-top: 40px; }
+  .inh-faq__item summary { gap: 14px; padding: 22px 0; }
+  .inh-faq__q { width: 30px; height: 30px; font-size: 15px; }
+  .inh-faq__text { font-size: 14px; }
+  .inh-faq__a { padding: 0 0 22px 44px; font-size: 14px; }
+  .help-card__more { margin-top: 20px; }
+  .help-card__btn { padding: 9px 20px; }
+  .page-inheritance .bg-light { padding-top: 72px; }
+}
