@@ -190,7 +190,7 @@ a:hover .link-arrow__txt,
 }
 /* 本文は右寄せ（1440px幅で左端620px／幅660px） */
 .about__body { width: min(660px, 100%); margin: 64px 0 0 auto; }
-.about__text { font-size: 15px; line-height: 2.3; letter-spacing: .04em; color: var(--c-sub); }
+.about__text { font-size: 15px; line-height: 2.3; letter-spacing: .04em; color: var(--c-text); }
 .about__body .link-arrow { display: flex; width: fit-content; margin: 48px 0 0 auto; font-size: 15px; }
 
 
@@ -352,7 +352,7 @@ a:hover .link-arrow__txt,
 }
 .voice .sec-label__en { font-size: 15px; letter-spacing: .08em; }
 .voice .sec-label__ja { font-size: 38px; margin-top: 10px; }
-.voice__text { font-size: 15px; line-height: 1.75; letter-spacing: .04em; color: #333; margin: 64px 0 56px; }
+.voice__text { font-size: 15px; line-height: 1.75; letter-spacing: .04em; color: var(--c-text); margin: 64px 0 56px; }
 .voice .link-arrow { font-size: 15px; gap: 18px; }
 .voice__img { aspect-ratio: 1754 / 976; border-radius: 4px 0 0 4px; }
 
@@ -1378,4 +1378,37 @@ a.tag:hover { background: #f1efe8; }
   .help-card__more { margin-top: 20px; }
   .help-card__btn { padding: 9px 20px; }
   .page-inheritance .bg-light { padding-top: 72px; }
+}
+
+/* =========================================================
+   弁護士あいさつ：幅ごとのレイアウト
+   1240px〜：写真／本文／経歴の3列　　〜1239px：写真｜本文＋経歴（横）　　〜900px：縦並び
+   ========================================================= */
+@media (min-width: 1240px) {
+  .ab-greeting__body {
+    display: grid; grid-template-columns: 277px minmax(0, 420px) 277px;
+    justify-content: space-between; column-gap: 24px;
+    padding-left: clamp(40px, calc(40px + (100vw - 1240px) * .2), 80px);
+  }
+  .ab-greeting__main { display: contents; }
+  .ab-greeting__text { font-size: 15px; }
+  .ab-greeting__text p + p { margin-top: 28px; }
+  .ab-career {
+    align-self: start; margin-top: 0; padding: 40px 24px 40px 32px;
+    grid-template-columns: minmax(0, 1fr); row-gap: 20px;
+    font-size: 12px; line-height: 1.8;
+  }
+  .ab-career__label { font-size: 14px; }
+  .ab-career__row { grid-template-columns: 56px minmax(0, 1fr); font-size: 12px; letter-spacing: .01em; }
+  .ab-career__row dt, .ab-career__row dd { font-size: 12px; }
+  .ab-career__row + .ab-career__row { margin-top: 0; }
+  .ab-career__row dd span + span { margin-top: 0; }
+}
+@media (max-width: 900px) {
+  .ab-greeting__body { grid-template-columns: minmax(0, 1fr); row-gap: 32px; margin-top: 40px; }
+  .ab-profile { width: min(240px, 66%); }
+  .ab-profile figcaption { margin-top: 20px; }
+  .ab-profile__name { font-size: 24px; }
+  .ab-greeting__text { font-size: 15px; line-height: 1.95; padding-top: 0; }
+  .ab-career { margin-top: 48px; padding: 32px 28px; grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
 }
