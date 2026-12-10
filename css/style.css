@@ -112,7 +112,7 @@ a:hover .link-arrow__txt,
 .header__inner {
   display: flex; align-items: center; justify-content: space-between;
   height: 84px;
-  padding-inline: 48px 56px;
+  padding-inline: 40px;
 }
 .header__logo { display: block; position: relative; z-index: 2; line-height: 0; }
 .logo { display: block; height: auto; }
@@ -153,24 +153,27 @@ a:hover .link-arrow__txt,
               linear-gradient(90deg, rgba(20,30,40,.35) 0%, rgba(20,30,40,.1) 45%, rgba(20,30,40,0) 70%),
               linear-gradient(0deg, rgba(20,30,40,.25) 0%, rgba(20,30,40,0) 40%);
 }
-.hero__content { position: absolute; left: 80px; bottom: 100px; }
-.hero__en { font-family: var(--ff-en); font-size: 15px; letter-spacing: .08em; margin-bottom: 18px; }
-.hero__title {
-  font-family: var(--ff-serif); font-weight: 500;
-  font-size: 64px; line-height: 1.4; letter-spacing: .06em;
-  margin-bottom: 26px;
+.hero__content { position: absolute; left: 80px; right: 80px; bottom: 44px; }
+.hero__en {  /* PC：右下に右揃え（タグの下端にそろえる） */
+  position: absolute; right: 0; bottom: 0;
+  font-family: var(--ff-en); font-size: 15px; line-height: 1.75; letter-spacing: .08em; text-align: right;
+}
+.hero__title { line-height: 0; margin-bottom: 40px; }
+.hero__title img {  /* タイトルはSVG（白）＋ドロップシャドウ */
+  display: block; width: 443px; height: auto;
+  filter: drop-shadow(0 2px 12px rgba(0,0,0,.28));
 }
 .hero__tags { display: flex; gap: 20px; }
 .hero__tags a {
-  display: inline-block; min-width: 140px; text-align: center;
-  padding: 9px 28px;
+  display: inline-block; min-width: 104px; text-align: center;
+  padding: 10px 26px;
   border: 1px solid rgba(255,255,255,.75);
-  background: rgba(255,255,255,.12);
+  background: rgba(68,68,68,.16);
   -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
-  font-size: 20px; letter-spacing: .04em; line-height: 1.4;
+  font-size: 24px; letter-spacing: 0; line-height: 1.4;
   transition: background-color .3s;
 }
-.hero__tags a:hover { background: rgba(255,255,255,.28); }
+.hero__tags a:hover { background: rgba(68,68,68,.32); }
 
 /* ===== 明るい背景エリア ===== */
 .bg-light { position: relative; background: var(--c-bg); overflow: hidden; isolation: isolate; }
@@ -202,7 +205,7 @@ a:hover .link-arrow__txt,
 .service-card a:hover img, .service-row a:hover img { transform: scale(1.04); }
 .service-card__img { aspect-ratio: 382 / 286; }
 .service-card__head { display: flex; align-items: center; justify-content: flex-start; gap: 16px; margin: 34px 0 20px; }
-.service-card__title { font-family: var(--ff-serif); font-weight: 400; font-size: 24px; letter-spacing: .04em; line-height: 1.4; }
+.service-card__title { font-family: var(--ff-serif); font-weight: 400; font-size: 24px; letter-spacing: 0; line-height: 1.4; }
 .service-card__text { font-size: 15px; line-height: 1.8; letter-spacing: .03em; color: #666; }
 
 .service__sub {
@@ -427,10 +430,14 @@ a:hover .link-arrow__txt,
    ========================================================= */
 @media (max-width: 1200px) {
   :root { --gutter: 48px; }
-  .header__inner { padding-inline: 32px; }
-  .gnav__list { gap: 24px; }
-  .hero__content { left: 48px; }
-  .hero__title { font-size: 54px; }
+  .header__inner { padding-inline: 32px; gap: 16px; }
+  .header__logo .logo { width: 204px; }
+  .gnav__list { gap: 18px; }
+  .gnav__list a { font-size: 13px; white-space: nowrap; letter-spacing: .03em; }
+  .gnav__contact a { min-width: 0; padding: 8px 16px; white-space: nowrap; }
+  .hero__content { left: 48px; right: 48px; }
+  .hero__title img { width: 374px; }
+  .hero__tags a { font-size: 20px; padding: 9px 28px; }
   .about__inner { padding-inline: var(--gutter); }
   .about__lead { font-size: 34px; }
   .service__main { column-gap: 32px; }
@@ -479,8 +486,9 @@ a:hover .link-arrow__txt,
 
   /* Hero：タテ動画を画面いっぱいに */
   .hero__content { left: 24px; right: 24px; bottom: 56px; }
-  .hero__en { font-size: 13px; line-height: 1.75; margin-bottom: 12px; }
-  .hero__title { font-size: 36px; line-height: 1.5; margin-bottom: 24px; }
+  .hero__en { position: static; text-align: left; font-size: 13px; line-height: 1.75; margin-bottom: 12px; }
+  .hero__title { margin-bottom: 24px; }
+  .hero__title img { width: 252px; }
   .hero__tags { gap: 8px; flex-wrap: wrap; }
   .hero__tags a { min-width: 0; font-size: 15px; padding: 7px 14px; }
   .hero__overlay {
