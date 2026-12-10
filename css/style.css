@@ -199,9 +199,9 @@ a:hover .link-arrow__txt,
 }
 .service-card a:hover img, .service-row a:hover img { transform: scale(1.04); }
 .service-card__img { aspect-ratio: 382 / 286; }
-.service-card__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 34px 0 20px; }
+.service-card__head { display: flex; align-items: center; justify-content: flex-start; gap: 16px; margin: 34px 0 20px; }
 .service-card__title { font-family: var(--ff-serif); font-weight: 400; font-size: 24px; letter-spacing: .04em; line-height: 1.4; }
-.service-card__text { font-size: 15px; line-height: 1.8; letter-spacing: .03em; color: #333; }
+.service-card__text { font-size: 15px; line-height: 1.8; letter-spacing: .03em; color: #666; }
 
 .service__sub {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 60px;
@@ -210,8 +210,9 @@ a:hover .link-arrow__txt,
 .service-row { position: relative; }
 .service-row a { display: grid; grid-template-columns: 260px 1fr; gap: 50px; align-items: center; }
 .service-row__img { aspect-ratio: 260 / 182; }
-.service-row__title { font-family: var(--ff-serif); font-weight: 400; font-size: 24px; letter-spacing: .04em; margin-bottom: 18px; }
-.service-row__text { font-size: 15px; line-height: 1.8; letter-spacing: .03em; color: #333; margin-bottom: 18px; }
+.service-row__head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.service-row__title { font-family: var(--ff-serif); font-weight: 400; font-size: 24px; letter-spacing: .04em; }
+.service-row__text { font-size: 15px; line-height: 1.8; letter-spacing: .03em; color: #666; }
 
 /* ボタン型の矢印 */
 
@@ -505,8 +506,9 @@ a:hover .link-arrow__txt,
   .service__sub { grid-template-columns: minmax(0, 1fr); }
   .service__sub { row-gap: 32px; margin-top: 48px; }
   .service-row a { grid-template-columns: 136px 1fr; gap: 18px; align-items: start; }  /* 画像とタイトルを上揃え */
-  .service-row__title { font-size: 18px; margin-bottom: 8px; }
-  .service-row__text { font-size: 13px; line-height: 1.8; margin-bottom: 10px; }
+  .service-row__head { margin-bottom: 8px; gap: 12px; }
+  .service-row__title { font-size: 18px; }
+  .service-row__text { font-size: 13px; line-height: 1.8; }
 
   .advisor { margin-top: 80px; aspect-ratio: 800 / 1142; }
   .advisor__bg { object-position: center; }
@@ -1225,3 +1227,6 @@ a.tag:hover { background: #f1efe8; }
   .vc-qa__q { font-size: 17px; }
   .vc-qa__a { margin-top: 16px; font-size: 14px; line-height: 1.95; }
 }
+
+/* TOP 取扱業務：タイトル横の矢印は正方形にする */
+.service-card__head .arrow, .service-row__head .arrow { width: 24px; }
