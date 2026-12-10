@@ -4,7 +4,7 @@
    ========================================================= */
 :root {
   /* デザイントークン（design-tokens.tokens.json）に合わせる */
-  --c-text: #1a1a1a;         /* txt-color */
+  --c-text: #444;         /* txt-color */
   --c-sub: #333;
   --c-gray: #7c7c7c;         /* txt-gray */
   --c-bg: #f9f8f4;           /* bg */
@@ -29,6 +29,8 @@ body {
   font-family: var(--ff-sans);
   color: var(--c-text);
   background: var(--c-bg);
+  font-weight: 350;  /* Noto Sans JP（可変）。一色さん並みの細さに */
+  letter-spacing: .03em;
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -116,7 +118,7 @@ a:hover .link-arrow__txt,
 .logo { display: block; height: auto; }
 .header__logo .logo { width: 248px; }  /* ロゴの色は文字色（currentColor）に連動：最初は白 */
 .gnav__list { display: flex; align-items: center; gap: 40px; }
-.gnav__list a { font-size: 14px; font-weight: 500; letter-spacing: .05em; transition: opacity .3s; }
+.gnav__list a { font-size: 14px; font-weight: 350; letter-spacing: .05em; transition: opacity .3s; }
 .gnav__list a:hover { opacity: .7; }
 .gnav__contact a {
   display: inline-block; min-width: 170px; text-align: center;
@@ -128,6 +130,7 @@ a:hover .link-arrow__txt,
   background: var(--c-bg);
   color: var(--c-text);
 }
+.header.is-scrolled .header__logo { color: var(--c-green); }  /* ロゴ：最初は白、スクロール後は #10584C */
 .header.is-scrolled .gnav__contact a { background: var(--c-green); color: var(--c-white); }
 .hamburger { display: none; }
 
@@ -157,7 +160,6 @@ a:hover .link-arrow__txt,
   font-size: 64px; line-height: 1.4; letter-spacing: .06em;
   margin-bottom: 26px;
 }
-.hero__title .g { font-family: var(--ff-gothic); font-weight: 500; }
 .hero__tags { display: flex; gap: 20px; }
 .hero__tags a {
   display: inline-block; min-width: 140px; text-align: center;
@@ -330,7 +332,7 @@ a:hover .link-arrow__txt,
 .strength-item.is-active .strength-item__body { grid-template-rows: 1fr; }
 .strength-item__text {
   padding-top: 18px;
-  font-size: 15px; font-weight: 500; line-height: 1.9; letter-spacing: .04em;
+  font-size: 15px; font-weight: 350; line-height: 1.9; letter-spacing: .04em;
   opacity: .2; transition: opacity .5s;
 }
 .strength-item.is-active .strength-item__head,
@@ -363,13 +365,13 @@ a:hover .link-arrow__txt,
 .contact__inner { padding: 80px 40px 80px; }
 .contact__en { font-family: var(--ff-en); font-size: 15px; letter-spacing: .06em; }
 .contact__title { font-family: var(--ff-serif); font-weight: 400; font-size: 38px; letter-spacing: .08em; margin: 0 0 48px; }
-.contact__text { font-size: 16px; font-weight: 500; line-height: 1.75; letter-spacing: .04em; }
+.contact__text { font-size: 16px; font-weight: 350; line-height: 1.75; letter-spacing: .04em; }
 .contact__btn {
   display: flex; align-items: center; justify-content: space-between;
   width: min(100%, 382px); height: 62px; margin: 52px auto 0;
   padding: 0 26px 0 26px;
   background: var(--c-white); color: var(--c-text);
-  font-size: 16px; font-weight: 500; letter-spacing: .04em;
+  font-size: 16px; font-weight: 350; letter-spacing: .04em;
   border-radius: 1px;
 }
 .contact__btn .arrow { pointer-events: none; }
@@ -392,7 +394,7 @@ a:hover .link-arrow__txt,
 }
 .column__list a:hover { background-color: #f1f0ec; }
 .column__list time { font-family: var(--ff-en); font-size: 11px; color: var(--c-gray); }
-.column__title { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.column__title { font-weight: 350; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .column__more { display: flex; width: fit-content; margin: 36px 0 0 auto; font-size: 13px; }
 
 /* ===== Footer ===== */
@@ -410,7 +412,7 @@ a:hover .link-arrow__txt,
 .footer__col { width: 234px; }
 .footer__col:last-child { width: auto; }
 .footer__col > li + li { margin-top: 18px; }
-.footer__col > li > a { font-size: 15px; font-weight: 500; line-height: 1.6; }
+.footer__col > li > a { font-size: 15px; font-weight: 350; line-height: 1.6; }
 .footer__sub { margin-top: 18px; }
 .footer__sub li + li { margin-top: 9px; }
 .footer__sub a { font-size: 15px; line-height: 1.6; color: var(--c-gray); }
@@ -592,7 +594,7 @@ a:hover .link-arrow__txt,
 .req { color: #dc3232; margin-left: 2px; font-size: .9em; vertical-align: top; }
 
 .field { border: 0; margin: 0 0 40px; padding: 0; min-width: 0; }
-.field__label { display: block; padding: 0; font-size: 15px; font-weight: 500; line-height: 1.6; margin-bottom: 14px; }
+.field__label { display: block; padding: 0; font-size: 15px; font-weight: 350; line-height: 1.6; margin-bottom: 14px; }
 .input {
   display: block; width: 100%;
   padding: 16px 20px;
@@ -637,7 +639,7 @@ a:hover .link-arrow__txt,
 
 .confirm { border-top: 1px solid var(--c-line); margin: 0; }
 .confirm__row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--c-line); }
-.confirm dt { font-size: 15px; font-weight: 500; }
+.confirm dt { font-size: 15px; font-weight: 350; }
 .confirm dd { margin: 0; font-size: 15px; line-height: 1.8; overflow-wrap: anywhere; }
 .done__title { text-align: center; font-family: var(--ff-serif); font-size: 28px; letter-spacing: .06em; margin-bottom: 32px; }
 
@@ -708,7 +710,7 @@ a:hover .link-arrow__txt,
 .page-head--img .page-head__title { margin-top: 0; }
 .page-head__img img { width: 100%; aspect-ratio: 958 / 614; object-fit: cover; }
 .ab-anchors { display: flex; flex-wrap: wrap; gap: 16px 40px; }
-.ab-anchors a { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; line-height: 1.4; }
+.ab-anchors a { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 350; line-height: 1.4; }
 .ab-anchors__icon {
   position: relative; width: 24px; height: 24px; border-radius: 50%; background: var(--c-footer);
 }
@@ -1230,20 +1232,3 @@ a.tag:hover { background: #f1efe8; }
 
 /* TOP 取扱業務：タイトル横の矢印は正方形にする */
 .service-card__head .arrow, .service-row__head .arrow { width: 24px; }
-
-/* =========================================================
-   本文の太さ・色の比較用（テスト専用。確定後に削除）
-   ?type=r | l | l444 | el444 ／ 画面左下のボタンでも切り替え
-   ========================================================= */
-html[data-type="r444"]  { --w-body: 400; --w-mid: 500; --c-body: #444; --ls-body: .03em; }
-html[data-type="l"]     { --w-body: 300; --w-mid: 300; --c-body: #1a1a1a; --ls-body: 0; }
-html[data-type="l444"]  { --w-body: 300; --w-mid: 300; --c-body: #444; --ls-body: .03em; }
-html[data-type="m1a"]   { --w-body: 350; --w-mid: 350; --c-body: #1a1a1a; --ls-body: 0; }
-html[data-type="m444"]  { --w-body: 350; --w-mid: 350; --c-body: #444; --ls-body: .03em; }
-html[data-type] body { font-weight: var(--w-body); color: var(--c-body); letter-spacing: var(--ls-body); }
-html[data-type] :is(.gnav__list a, .contact__text, .contact__btn, .footer__col > li > a, .field__label, .confirm dt, .column__title) { font-weight: var(--w-mid); }
-html[data-type] :is(h1, h2, h3, .sec-label__ja, .sec-head__ja) { color: var(--c-text); }
-html[data-type] :is(.service-card__text, .service-row__text) { color: inherit; }
-.type-switch { position: fixed; left: 12px; bottom: 12px; z-index: 999; display: flex; gap: 4px; padding: 6px; background: rgba(255,255,255,.92); border: 1px solid #ccc; border-radius: 6px; font: 12px/1 sans-serif; }
-.type-switch button { padding: 6px 8px; border: 1px solid #bbb; border-radius: 4px; background: #fff; color: #333; font: inherit; cursor: pointer; }
-.type-switch button[aria-pressed="true"] { background: #10584c; color: #fff; border-color: #10584c; }
