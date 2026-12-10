@@ -1412,3 +1412,93 @@ a.tag:hover { background: #f1efe8; }
   .ab-greeting__text { font-size: 15px; line-height: 1.95; padding-top: 0; }
   .ab-career { margin-top: 48px; padding: 32px 28px; grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
 }
+
+/* =========================================================
+   下層ページ：顧問弁護士
+   ========================================================= */
+/* 導入：写真は左端いっぱい */
+.adv-intro {
+  display: grid; grid-template-columns: minmax(0, 45.8vw) minmax(0, 1fr);
+  column-gap: clamp(48px, 8.5vw, 123px); align-items: center;
+  padding: 112px var(--gutter) 0 0;
+}
+.adv-intro__img img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.adv-intro__body { max-width: 574px; }
+.adv-intro__title { font-family: var(--ff-serif); font-weight: 400; font-size: 40px; line-height: 1.9; letter-spacing: .1em; font-feature-settings: "palt"; }
+.adv-intro__text { margin-top: 56px; font-size: 15px; line-height: 2.2; letter-spacing: .03em; }
+
+/* 当事務所の特徴（カードは強みと同じ） */
+.adv-feat { padding: 120px 0; }
+
+/* 顧問契約に含まれるサービス */
+.adv-service { padding: 96px 0 112px; background: var(--c-green); color: var(--c-white); }
+.adv-service__card {
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 64px;
+  max-width: 1200px; margin: 72px auto 0; padding: 56px 48px;
+  background: var(--c-white); color: var(--c-text); border-radius: 8px;
+}
+.adv-service__title {
+  padding: 4px 0 4px 20px; border-left: 6px solid var(--c-green);
+  font-family: var(--ff-serif); font-weight: 400; font-size: 30px; line-height: 1.5; letter-spacing: .06em;
+}
+.adv-service__text { margin-top: 40px; font-size: 15px; line-height: 2.1; letter-spacing: .03em; }
+.adv-service__ex { margin-top: 40px; padding: 24px 24px 20px; background: #f1efe8; border-radius: 8px; }
+.adv-service__ex-ttl { padding-bottom: 12px; border-bottom: 1px solid #dadada; font-size: 15px; line-height: 1.6; }
+.adv-service__ex-list { margin-top: 14px; }
+.adv-service__ex-list li { position: relative; padding-left: 16px; margin-top: 6px; font-size: 15px; line-height: 1.9; }
+.adv-service__ex-list li::before { content: ""; position: absolute; left: 0; top: .85em; width: 6px; height: 6px; background: var(--c-green); }
+.adv-service__img { margin: 0; }
+.adv-service__img img { display: block; width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
+
+/* 顧問料 */
+.adv-fee { padding: 120px 0; background: var(--c-white); }
+.adv-fee__head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.adv-fee__lead { font-size: 15px; line-height: 2.1; letter-spacing: .03em; }
+.adv-fee__scroll { margin-top: 40px; overflow-x: auto; }
+.fee-table { width: 100%; min-width: 640px; table-layout: fixed; border-collapse: collapse; }
+.fee-table thead td, .fee-table tbody th { width: 20%; }
+.fee-table thead td { background: var(--c-green); }
+.fee-table thead th {
+  padding: 24px 16px; background: var(--c-green); color: var(--c-white);
+  border-left: 1px solid rgba(255,255,255,.35);
+  font-family: var(--ff-serif); font-weight: 400; font-size: 20px; letter-spacing: .1em; line-height: 1.5;
+}
+.fee-table tbody th {
+  padding: 24px 16px; background: var(--c-bg, #f9f8f4); border-bottom: 1px solid var(--c-line);
+  font-size: 16px; font-weight: 400; line-height: 1.6; text-align: center;
+}
+.fee-table td { padding: 24px 16px; border-bottom: 1px solid var(--c-line); border-left: 1px solid var(--c-line); font-size: 18px; line-height: 1.6; text-align: center; }
+.fee-table thead td { border: 0; padding: 0; }
+.fee__sub { display: block; margin-top: 4px; font-size: 13px; }
+.adv-fee__note { margin-top: 24px; font-size: 12px; line-height: 2; color: var(--c-gray); }
+
+/* 顧問先の声（TOPと同じ部品）・FAQ */
+.page-advisor .voice { padding: 120px 0 0; }
+.adv-faq { padding: 128px 0 160px; }
+
+@media (max-width: 1200px) {
+  .adv-intro { padding-right: var(--gutter); }
+  .adv-intro__title { font-size: 32px; }
+  .adv-service__card { gap: 40px; padding: 40px 32px; }
+}
+@media (max-width: 767px) {
+  .adv-intro { grid-template-columns: minmax(0, 1fr); row-gap: 32px; padding: 40px 0 0; }
+  .adv-intro__body { padding-inline: var(--gutter); }
+  .adv-intro__title { font-size: 26px; line-height: 1.8; }
+  .adv-intro__text { margin-top: 24px; font-size: 14px; line-height: 2; }
+  .adv-feat { padding: 72px 0; }
+  .adv-service { padding: 72px 0 80px; }
+  .adv-service__card { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 40px; padding: 28px 20px; }
+  .adv-service__title { font-size: 22px; padding-left: 16px; }
+  .adv-service__text { margin-top: 24px; font-size: 14px; }
+  .adv-service__ex { margin-top: 24px; padding: 20px 18px 16px; }
+  .adv-service__img img { min-height: 0; aspect-ratio: 4 / 3; }
+  .adv-fee { padding: 72px 0; }
+  .adv-fee__head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .adv-fee__lead { font-size: 14px; line-height: 2; }
+  .fee-table thead th { font-size: 16px; padding: 16px 8px; }
+  .fee-table tbody th, .fee-table td { padding: 16px 8px; font-size: 14px; }
+  .adv-fee__note { font-size: 11px; }
+  .page-advisor .voice { padding: 72px 0 0; }
+  .adv-faq { padding: 72px 0 80px; }
+}
