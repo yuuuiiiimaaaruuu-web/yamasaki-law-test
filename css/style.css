@@ -1431,7 +1431,7 @@ a.tag:hover { background: #f1efe8; }
 }
 .adv-intro__img img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .adv-intro__body { max-width: 574px; }
-.adv-intro__title { font-family: var(--ff-serif); font-weight: 400; font-size: 40px; line-height: 1.9; letter-spacing: .1em; font-feature-settings: "palt"; }
+.adv-intro__title { font-family: var(--ff-serif); font-weight: 400; font-size: 40px; line-height: 1.5; letter-spacing: .1em; font-feature-settings: "palt"; }
 .adv-intro__text { margin-top: 56px; font-size: 15px; line-height: 2.2; letter-spacing: .03em; }
 
 /* 当事務所の特徴（カードは強みと同じ） */
@@ -1508,4 +1508,42 @@ a.tag:hover { background: #f1efe8; }
   .adv-fee__note { font-size: 11px; }
   .page-advisor .voice { padding: 72px 0 0; }
   .adv-faq { padding: 72px 0 80px; }
+}
+
+/* about：プロフィールの名前を写真に重ねる（デザインどおり） */
+.ab-profile { position: relative; }
+.ab-profile::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: linear-gradient(0deg, rgba(20,30,40,.55), rgba(20,30,40,0)); pointer-events: none; }
+.ab-profile figcaption { position: absolute; left: 0; right: 0; bottom: 20px; z-index: 1; margin-top: 0; color: #fff; }
+
+/* SPハンバーガーメニュー：グリーン背景 */
+.gnav__sub, .gnav__copy { display: none; }
+@media (max-width: 767px) {
+  .is-menu-open .header { background: var(--c-green); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,.18); }
+  .is-menu-open .header .header__logo, .is-menu-open .header.is-scrolled .header__logo { color: #fff; }
+  .gnav { background: var(--c-green); color: #fff; overflow-y: auto; display: flex; flex-direction: column; padding: 100px 24px 32px; }
+  .gnav__list { flex: none; }
+  .gnav__list li { border-bottom: 1px solid rgba(255,255,255,.18); }
+  .gnav__list > li > a { position: relative; padding: 24px 10px; font-size: 17px; }
+  .gnav__list > li:not(.gnav__svc):not(.gnav__sub):not(.gnav__contact) > a::after {
+    content: ""; position: absolute; right: 10px; top: 50%; width: 20px; height: 20px; margin-top: -10px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 12H17' stroke='white' stroke-width='2'/%3E%3Cpath d='M11.9238 6L17.9238 12L11.9238 18' stroke='white' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  }
+  .gnav__list .gnav__contact { order: -1; border: 0; margin: 0 0 24px; }
+  .is-menu-open .header .gnav__contact a, .gnav .gnav__contact a {
+    position: relative; padding: 22px 16px; text-align: center; font-size: 17px;
+    background: #fff; color: var(--c-text); border-radius: 2px;
+  }
+  .gnav__contact a::after {
+    content: ""; position: absolute; right: 12px; top: 50%; width: 24px; height: 24px; margin-top: -12px;
+    border: 1px solid var(--c-line); border-radius: 2px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 12H17' stroke='%23444' stroke-width='2'/%3E%3Cpath d='M11.9238 6L17.9238 12L11.9238 18' stroke='%23444' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / 20px 20px;
+  }
+  .gnav__list .gnav__svc { border-bottom: 0; }
+  .gnav__list .gnav__svc a { padding-bottom: 8px; }
+  .gnav__sub { display: block; }
+  .gnav__sub > ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; padding: 0 10px 8px; }
+  .gnav__sub li { border-bottom: 1px dashed rgba(255,255,255,.35); }
+  .gnav__sub li:nth-last-child(-n+2) { border-bottom: 0; }
+  .gnav__list .gnav__sub a { padding: 22px 0; font-size: 15px; color: rgba(255,255,255,.82); }
+  .gnav__copy { display: block; margin-top: auto; padding-top: 48px; text-align: center; font-family: var(--ff-en); font-size: 12px; letter-spacing: .04em; color: rgba(255,255,255,.28); }
 }
