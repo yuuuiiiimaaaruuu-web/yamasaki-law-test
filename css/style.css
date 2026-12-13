@@ -412,10 +412,9 @@ a:hover .link-arrow__txt,
 .footer__info { grid-area: info; }
 .footer__logo { display: inline-block; line-height: 0; }
 .footer__logo .logo { width: 318px; }
-@media (min-width: 1201px) { .footer > .container { max-width: none; padding-inline: 80px; } }  /* 左右80pxの余白 */
 .footer__name { margin-top: 36px; font-size: 16px; line-height: 1.6; letter-spacing: .06em; }
 .footer__address { margin-top: 12px; font-size: 13px; line-height: 1.85; letter-spacing: .02em; }
-.footer__nav { grid-area: nav; display: flex; gap: 0; }
+.footer__nav { grid-area: nav; display: flex; gap: 0; padding-right: 80px; }
 .footer__col { width: 234px; }
 .footer__col:last-child { width: auto; }
 .footer__col > li + li { margin-top: 18px; }
@@ -572,6 +571,7 @@ a:hover .link-arrow__txt,
   .footer__address { margin-top: 8px; }
   .footer__col, .footer__col:last-child { width: auto; flex: 1; }
   .footer__col > li > a, .footer__sub a { font-size: 14px; }
+  .footer__nav { padding-right: 0; }
   .footer__copy { margin-top: 0; text-align: left; }
 }
 
