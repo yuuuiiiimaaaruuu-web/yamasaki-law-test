@@ -756,8 +756,8 @@ a:hover .link-arrow__txt,
 .ab-profile img { width: 100%; aspect-ratio: 556 / 742; object-fit: cover; }
 .ab-profile figcaption { display: grid; justify-items: center; margin-top: 28px; text-align: center; }
 .ab-profile__role { font-size: 13px; line-height: 1.6; }
-.ab-profile__name { margin-top: 6px; font-size: 28px; line-height: 1.4; letter-spacing: .04em; }
-.ab-profile__en { margin-top: 8px; font-family: var(--ff-en); font-size: 14px; letter-spacing: .12em; line-height: 1.4; }
+.ab-profile__name { margin-top: 4px; font-size: 24px; line-height: 1.4; letter-spacing: .04em; }
+.ab-profile__en { margin-top: 4px; font-family: var(--ff-en); font-size: 14px; letter-spacing: .12em; line-height: 1.4; }
 .ab-greeting__text { font-size: 16px; line-height: 2; letter-spacing: .03em; padding-top: 12px; }
 .ab-greeting__text p + p { margin-top: 8px; }
 
