@@ -116,7 +116,7 @@ a:hover .link-arrow__txt,
 }
 .header__logo { display: block; position: relative; z-index: 2; line-height: 0; }
 .logo { display: block; height: auto; }
-.header__logo .logo { width: 240px; }  /* ロゴの色は文字色（currentColor）に連動：最初は白 */
+.header__logo .logo { width: 257px; }  /* ロゴの色は文字色（currentColor）に連動：最初は白 */
 .gnav__list { display: flex; align-items: center; gap: 40px; }
 .gnav__list a { font-size: 14px; font-weight: 350; letter-spacing: .05em; transition: opacity .3s; }
 .gnav__list a:hover { opacity: .7; }
@@ -411,7 +411,7 @@ a:hover .link-arrow__txt,
 }
 .footer__info { grid-area: info; }
 .footer__logo { display: inline-block; line-height: 0; }
-.footer__logo .logo { width: 318px; }
+.footer__logo .logo { width: 341px; }
 .footer__name { margin-top: 36px; font-size: 16px; line-height: 1.6; letter-spacing: .06em; }
 .footer__address { margin-top: 12px; font-size: 13px; line-height: 1.85; letter-spacing: .02em; }
 .footer__nav { grid-area: nav; display: flex; gap: 0; padding-right: 80px; }
@@ -434,7 +434,7 @@ a:hover .link-arrow__txt,
 @media (max-width: 1200px) {
   :root { --gutter: 48px; }
   .header__inner { padding-inline: 32px; gap: 16px; }
-  .header__logo .logo { width: 196px; }
+  .header__logo .logo { width: 210px; }
   .gnav__list { gap: 18px; }
   .gnav__list a { font-size: 13px; white-space: nowrap; letter-spacing: .03em; }
   .gnav__contact a { min-width: 0; padding: 8px 16px; white-space: nowrap; }
@@ -465,7 +465,7 @@ a:hover .link-arrow__txt,
 
   /* Header / メニュー */
   .header__inner { height: 64px; padding-inline: 20px 16px; }
-  .header__logo .logo { width: 188px; }
+  .header__logo .logo { width: 201px; }
   .hamburger { display: block; position: relative; z-index: 2; width: 40px; height: 40px; }
   .hamburger span { position: absolute; left: 6px; width: 28px; height: 1px; background: currentColor; transition: transform .3s, top .3s; }
   .hamburger span:nth-child(1) { top: 16px; }
@@ -566,7 +566,7 @@ a:hover .link-arrow__txt,
   /* Footer */
   .footer { padding: 64px 0 48px; }
   .footer__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "info" "nav" "copy"; row-gap: 48px; }
-  .footer__logo .logo { width: 238px; }
+  .footer__logo .logo { width: 255px; }
   .footer__name { margin-top: 20px; font-size: 15px; }
   .footer__address { margin-top: 8px; }
   .footer__col, .footer__col:last-child { width: auto; flex: 1; }
