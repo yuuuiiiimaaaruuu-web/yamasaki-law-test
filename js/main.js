@@ -203,3 +203,15 @@
   });
   toc.hidden = false;
 })();
+
+// data-newtab-pc を付けたリンクは、タブレット・PC幅（768px以上）では別タブで開く（SPは同じタブ）
+(() => {
+  const mq = window.matchMedia('(min-width: 768px)');
+  const links = document.querySelectorAll('a[data-newtab-pc]');
+  const apply = () => links.forEach(a => {
+    if (mq.matches) { a.target = '_blank'; a.rel = 'noopener'; }
+    else { a.removeAttribute('target'); a.removeAttribute('rel'); }
+  });
+  apply();
+  mq.addEventListener('change', apply);
+})();
