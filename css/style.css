@@ -624,7 +624,7 @@ a:hover .link-arrow__txt,
 .input:focus { outline: none; border-color: var(--c-green); }
 .input--area { min-height: 320px; resize: vertical; line-height: 1.8; }
 
-.radios { display: grid; grid-template-columns: repeat(auto-fill, 172px); gap: 32px; padding-top: 4px; }  /* 幅に応じて折り返す。1項目は172px */  /* 1項目の幅は172pxでそろえる */
+.radios { display: grid; grid-template-columns: repeat(auto-fill, 172px); gap: 16px 32px; padding-top: 18px; }  /* タイトルとの間は14px+18px=32px */  /* 幅に応じて折り返す。1項目は172px */  /* 1項目の幅は172pxでそろえる */
 .radio, .check { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 15px; }
 .radio input, .check input { appearance: none; -webkit-appearance: none; margin: 0; flex: none; background: #fff; border: 1px solid #AFAFAF; cursor: pointer; }
 .radio input, .check input { width: 22px; height: 22px; display: grid; place-items: center; }
@@ -1854,5 +1854,5 @@ a.tag:hover { background: #f1efe8; }
 
 /* 880px以下：相談内容は縦並び */
 @media (max-width: 880px) {
-  .radios { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .radios { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 4px; }
 }
