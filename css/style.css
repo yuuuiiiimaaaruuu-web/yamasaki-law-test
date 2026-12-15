@@ -1714,3 +1714,21 @@ a.tag:hover { background: #f1efe8; }
   .help-card__title br { display: none; }       /* SPは見出しの改行なし */
   .help-card__head { padding-right: 24px; }     /* 見出しの右にも余白 */
 }
+
+/* ===== 下層ページ：英語セクションタイトルの前の正方形（PC 8px／SP 4px） ===== */
+.dtl-ttl__en::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px;
+  background: var(--c-green); vertical-align: .1em;
+}
+@media (max-width: 767px) {
+  .dtl-ttl__en::before { width: 4px; height: 4px; vertical-align: .2em; }
+  /* メニュー：取扱業務リストの下は点線のみ（実線の二重を解消） */
+  .gnav__list .gnav__sub { border-bottom: 0; }
+  /* 顧問弁護士：写真は文章の下、左に余白 */
+  .adv-intro__img { order: 2; margin-left: var(--gutter); }
+  /* 事業承継・相続 ほか */
+  .dtl-matters__box { margin-top: 40px; padding: 32px 24px; }
+  .inh-anchors a { height: 58px; padding: 0 16px 0 24px; font-size: 15px; }
+  .inh-hcard__list li { padding-left: 16px; margin-top: 0; font-size: 15px; line-height: 2; }
+  .inh-hcard__group + .inh-hcard__group { margin-top: 36px; }
+}
