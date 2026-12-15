@@ -184,8 +184,8 @@ a:hover .link-arrow__txt,
 .about__head .sec-label__en { font-size: 15px; letter-spacing: .08em; }
 .about__lead {
   font-family: var(--ff-serif); font-weight: 400;
-  font-size: 40px; line-height: 1.7; letter-spacing: .08em;
-  margin-top: 10px;
+  font-size: clamp(28px, 2.7778vw, 40px);  /* 画面幅に応じて可変（1440pxで40px） */
+  line-height: 1.4; letter-spacing: .05em;
 }
 /* 本文は右寄せ（1440px幅で左端620px／幅660px） */
 .about__body { width: min(660px, 100%); margin: 64px 0 0 auto; }
@@ -240,18 +240,20 @@ a:hover .link-arrow__txt,
 .advisor:hover .advisor__bg { transform: scale(1.08); }
 .advisor__inner {
   position: relative; z-index: 1; height: 100%;
-  padding: 80px;
+  padding: clamp(24px, 5.5556vw, 80px);  /* 画面幅に応じて可変 */
   display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto;
+  text-shadow: 0 1px 14px rgba(0,0,0,.28);
   column-gap: 40px;
 }
 .advisor__head { grid-column: 1 / -1; }
 .advisor__en { font-family: var(--ff-en); font-size: 13px; letter-spacing: .06em; }
 .advisor__title {
   font-family: var(--ff-serif); font-weight: 400;
-  font-size: 32px; line-height: 1.7; letter-spacing: .08em;
+  font-size: clamp(28px, 2.2222vw, 32px);  /* 画面幅に応じて可変 */
+  line-height: 1.5; letter-spacing: .08em;
   margin-top: 6px;
 }
-.advisor__text { align-self: end; font-size: 14px; line-height: 1.9; letter-spacing: .005em; }
+.advisor__text { align-self: end; font-size: clamp(13px, 1vw, 14px); line-height: 1.9; letter-spacing: .005em; }
 .advisor .link-arrow { align-self: end; }
 
 /* ===== Strength（スクロール連動） ===== */
@@ -440,11 +442,8 @@ a:hover .link-arrow__txt,
   .hero__content { left: 48px; right: 48px; }
   .hero__title img { width: 340px; }
   .about__inner { padding-inline: var(--gutter); }
-  .about__lead { font-size: 34px; }
   .service__main { column-gap: 32px; }
   .service-row a { grid-template-columns: 128px 1fr; gap: 24px; }
-  .advisor__inner { padding: 56px; }
-  .advisor__title { font-size: 28px; }
   .strength__inner { gap: 72px; }
   .strength__container { padding-inline: var(--gutter); }
   .footer__col { width: 190px; }
@@ -501,7 +500,7 @@ a:hover .link-arrow__txt,
   .about { padding: 90px 0 104px; }
   .about__inner { padding-inline: var(--gutter); }
   .about__head .sec-label__en { font-size: 13px; }
-  .about__lead { font-size: 27px; }
+  .about__lead { font-size: 28px; }
   .about__body { width: auto; margin-top: 32px; }
   .about__text { font-size: 15px; line-height: 2.1; }
   .about__body .link-arrow { margin-top: 36px; }
@@ -525,8 +524,8 @@ a:hover .link-arrow__txt,
   .advisor { margin-top: 80px; aspect-ratio: 800 / 1142; }
   .advisor__bg { object-position: center; }
   .advisor::after { background: linear-gradient(180deg, rgba(8,25,25,.35) 0%, rgba(8,25,25,0) 45%); }
-  .advisor__inner { padding: 40px 24px 36px; grid-template-columns: 1fr; grid-template-rows: auto 1fr auto auto; row-gap: 0; }
-  .advisor__title { font-size: 23px; }
+  .advisor__inner { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto auto; row-gap: 0; }
+  .advisor__title { font-size: 28px; }
   .advisor__text { grid-row: 3; }
   .advisor .link-arrow { grid-row: 4; margin-top: 24px; justify-self: start; }
 
@@ -534,6 +533,7 @@ a:hover .link-arrow__txt,
   .strength { --head: 64px; --pad: 64px; }
   .strength__container { padding-inline: var(--gutter); }
   .strength__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 24px; }
+  .strength__visual { justify-self: center; }
   .strength__photos { height: clamp(150px, calc(100svh - 540px), 340px); }
   .strength__num { right: -24px; bottom: -22px; font-size: 52px; }
   .strength-item { padding: 18px 0; }
@@ -559,7 +559,8 @@ a:hover .link-arrow__txt,
   .column { padding-bottom: 90px; }
   .column__inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .column__list { margin-inline: -12px; }
-  .column__list a { grid-template-columns: 1fr auto; row-gap: 6px; padding: 22px 12px; }
+  .column__list a { grid-template-columns: 1fr auto; row-gap: 6px; padding: 22px 8px; align-items: center; }
+  .column__list .arrow { align-self: center; }
   .column__list time { grid-column: 1 / -1; }
   .column__title { white-space: normal; font-size: 14px; }
 
@@ -1563,4 +1564,36 @@ a.tag:hover { background: #f1efe8; }
 /* タブレット（〜900px）：サブの取扱業務（観光法務・相続）は1列にして、タイトルが折り返さないように */
 @media (max-width: 900px) {
   .service__sub { grid-template-columns: minmax(0, 1fr); row-gap: 40px; margin-top: 56px; }
+}
+
+/* ===== 欧文タイトルの前の正方形（PC 8px／SP 4px、余白8px） ===== */
+.sec-label__en::before, .sec-head__en::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px;
+  background: var(--c-green); vertical-align: .08em;
+}
+.strength .sec-label__en::before { background: currentColor; }  /* 暗い背景のセクションでは文字色に合わせる */
+@media (max-width: 767px) {
+  .sec-label__en::before, .sec-head__en::before { width: 4px; height: 4px; vertical-align: .18em; }
+  .column__more { margin: 24px 0 0 auto; }
+}
+
+/* ===== SPのフッター：ハンバーガーメニュー内と同じ並び ===== */
+@media (max-width: 767px) {
+  .footer__nav { display: block; padding-right: 0; }
+  .footer__col, .footer__col:last-child { width: auto; }
+  .footer__col > li + li { margin-top: 0; }
+  .footer__col > li { border-bottom: 1px solid rgba(68,68,68,.18); }
+  .footer__col > li > a { position: relative; display: block; padding: 20px 8px; font-size: 16px; }
+  .footer__col > li:not(:has(> .footer__sub)):not(.footer__privacy) > a::after {
+    content: ""; position: absolute; right: 8px; top: 50%; width: 20px; height: 20px; margin-top: -10px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 12H17' stroke='%23444' stroke-width='1.25'/%3E%3Cpath d='M11.9238 6L17.9238 12L11.9238 18' stroke='%23444' stroke-width='1.25'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  }
+  .footer__col > li:has(> .footer__sub) { border-bottom: 0; }
+  .footer__col > li:has(> .footer__sub) > a { padding-bottom: 8px; }
+  .footer__sub { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin: 0; padding: 0 8px 8px; }
+  .footer__sub li, .footer__sub li + li { margin: 0; border-bottom: 1px dashed rgba(68,68,68,.3); }
+  .footer__sub li:last-child, .footer__sub li + li:last-child { border-bottom: 0; }
+  .footer__sub a { display: block; padding: 18px 0; font-size: 15px; }
+  .footer__col > li.footer__privacy { margin-top: 0; border-bottom: 0; }
+  .footer__col > li.footer__privacy > a { padding: 24px 8px 0; font-size: 13px; }
 }
