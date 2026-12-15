@@ -1692,3 +1692,14 @@ a.tag:hover { background: #f1efe8; }
   /* リード文：文節改行（auto-phrase）をやめ、行いっぱいに流す */
   .page-detail .dtl-lead__text, .sv-lead__text, .adv-intro__text { word-break: normal; text-wrap: wrap; }
 }
+
+/* ===== 下層ページ SP（続き） ===== */
+@media (max-width: 767px) {
+  .sv-lead__title, .dtl-lead__catch { font-size: 28px; text-align: center; letter-spacing: .06em; }
+  .sv-detail { padding-top: 80px; }
+  /* 本文は文節改行をやめて行いっぱいに流す */
+  .page-detail p, .page-detail li { word-break: normal; text-wrap: wrap; }
+  /* 対応できること：写真は一番下、左右に余白 */
+  .help-card { flex-direction: column; }
+  .help-card__img { width: auto; margin-inline: 24px; }
+}
