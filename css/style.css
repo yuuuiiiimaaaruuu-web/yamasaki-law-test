@@ -593,7 +593,7 @@ a:hover .link-arrow__txt,
 .page-head {
   max-width: calc(var(--container) + var(--gutter) * 2);
   margin-inline: auto;
-  padding: 48px var(--gutter) 64px;
+  padding: 0 var(--gutter) 64px;
   border-bottom: 1px solid #dee1e6;  /* lower_line */
 }
 .breadcrumb ol { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 13px; color: var(--c-gray); }
@@ -1092,7 +1092,7 @@ a.tag:hover { background: #f1efe8; }
 .pager__dots { color: #a3a3a3; }
 
 /* ----- 記事 ----- */
-.post { max-width: calc(960px + var(--gutter) * 2); margin-inline: auto; padding: 120px var(--gutter) 200px; }
+.post { max-width: calc(960px + var(--gutter) * 2); margin-inline: auto; padding: 80px var(--gutter) 160px; }
 .post__title {
   margin-top: 16px;
   font-size: 32px; font-weight: 400; line-height: 1.6; letter-spacing: .04em;
@@ -1774,7 +1774,7 @@ a.tag:hover { background: #f1efe8; }
 
 /* ===== タブレット：余白・配置の調整 ===== */
 .sec-head { margin-bottom: clamp(40px, 4.4444vw, 64px); }  /* セクションタイトルの下余白（可変） */
-@media (max-width: 1200px) {
+@media (min-width: 768px) and (max-width: 1200px) {
   .advisor { aspect-ratio: 1920 / 960; }  /* 高さを出す */
 }
 @media (min-width: 768px) and (max-width: 1000px) {
