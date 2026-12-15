@@ -116,7 +116,13 @@
     const vh = window.innerHeight;
     padTop = parseFloat(getComputedStyle(sec).paddingTop);
     const h = sticky.offsetHeight;
-    pinTop = Math.min(padTop, vh - h);
+    // 固定位置：SPはヘッダーの下10pxから中身を始める。画面に収まらないときは下の余白が見える位置まで上げるが、
+    // 写真はヘッダーに隠れないよう、ヘッダーの下16pxより上には上げない
+    const headerH = (document.querySelector('.header') || {}).offsetHeight || 0;
+    const pad = parseFloat(getComputedStyle(sticky).paddingTop);
+    const photoOff = sec.querySelector('.strength__photos').getBoundingClientRect().top - sticky.getBoundingClientRect().top;
+    const ideal = Math.min(window.innerWidth <= 767 ? headerH + 10 - pad : 0, vh - h);
+    pinTop = Math.max(ideal, headerH + 16 - photoOff);
     sticky.style.top = `${pinTop}px`;
     range = vh * STEP * (total - 1);
     sec.style.height = `${padTop + h + range}px`;
