@@ -119,6 +119,15 @@
     sticky.style.top = `${pinTop}px`;
     range = vh * STEP * (total - 1);
     sec.style.height = `${padTop + h + range}px`;
+    // 768〜900pxでは、背景も中身の高さに合わせる
+    const bgsWrap = sec.querySelector('.strength__bgs');
+    if (window.matchMedia('(min-width: 768px) and (max-width: 900px)').matches) {
+      sec.style.setProperty('--sticky-h', `${h}px`);
+      bgsWrap.style.top = `${pinTop}px`;
+    } else {
+      sec.style.removeProperty('--sticky-h');
+      bgsWrap.style.top = '';
+    }
   };
 
   // セクション内でどこまでスクロールしたか（0〜1）
