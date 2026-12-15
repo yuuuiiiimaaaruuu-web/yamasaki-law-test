@@ -1610,3 +1610,8 @@ a.tag:hover { background: #f1efe8; }
   .advisor__en::before { width: 4px; height: 4px; vertical-align: .18em; }
   .column .sec-label__ja { font-size: 32px; line-height: 1.4; }
 }
+
+/* SP：セクション・ページの英語タイトルは全て14px（heroの英文は除く） */
+@media (max-width: 767px) {
+  .page-head__en, .dtl-head__en, .dtl-ttl__en, .inh-consult__en, .contact__en, .svc__en, .ab-principle__en { font-size: 14px; }
+}
