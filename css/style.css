@@ -451,15 +451,9 @@ a:hover .link-arrow__txt,
 /* =========================================================
    SP
    ========================================================= */
-@media (max-width: 767px) {
-  :root { --gutter: 24px; }
+/* ===== 880px以下：ヘッダーはSPと同じ（ハンバーガーメニュー） ===== */
+@media (max-width: 880px) {
   html { scroll-padding-top: 74px; }
-  .sp-only { display: inline; }
-  .pc-only { display: none; }
-
-  .sec-label__ja, .sec-head__ja { font-size: 26px; }
-  .sec-head { margin-bottom: 40px; }
-
   /* Header / メニュー */
   .header__inner { height: 74px; padding-inline: 20px 16px; }
   .header__logo .logo { width: 201px; }
@@ -482,6 +476,20 @@ a:hover .link-arrow__txt,
   .gnav__list a { display: block; padding: 18px 0; font-size: 16px; }
   .gnav__list .gnav__contact { border: 0; margin-top: 32px; }
   .gnav__contact a { display: block; padding: 16px; background: var(--c-green); color: var(--c-white); }
+  .page { padding-top: 74px; }
+  .hero__en { position: static; text-align: left; font-size: 13px; line-height: 1.75; margin-bottom: 20px; }
+  .hero__title { margin-bottom: 32px; }
+}
+
+@media (max-width: 767px) {
+  :root { --gutter: 24px; }
+  html { scroll-padding-top: 74px; }
+  .sp-only { display: inline; }
+  .pc-only { display: none; }
+
+  .sec-label__ja, .sec-head__ja { font-size: 26px; }
+  .sec-head { margin-bottom: 40px; }
+
 
   /* Hero：タテ動画を画面いっぱいに */
   .hero__content { left: 24px; right: 24px; bottom: 56px; }
@@ -1516,7 +1524,7 @@ a.tag:hover { background: #f1efe8; }
 
 /* SPハンバーガーメニュー：グリーン背景 */
 .gnav__sub, .gnav__copy { display: none; }
-@media (max-width: 767px) {
+@media (max-width: 880px) {
   .is-menu-open .header { background: var(--c-green); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,.18); }
   .is-menu-open .header .header__logo, .is-menu-open .header.is-scrolled .header__logo { color: #fff; }
   .is-menu-open .header { box-shadow: none; border-bottom: 1px solid rgba(255,255,255,.18); }
@@ -1763,3 +1771,5 @@ a.tag:hover { background: #f1efe8; }
 .toc__list li { align-items: flex-start; }
 .toc__num { line-height: 1.7; }
 @media (max-width: 767px) { .toc { margin-top: 32px; padding: 16px 24px 26px; } }
+
+@media (max-width: 880px) { .gnav__list .gnav__sub { border-bottom: 0; } }
