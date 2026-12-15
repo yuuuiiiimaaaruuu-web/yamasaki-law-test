@@ -239,7 +239,7 @@ a:hover .link-arrow__txt,
 .advisor:hover .advisor__bg { transform: scale(1.08); }
 .advisor__inner {
   position: relative; z-index: 1; height: 100%;
-  padding: 32px clamp(12px, 5.5556vw, 80px);  /* 上下32px固定、左右は画面幅に応じて可変（最小12px） */
+  padding: 40px clamp(12px, 5.5556vw, 80px);  /* 上下40px固定、左右は画面幅に応じて可変（最小12px） */
   display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto;
   text-shadow: 0 1px 14px rgba(0,0,0,.28);
   column-gap: 40px;
@@ -500,9 +500,9 @@ a:hover .link-arrow__txt,
   .about__inner { padding-inline: var(--gutter); }
   .about__head .sec-label__en { font-size: 13px; }
   .about__lead { font-size: 28px; }
-  .about__body { width: auto; margin-top: 32px; }
+  .about__body { width: auto; margin-top: 36px; }
   .about__text { font-size: 15px; line-height: 2.1; }
-  .about__body .link-arrow { margin-top: 36px; }
+  .about__body .link-arrow { margin-top: 64px; }
 
 
   /* Service */
@@ -511,7 +511,7 @@ a:hover .link-arrow__txt,
   .service__main { row-gap: 48px; }
   .service-card__img { aspect-ratio: 16 / 9; }
   .service-card__head { margin: 20px 0 10px; }
-  .service-card__title { font-size: 21px; }
+  .service-card__title { font-size: 22px; }
   .service-card__text, .service-row__text { font-size: 13px; }
   .service__sub { grid-template-columns: minmax(0, 1fr); }
   .service__sub { row-gap: 32px; margin-top: 48px; }
@@ -531,11 +531,11 @@ a:hover .link-arrow__txt,
   /* Strength */
   .strength { --head: 64px; --pad: 64px; }
   .strength__container { padding-inline: var(--gutter); }
-  .strength__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 40px; }
+  .strength__inner { grid-template-columns: minmax(0, 1fr); gap: 64px; margin-top: 40px; }
   .strength__visual { justify-self: center; }
   .strength__photos { height: clamp(130px, calc(100svh - 600px), 290px); }
   .strength__num { right: -24px; bottom: -22px; font-size: 52px; }
-  .strength-item { padding: 18px 0; }
+  .strength-item { padding: 26px 0; }
   .strength-item__head { font-size: 19px; }
   .strength-item__text { font-size: 14px; padding-top: 10px; }
 
@@ -558,7 +558,7 @@ a:hover .link-arrow__txt,
   .column { padding-bottom: 90px; }
   .column__inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .column__list { margin-inline: -12px; }
-  .column__list a { grid-template-columns: 1fr auto; row-gap: 6px; padding: 22px 8px; align-items: start; }
+  .column__list a { grid-template-columns: 1fr auto; row-gap: 0; padding: 22px 8px; align-items: start; }
   .column__list .arrow { align-self: start; margin-top: 3px; }  /* タイトル1行目の上端と矢印の上端を揃える */
   .column__list time { grid-column: 1 / -1; }
   .column__title { white-space: normal; font-size: 14px; }
