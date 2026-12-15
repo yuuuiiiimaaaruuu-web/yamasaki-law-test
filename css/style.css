@@ -1777,12 +1777,6 @@ a.tag:hover { background: #f1efe8; }
 @media (max-width: 1200px) {
   .advisor { aspect-ratio: 1920 / 960; }  /* 高さを出す */
 }
-@media (min-width: 768px) and (max-width: 900px) {
-  /* 強み：写真とリストを半分ずつ */
-  .strength__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
-  .strength__visual { width: 100%; }
-  .strength__photos { height: auto; width: 100%; }
-}
 @media (min-width: 768px) and (max-width: 1000px) {
   /* ご依頼者の声：タイトルは左、文章とボタンは右、写真は下 */
   .voice__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 24px var(--gutter); padding-inline: var(--gutter) 0; align-items: start; }
@@ -1793,10 +1787,21 @@ a.tag:hover { background: #f1efe8; }
   .voice__img { grid-column: 1 / -1; grid-row: 3; margin-top: 24px; }
 }
 
-/* 強み（768〜900px）：背景は中身＋下80pxの高さに合わせる */
-@media (min-width: 768px) and (max-width: 900px) {
+/* 強み（768〜1079px）：縦並び・固定スクロールなし。3つとも本文まで開いて表示。背景は中身の高さに合わせる */
+@media (min-width: 768px) and (max-width: 1079px) {
   .strength { --pad: 80px; }
-  .strength__bgs { height: var(--sticky-h, 100svh); margin-bottom: calc(-1 * var(--sticky-h, 100svh)); }
+  .strength__bgs { position: absolute; inset: 0; height: auto; margin: 0; }
+  .strength__sticky { position: relative; }  /* 背景より前に表示（z-index:1は共通） */
+  .strength__container { padding-inline: var(--gutter); }
+  .strength__inner { grid-template-columns: minmax(0, 1fr); gap: 56px; margin-top: 40px; }
+  .strength__visual { justify-self: center; }
+  .strength__photos { height: clamp(320px, 42vw, 440px); }
+  .strength__num { right: -28px; bottom: -28px; font-size: 64px; }
+  .strength-item { border-top-color: #fff; }
+  .strength-item__head, .strength-item__text { opacity: 1; }
+  .strength-item__head:hover { opacity: 1; }
+  .strength-item__head { cursor: default; }
+  .strength-item__body { grid-template-rows: 1fr; }
 }
 
 /* 事務所案内（768〜900px）：写真は左、本文と経歴は右 */
