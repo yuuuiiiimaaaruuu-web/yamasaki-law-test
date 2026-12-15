@@ -1614,3 +1614,27 @@ a.tag:hover { background: #f1efe8; }
 @media (max-width: 767px) {
   .page-head__en, .dtl-head__en, .dtl-ttl__en, .inh-consult__en, .contact__en, .svc__en, .ab-principle__en { font-size: 14px; }
 }
+
+/* ===== 事務所案内ページ・下層共通（SP調整） ===== */
+.page-head__en { font-size: 18px; margin-top: 4px; }  /* 全下層ページ共通 */
+@media (max-width: 767px) {
+  .ab-anchors { gap: 12px 28px; }
+  .ab-anchors a { gap: 8px; }
+  /* 弁護士紹介：名前はSPでは写真の下、#444・中央 */
+  .ab-profile::after { display: none; }
+  .ab-profile figcaption { position: static; margin-top: 20px; color: #444; }
+  /* 経歴 */
+  .ab-career { margin-top: 40px; padding: 24px 32px; grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+  .ab-career__row { grid-template-columns: 72px minmax(0, 1fr); font-size: 13px; }
+  .ab-career__row dt, .ab-career__row dd { font-size: 13px; }
+  .ab-career__row + .ab-career__row { margin-top: 6px; }
+  .ab-career__row dd span + span { margin-top: 6px; }
+  .ab-principle__title { font-size: 20px; }
+  /* 事務所概要 */
+  .ab-outline-table dt, .ab-outline-table dd { margin: 0; font-size: 14px; line-height: 1.9; letter-spacing: .005em; }
+  .ab-outline-table dt { padding: 16px 0 8px; border-bottom: 0; line-height: 1.6; font-size: 15px; color: var(--c-gray); }
+  .ab-outline-table dd { padding: 0 0 16px; }
+  .ab-outline-table__row:first-child dt { padding-top: 16px; }
+  .ab-outline-table__row:first-child dd { padding-top: 0; }
+  .page-head__en { font-size: 14px; }
+}
