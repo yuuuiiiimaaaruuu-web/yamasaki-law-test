@@ -1839,3 +1839,17 @@ a.tag:hover { background: #f1efe8; }
   .svc__text { font-size: clamp(13px, 1.6vw, 15px); margin-top: clamp(24px, 3.3vw, 48px); }
   .svc .link-arrow { display: flex; width: fit-content; margin-left: auto; margin-top: clamp(24px, 3.3vw, 40px); }
 }
+
+/* よくあるご質問：開閉をゆっくり、Qは縦横中央 */
+.inh-faq__item { interpolate-size: allow-keywords; }
+.inh-faq__item::details-content {
+  block-size: 0; overflow: hidden; opacity: 0;
+  transition: block-size .7s cubic-bezier(.4, 0, .2, 1), opacity .7s ease, content-visibility .7s allow-discrete;
+}
+.inh-faq__item[open]::details-content { block-size: auto; opacity: 1; }
+.inh-faq__q { display: flex; align-items: center; justify-content: center; padding-bottom: 2px; }
+/* タブレット */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .dtl-matters__list { gap: 16px 32px; }
+  .advisor__inner { padding-block: 56px; }
+}
