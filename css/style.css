@@ -520,7 +520,7 @@ a:hover .link-arrow__txt,
   .service-row__title { font-size: 18px; }
   .service-row__text { font-size: 13px; line-height: 1.8; }
 
-  .advisor { margin-top: 80px; aspect-ratio: 800 / 1142; }
+  .advisor { margin-top: 80px; aspect-ratio: 800 / 1142; margin-inline: calc(12px - var(--gutter)); }  /* 外側の余白を24px→12pxに */
   .advisor__bg { object-position: center; }
   .advisor::after { background: linear-gradient(180deg, rgba(8,25,25,.35) 0%, rgba(8,25,25,0) 45%); }
   .advisor__inner { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto auto; row-gap: 0; }
