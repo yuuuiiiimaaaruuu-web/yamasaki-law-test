@@ -1758,3 +1758,8 @@ a.tag:hover { background: #f1efe8; }
   .col-cat__list a.is-current { border-color: transparent; }
 }
 @media (max-width: 767px) { .page-privacy .page-head__title { font-size: 32px; } }  /* 1行に収める */
+
+/* 目次：タイトルが折り返しても、数字は1行目と同じ高さ */
+.toc__list li { align-items: flex-start; }
+.toc__num { line-height: 1.7; }
+@media (max-width: 767px) { .toc { margin-top: 32px; padding: 16px 24px 26px; } }
