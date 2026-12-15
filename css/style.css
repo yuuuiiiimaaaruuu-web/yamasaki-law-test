@@ -1638,3 +1638,13 @@ a.tag:hover { background: #f1efe8; }
   .ab-outline-table__row:first-child dd { padding-top: 0; }
   .page-head__en { font-size: 14px; }
 }
+
+/* ===== 事務所案内 SP：区切り写真はPCと同じ配置で縮小、あいさつ写真は中央 ===== */
+@media (max-width: 767px) {
+  .ab-band { grid-template-columns: 66% 22%; column-gap: 4%; margin-top: 88px; margin-bottom: 56px; }
+  .ab-band__wide img { aspect-ratio: 1756 / 872; }  /* PCと同じ比率 */
+  .ab-band__doc { width: auto; margin: 16vw 0 0; }
+  .ab-profile { margin-inline: auto; }
+  .ab-principle__body { margin-top: 32px; font-size: 14px; line-height: 1.9; }
+  .ab-principle__en { margin-top: 8px; line-height: 1.6; }
+}
