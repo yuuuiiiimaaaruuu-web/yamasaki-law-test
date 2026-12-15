@@ -1516,7 +1516,7 @@ a.tag:hover { background: #f1efe8; }
 }
 
 /* about：プロフィールの名前を写真に重ねる（デザインどおり） */
-.ab-profile { position: relative; }
+.ab-profile { position: relative; align-self: start; }  /* 右の経歴が長くても、写真の高さのまま（名前が写真の下に取り残されない） */
 .ab-profile::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: linear-gradient(0deg, rgba(20,30,40,.55), rgba(20,30,40,0)); pointer-events: none; }
 .ab-profile figcaption { position: absolute; left: 0; right: 0; bottom: 20px; z-index: 1; margin-top: 0; color: #fff; }
 
