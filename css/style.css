@@ -1804,3 +1804,15 @@ a.tag:hover { background: #f1efe8; }
   .ab-career { margin-top: 40px; padding: 28px; grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
   .ab-career__row { grid-template-columns: 72px minmax(0, 1fr); font-size: 13px; }
 }
+
+/* ご依頼者の声（768〜1000px）：文章の列は文字の幅に合わせ、右の余白の隣へ */
+@media (min-width: 768px) and (max-width: 1000px) {
+  .voice__inner { grid-template-columns: minmax(0, 1fr) auto; }
+}
+/* フッター：1280pxまでは右の余白なし（コピーライトと右端をそろえる）。それ以上は幅に応じて最大80px */
+@media (min-width: 768px) {
+  .footer__nav { padding-right: 0; }
+}
+@media (min-width: 1281px) {
+  .footer__nav { padding-right: clamp(0px, calc((100vw - 1280px) * .5), 80px); }
+}
