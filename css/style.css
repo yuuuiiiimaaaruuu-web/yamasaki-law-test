@@ -1703,3 +1703,9 @@ a.tag:hover { background: #f1efe8; }
   .help-card { flex-direction: column; }
   .help-card__img { width: auto; margin-inline: 24px; }
 }
+
+/* 下層共通 SP：行間・間隔 */
+@media (max-width: 767px) {
+  .dtl-head { gap: 16px; }
+  .help-card__title, .dtl-lead__catch { line-height: 1.4; }
+}
