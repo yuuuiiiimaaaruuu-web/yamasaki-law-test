@@ -62,7 +62,6 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .sec-label__ja, .sec-head__ja {
   font-family: var(--ff-serif); font-weight: 400;
   font-size: 32px; letter-spacing: .08em; line-height: 1.5;
-  margin-top: 4px;
 }
 .sec-label--white { color: var(--c-white); }
 .sec-head { text-align: center; margin-bottom: 64px; }
@@ -443,7 +442,7 @@ a:hover .link-arrow__txt,
   .about__inner { padding-inline: var(--gutter); }
   .about__lead { font-size: 34px; }
   .service__main { column-gap: 32px; }
-  .service-row a { grid-template-columns: 180px 1fr; gap: 28px; }
+  .service-row a { grid-template-columns: 128px 1fr; gap: 24px; }
   .advisor__inner { padding: 56px; }
   .advisor__title { font-size: 28px; }
   .strength__inner { gap: 72px; }
@@ -512,12 +511,13 @@ a:hover .link-arrow__txt,
   .service { padding: 0 0 80px; }
   .service__main { grid-template-columns: minmax(0, 1fr); }
   .service__main { row-gap: 48px; }
-  .service-card__head { margin: 22px 0 12px; }
+  .service-card__img { aspect-ratio: 16 / 9; }
+  .service-card__head { margin: 20px 0 10px; }
   .service-card__title { font-size: 21px; }
-  .service-card__text, .service-row__text { font-size: 14px; }
+  .service-card__text, .service-row__text { font-size: 13px; }
   .service__sub { grid-template-columns: minmax(0, 1fr); }
   .service__sub { row-gap: 32px; margin-top: 48px; }
-  .service-row a { grid-template-columns: 136px 1fr; gap: 18px; align-items: start; }  /* 画像とタイトルを上揃え */
+  .service-row a { grid-template-columns: 128px 1fr; gap: 18px; align-items: start; }  /* 画像とタイトルを上揃え */
   .service-row__head { margin-bottom: 8px; gap: 12px; }
   .service-row__title { font-size: 18px; }
   .service-row__text { font-size: 13px; line-height: 1.8; }
@@ -1559,3 +1559,8 @@ a.tag:hover { background: #f1efe8; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 12H17' stroke='white' stroke-width='2'/%3E%3Cpath d='M11.9238 6L17.9238 12L11.9238 18' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
 }
 .advisor:hover .link-arrow--white .arrow { background: var(--c-green); border-color: var(--c-green); }
+
+/* タブレット（〜900px）：サブの取扱業務（観光法務・相続）は1列にして、タイトルが折り返さないように */
+@media (max-width: 900px) {
+  .service__sub { grid-template-columns: minmax(0, 1fr); row-gap: 40px; margin-top: 56px; }
+}
