@@ -1820,3 +1820,13 @@ a.tag:hover { background: #f1efe8; }
 /* フッターの住所：タブレット幅（768〜1200px）では「53-9」の後で改行 */
 .br-tab { display: none; }
 @media (min-width: 768px) and (max-width: 1200px) { .br-tab { display: inline; } }
+
+/* 事務所案内（〜880px）：セクションのタイトルは本文の上（SPと同じ縦並び）。あいさつは写真｜本文のまま */
+@media (max-width: 880px) {
+  .ab-split:not(.ab-greeting__body) { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+}
+/* 区切り写真（768〜1000px）：右の余白を狭く */
+@media (min-width: 768px) and (max-width: 1000px) {
+  .ab-band { grid-template-columns: 66% 22%; column-gap: 4%; }
+  .ab-band__doc { margin-top: 16vw; }
+}
