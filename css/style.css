@@ -1745,3 +1745,16 @@ a.tag:hover { background: #f1efe8; }
 /* お問い合わせ帯の英語タイトル：白い正方形 */
 .contact__en::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: #fff; vertical-align: .1em; }
 @media (max-width: 767px) { .contact__en::before { width: 4px; height: 4px; vertical-align: .2em; } }
+
+/* ===== 追加調整 ===== */
+.privacy-sec { min-height: 40vh; }
+/* 下層ページのタイトルも、先頭の文字を英語の左端にそろえる */
+.page-head__title, .dtl-head__title { margin-left: -.1em; }
+@media (max-width: 767px) {
+  .vc__meta { display: flex; justify-content: flex-end; gap: 16px; }
+  .vc-qa__q { font-size: 18px; }
+  /* コラムのカテゴリー：PCと同じ形（角丸・枠線なし） */
+  .col-cat__list a { padding: 2px 10px; border: 0; border-radius: 1px; font-size: 14px; }
+  .col-cat__list a.is-current { border-color: transparent; }
+}
+@media (max-width: 767px) { .page-privacy .page-head__title { font-size: 32px; } }  /* 1行に収める */
