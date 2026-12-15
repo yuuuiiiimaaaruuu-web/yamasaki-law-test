@@ -1648,3 +1648,9 @@ a.tag:hover { background: #f1efe8; }
   .ab-principle__body { margin-top: 32px; font-size: 14px; line-height: 1.9; }
   .ab-principle__en { margin-top: 8px; line-height: 1.6; }
 }
+
+/* 取扱業務一覧（SP）：英文の上余白4px、「詳細を見る」は右寄せ */
+@media (max-width: 767px) {
+  .svc__en { margin-top: 4px; }
+  .svc .link-arrow { display: flex; width: fit-content; margin-left: auto; }
+}
