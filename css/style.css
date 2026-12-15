@@ -1732,3 +1732,9 @@ a.tag:hover { background: #f1efe8; }
   .inh-hcard__list li { padding-left: 16px; margin-top: 0; font-size: 15px; line-height: 2; }
   .inh-hcard__group + .inh-hcard__group { margin-top: 36px; }
 }
+
+@media (max-width: 767px) {
+  .adv-fee__lead br { display: none; }  /* 顧問料の導入文はSPで改行なし */
+  .adv-fee__lead { word-break: normal; text-wrap: wrap; }
+  .adv-faq { padding: 80px 0 80px; }
+}
