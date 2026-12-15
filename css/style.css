@@ -1738,3 +1738,6 @@ a.tag:hover { background: #f1efe8; }
   .adv-fee__lead { word-break: normal; text-wrap: wrap; }
   .adv-faq { padding: 80px 0 80px; }
 }
+
+/* 緑背景のセクションでは、英語タイトルの正方形を白に */
+.adv-service .dtl-ttl__en::before { background: #fff; }
