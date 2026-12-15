@@ -1741,3 +1741,7 @@ a.tag:hover { background: #f1efe8; }
 
 /* 緑背景のセクションでは、英語タイトルの正方形を白に */
 .adv-service .dtl-ttl__en::before { background: #fff; }
+
+/* お問い合わせ帯の英語タイトル：白い正方形 */
+.contact__en::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: #fff; vertical-align: .1em; }
+@media (max-width: 767px) { .contact__en::before { width: 4px; height: 4px; vertical-align: .2em; } }
