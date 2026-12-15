@@ -64,7 +64,6 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   font-size: 32px; letter-spacing: .08em; line-height: 1.5;
 }
 .sec-label--white { color: var(--c-white); }
-.sec-head { text-align: center; margin-bottom: 64px; }
 
 /* ===== 共通：矢印リンク ===== */
 /* 矢印はSVGで描画。ホバーで矢印が右へ抜け、左から戻ってくる */
@@ -240,7 +239,7 @@ a:hover .link-arrow__txt,
 .advisor:hover .advisor__bg { transform: scale(1.08); }
 .advisor__inner {
   position: relative; z-index: 1; height: 100%;
-  padding: clamp(24px, 5.5556vw, 80px);  /* 画面幅に応じて可変 */
+  padding: 32px clamp(12px, 5.5556vw, 80px);  /* 上下32px固定、左右は画面幅に応じて可変（最小12px） */
   display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto;
   text-shadow: 0 1px 14px rgba(0,0,0,.28);
   column-gap: 40px;
@@ -525,16 +524,16 @@ a:hover .link-arrow__txt,
   .advisor__bg { object-position: center; }
   .advisor::after { background: linear-gradient(180deg, rgba(8,25,25,.35) 0%, rgba(8,25,25,0) 45%); }
   .advisor__inner { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto auto; row-gap: 0; }
-  .advisor__title { font-size: 28px; }
-  .advisor__text { grid-row: 3; }
-  .advisor .link-arrow { grid-row: 4; margin-top: 24px; justify-self: start; }
+  .advisor__title { font-size: clamp(22px, 7.18vw, 28px); }  /* 画面幅に応じて可変 */
+  .advisor__text { grid-row: 3; font-size: clamp(12px, 3.4vw, 14px); }
+  .advisor .link-arrow { grid-row: 4; margin-top: 16px; justify-self: start; }
 
   /* Strength */
   .strength { --head: 64px; --pad: 64px; }
   .strength__container { padding-inline: var(--gutter); }
-  .strength__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 24px; }
+  .strength__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 40px; }
   .strength__visual { justify-self: center; }
-  .strength__photos { height: clamp(150px, calc(100svh - 540px), 340px); }
+  .strength__photos { height: clamp(130px, calc(100svh - 600px), 290px); }
   .strength__num { right: -24px; bottom: -22px; font-size: 52px; }
   .strength-item { padding: 18px 0; }
   .strength-item__head { font-size: 19px; }
@@ -559,8 +558,8 @@ a:hover .link-arrow__txt,
   .column { padding-bottom: 90px; }
   .column__inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .column__list { margin-inline: -12px; }
-  .column__list a { grid-template-columns: 1fr auto; row-gap: 6px; padding: 22px 8px; align-items: center; }
-  .column__list .arrow { align-self: center; }
+  .column__list a { grid-template-columns: 1fr auto; row-gap: 6px; padding: 22px 8px; align-items: start; }
+  .column__list .arrow { align-self: start; margin-top: 3px; }  /* タイトル1行目の上端と矢印の上端を揃える */
   .column__list time { grid-column: 1 / -1; }
   .column__title { white-space: normal; font-size: 14px; }
 
