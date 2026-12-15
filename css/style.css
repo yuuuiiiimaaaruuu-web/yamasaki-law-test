@@ -1709,3 +1709,8 @@ a.tag:hover { background: #f1efe8; }
   .dtl-head { gap: 16px; }
   .help-card__title, .dtl-lead__catch { line-height: 1.4; }
 }
+
+@media (max-width: 767px) {
+  .help-card__title br { display: none; }       /* SPは見出しの改行なし */
+  .help-card__head { padding-right: 24px; }     /* 見出しの右にも余白 */
+}
