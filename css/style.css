@@ -1672,3 +1672,23 @@ a.tag:hover { background: #f1efe8; }
   .sv-card { margin-inline: calc(12px - var(--gutter)); background: var(--c-bg); box-shadow: inset 0 0 50px rgba(0, 0, 0, .07); }
   .sv-group__title { font-size: 20px; }
 }
+
+/* ===== 下層ページ共通 SP ===== */
+@media (max-width: 767px) {
+  .sv-card { padding: 48px 24px 56px; }
+  .page-sv .contact-sec { padding-top: 80px; }
+  /* ページ内リンク：幅をそろえて横並び（3列／.ab-anchors--2 は2列） */
+  .ab-anchors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
+  .ab-anchors--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dtl-head__text .ab-anchors, .page-head > .ab-anchors { margin-top: 32px; }
+  .page-head--img .page-head__text { grid-template-rows: auto auto auto; row-gap: 32px; }
+  .page-head--img { grid-template-columns: minmax(0, 1fr); row-gap: 20px; padding-bottom: 32px; }
+  /* リード文はSPで改行なし */
+  .dtl-lead__text br, .sv-lead__text br, .adv-intro__text br { display: none; }
+  .help-card { flex-direction: column-reverse; gap: 24px; padding: 24px 0 32px; overflow: hidden; }
+  .dtl-ttl__ja { font-size: 28px; margin-top: 4px; }
+}
+@media (max-width: 767px) {
+  /* リード文：文節改行（auto-phrase）をやめ、行いっぱいに流す */
+  .page-detail .dtl-lead__text, .sv-lead__text, .adv-intro__text { word-break: normal; text-wrap: wrap; }
+}
