@@ -1073,12 +1073,11 @@ a.tag:hover { background: #f1efe8; }
 .col-cat__list a:hover { background: #f1efe8; }
 .col-cat__list a.is-current { background: var(--c-green); color: var(--c-white); }
 
-.col-list { border-top: 1px solid var(--c-line); }
+.col-list { border-top: 1px solid var(--c-line); margin-inline: -16px; }  /* TOPと同じく、ホバー背景を左右に広げる分、線も同じ幅に */
 .col-item { border-bottom: 1px solid var(--c-line); }
 .col-item[hidden] { display: none; }
-.col-item a { display: block; padding: 32px 0 34px; transition: background-color .3s; }
+.col-item a { display: block; padding: 32px 16px 34px; transition: background-color .3s; }
 .col-item a:hover { background: #f1f0ec; }
-.col-item a:hover .col-item__title { text-decoration: underline; text-underline-offset: 4px; }
 .col-item__meta { display: flex; align-items: center; gap: 22px; font-size: 13px; letter-spacing: .02em; }
 .col-item__title { margin-top: 12px; font-size: 15px; line-height: 1.7; letter-spacing: .04em; }
 .col-list__empty { padding: 40px 0; font-size: 15px; }
@@ -1161,9 +1160,10 @@ a.tag:hover { background: #f1efe8; }
   .col-cat__list { display: flex; gap: 8px; width: max-content; padding-inline: var(--gutter); }
   .col-cat__list a { padding: 4px 14px; border: 1px solid var(--c-line); border-radius: 999px; font-size: 13px; }
   .col-cat__list a.is-current { border-color: var(--c-green); }
-  .col-item a { padding: 24px 0; }
+  .col-item a { padding: 24px 8px; }
   .col-item__meta { gap: 14px; font-size: 12px; }
   .col-item__title { font-size: 14px; margin-top: 8px; }
+  .col-list { margin-inline: -12px; }
   .pager { margin-top: 48px; }
 
   .post { padding: 48px var(--gutter) 96px; }
