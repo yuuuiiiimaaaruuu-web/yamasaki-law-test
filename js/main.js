@@ -111,15 +111,8 @@
   const sticky = sec.querySelector('.strength__sticky');
   const STEP = 0.7;  // 1項目あたりのスクロール量（画面の高さ×0.7）
   let padTop = 0, pinTop = 0, range = 0;
-  const tablet = window.matchMedia('(min-width: 768px) and (max-width: 1079px)');  // タブレットは固定せず、3つとも開いて表示
   const layout = () => {
     const bgsWrap = sec.querySelector('.strength__bgs');
-    if (tablet.matches) {
-      sec.style.height = ''; sticky.style.top = ''; bgsWrap.style.top = '';
-      sec.style.removeProperty('--sticky-h');
-      activate(0);
-      return;
-    }
     const vh = window.innerHeight;
     padTop = parseFloat(getComputedStyle(sec).paddingTop);
     const h = sticky.offsetHeight;
@@ -140,7 +133,6 @@
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      if (tablet.matches) { ticking = false; return; }
       activate(Math.min(total - 1, Math.floor(progress() * total)));
       ticking = false;
     });
@@ -154,7 +146,6 @@
   // 項目をクリックしたら、その強みが表示される位置までスクロール
   items.forEach((el, i) => {
     el.querySelector('.strength-item__head').addEventListener('click', () => {
-      if (tablet.matches) return;
       const top = sec.getBoundingClientRect().top + window.scrollY + padTop - pinTop + range * ((i + 0.5) / total);
       window.scrollTo({ top, behavior: 'smooth' });
     });
