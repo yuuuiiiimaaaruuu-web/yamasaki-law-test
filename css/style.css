@@ -1654,3 +1654,11 @@ a.tag:hover { background: #f1efe8; }
   .svc__en { margin-top: 4px; }
   .svc .link-arrow { display: flex; width: fit-content; margin-left: auto; }
 }
+
+/* 事務所案内 SP：概要の1行目も他の行と同じ余白、あいさつ・区切り写真の余白 */
+@media (max-width: 767px) {
+  .ab-outline-table__row:first-child dt { padding: 16px 0 8px; }
+  .ab-outline-table__row:first-child dd { padding: 0 0 16px; }
+  .ab-greeting__body { grid-template-columns: minmax(0, 1fr); row-gap: 40px; margin-top: 48px; }
+  .ab-band { margin-bottom: 0; }
+}
