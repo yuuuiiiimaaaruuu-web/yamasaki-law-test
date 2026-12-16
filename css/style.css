@@ -194,7 +194,7 @@ a:hover .link-arrow__txt,
 
 /* ===== Service ===== */
 .service { position: relative; z-index: 1; padding: 120px 0 120px; }
-.service__main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; }
+.service__main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 3.125vw, 48px); }  /* 画面幅に応じて可変（1280pxで40px） */
 .service-card { position: relative; }
 .service-card__img, .service-row__img, .voice__img { overflow: hidden; background: #ddd; }
 .service-card__img img, .service-row__img img, .voice__img img {
@@ -207,11 +207,11 @@ a:hover .link-arrow__txt,
 .service-card__text { font-size: 15px; line-height: 1.8; letter-spacing: .005em; color: #666; }
 
 .service__sub {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 60px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 5.625vw, 80px);  /* 1280pxで72px */
   margin-top: 72px;
 }
 .service-row { position: relative; }
-.service-row a { display: grid; grid-template-columns: 260px 1fr; gap: 50px; align-items: center; }
+.service-row a { display: grid; grid-template-columns: 260px 1fr; gap: clamp(20px, 2.8125vw, 44px); align-items: center; }  /* 1280pxで36px */
 .service-row__img { aspect-ratio: 260 / 182; }
 .service-row__head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
 .service-row__title { font-family: var(--ff-serif); font-weight: 400; font-size: 24px; letter-spacing: .04em; }
@@ -438,8 +438,7 @@ a:hover .link-arrow__txt,
   .gnav__list a { font-size: 13px; white-space: nowrap; letter-spacing: .03em; }
   .gnav__contact a { min-width: 0; padding: 8px 16px; white-space: nowrap; }
   .about__inner { padding-inline: var(--gutter); }
-  .service__main { column-gap: 32px; }
-  .service-row a { grid-template-columns: 128px 1fr; gap: 24px; }
+  .service-row a { grid-template-columns: 128px 1fr; }
   .strength__inner { gap: 72px; }
   .strength__container { padding-inline: var(--gutter); }
   .footer__col { width: 190px; }
