@@ -536,9 +536,9 @@ a:hover .link-arrow__txt,
   .strength__container { padding-inline: var(--gutter); }
   .strength__inner { grid-template-columns: minmax(0, 1fr); gap: 64px; margin-top: 40px; }
   .strength__visual { justify-self: center; }
-  .strength__photos { height: clamp(130px, calc(100svh - 600px), 290px); }
+  .strength__photos { height: clamp(140px, calc(100svh - 516px), 320px); }
   .strength__num { right: -24px; bottom: -22px; font-size: 52px; }
-  .strength-item { padding: 26px 0; }
+  .strength-item { padding: 12px 0; }
   .strength-item__head { font-size: 19px; }
   .strength-item__text { font-size: 14px; padding-top: 10px; }
 
