@@ -156,9 +156,9 @@ a:hover .link-arrow__txt,
   position: absolute; right: 0; bottom: 0;
   font-family: var(--ff-en); font-size: 15px; line-height: 1.75; letter-spacing: .08em; text-align: right;
 }
-.hero__title { line-height: 0; margin-bottom: 40px; }
+.hero__title { line-height: 0; margin-bottom: 32px; }
 .hero__title img {  /* タイトルはSVG（白）＋ドロップシャドウ */
-  display: block; width: clamp(320px, calc(8.93vw + 251px), 380px); height: auto;  /* 画面幅に応じて可変（768px=320px〜1440px=380px） */
+  display: block; width: clamp(280px, calc(7.81vw + 220px), 340px); height: auto;  /* 画面幅に応じて可変（768px=280px／1280px=320px／上限340px） */
   filter: drop-shadow(0 2px 12px rgba(0,0,0,.28));
 }
 .hero__tags { display: flex; gap: 16px; }
@@ -491,7 +491,7 @@ a:hover .link-arrow__txt,
   .hero__content { bottom: 56px; }
   .hero__en { position: static; text-align: left; font-size: 13px; line-height: 1.75; margin-bottom: 20px; }
   .hero__title { margin-bottom: 32px; }
-  .hero__title img { width: clamp(200px, 66vw, 320px); }  /* スマホも画面幅に応じて可変 */
+  .hero__title img { width: clamp(200px, 66vw, 280px); }  /* スマホも画面幅に応じて可変 */
   .hero__tags { gap: 8px; flex-wrap: wrap; }
   .hero__tags a { min-width: 0; font-size: 15px; padding: 7px 14px; }
   .hero__overlay {
