@@ -1607,6 +1607,13 @@ a.tag:hover { background: #f1efe8; }
 .sec-label__en, .sec-head__en { margin-bottom: 2px; }
 .sec-label__ja, .sec-head__ja { margin-top: 2px; }
 .about__head .sec-label__en { margin-bottom: 0; }
+@media (min-width: 768px) {
+  .about__head .sec-label__en { margin-bottom: 4px; }
+  .about__lead { margin-left: -.04em; }  /* 明朝の字の左の空きを打ち消して、緑の四角と左端をそろえる */
+}
+@media (max-width: 767px) {
+  .about__lead { margin-left: -.03em; }
+}
 /* 顧問弁護士バナーの欧文タイトルにも白い正方形 */
 .advisor__en::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: #fff; vertical-align: .08em; }
 @media (max-width: 767px) {
