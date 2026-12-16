@@ -555,7 +555,7 @@ a:hover .link-arrow__txt,
   .column { padding-top: 80px; }
   .contact__inner { padding: 56px 20px 56px; }
   .contact__title { font-size: 28px; margin: 0 0 32px; }
-  .contact__text { font-size: 14px; text-align: left; }
+  .contact__text { font-size: 14px; }
   .contact__text br { display: none; }  /* SPは改行せず、文章を流して読みやすく */
   .contact__btn { width: 100%; height: 58px; margin-top: 36px; padding: 0 16px 0 20px; font-size: 15px; }
 
@@ -577,7 +577,7 @@ a:hover .link-arrow__txt,
   .footer__col, .footer__col:last-child { width: auto; flex: 1; }
   .footer__col > li > a, .footer__sub a { font-size: 14px; }
   .footer__nav { padding-right: 0; }
-  .footer__copy { margin-top: 0; text-align: left; }
+  .footer__copy { margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -907,7 +907,7 @@ a:hover .link-arrow__txt,
 }
 
 @media (max-width: 767px) {
-  .sv-lead { padding-top: 64px; text-align: left; }
+  .sv-lead { padding-top: 64px; }
   .sv-lead__title { font-size: 28px; }
   .sv-lead__text { margin-top: 32px; font-size: 14px; line-height: 1.95; }
   .sv-detail { padding-top: 64px; }
@@ -1029,7 +1029,7 @@ a:hover .link-arrow__txt,
   .help-card__head { padding-left: 20px; }
   .help-card__title { font-size: 20px; }
   .help-card__text { font-size: 14px; padding-inline: 24px; margin-top: 16px; }
-  .dtl-help__note { text-align: left; }
+  .dtl-help__note { }
 
   .dtl-strength { padding: 72px 0 80px; }
   .dtl-strength__list { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 40px; }
@@ -1868,31 +1868,10 @@ a.tag:hover { background: #f1efe8; }
   .radios { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 4px; }
 }
 
-/* ===== 弁護士あいさつ：本文 → 写真（小さめ・名前は写真の下）→ 経歴 の縦並び（全幅共通） ===== */
-.ab-split.ab-greeting__body { display: block; }
-.ab-greeting__main { display: block; width: min(800px, 100%); margin-left: auto; }
-.ab-greeting__text { padding-top: 0; }
-.ab-greeting__main .ab-profile { width: 200px; margin: 48px 0 0; align-self: auto; }
-.ab-greeting__main .ab-profile::after { display: none; }
-.ab-greeting__main .ab-profile figcaption { position: static; margin-top: 20px; color: #444; font-family: var(--ff-serif); }
-.ab-greeting__main .ab-profile__role, .ab-greeting__main .ab-profile__name, .ab-greeting__main .ab-profile__en { font-family: var(--ff-serif); font-weight: 400; }
-.ab-greeting__main .ab-profile__name { font-size: 22px; }
-.ab-greeting__main .ab-profile__en { font-size: 13px; letter-spacing: .1em; }
-.ab-greeting__main .ab-career { margin-top: 48px; }
-@media (max-width: 1239px) { .ab-greeting__main { width: 100%; } }
-@media (max-width: 767px) {
-  .ab-greeting__main .ab-profile { width: min(200px, 56%); margin: 32px auto 0; }
-  .ab-greeting__main .ab-career { margin-top: 40px; }
-}
-@media (min-width: 1240px) {
-  .ab-split.ab-greeting__body { padding-left: 0; }
-  .ab-greeting__main .ab-career {
-    padding: 56px 40px 56px 84px; grid-template-columns: 126px minmax(0, 1fr); row-gap: 0;
-    font-size: inherit; line-height: inherit;
-  }
-  .ab-greeting__main .ab-career__label { font-size: 15px; }
-  .ab-greeting__main .ab-career__row { grid-template-columns: 110px minmax(0, 1fr); font-size: 14px; letter-spacing: 0; }
-  .ab-greeting__main .ab-career__row dt, .ab-greeting__main .ab-career__row dd { font-size: 14px; }
-  .ab-greeting__main .ab-career__row + .ab-career__row { margin-top: 16px; }
-  .ab-greeting__main .ab-career__row dd span + span { margin-top: 16px; }
-}
+
+/* 弁護士あいさつ：役職・名前は写真の下（重ねない）・明朝体 */
+.ab-profile::after { display: none; }
+.ab-profile figcaption { position: static; margin-top: 20px; color: #444; font-family: var(--ff-serif); }
+.ab-profile__role, .ab-profile__name, .ab-profile__en { font-family: var(--ff-serif); font-weight: 400; color: #444; }
+.ab-profile__name { font-size: 22px; }
+.ab-profile__en { font-size: 13px; letter-spacing: .1em; }
