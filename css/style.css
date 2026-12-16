@@ -158,7 +158,7 @@ a:hover .link-arrow__txt,
 }
 .hero__title { line-height: 0; margin-bottom: 32px; }
 .hero__title img {  /* タイトルはSVG（白）＋ドロップシャドウ */
-  display: block; width: clamp(280px, calc(7.81vw + 220px), 340px); height: auto;  /* 画面幅に応じて可変（768px=280px／1280px=320px／上限340px） */
+  display: block; width: clamp(250px, calc(5.47vw + 210px), 290px); height: auto;  /* 画面幅に応じて可変（768px=252px／1280px=280px／上限290px） */
   filter: drop-shadow(0 2px 12px rgba(0,0,0,.28));
 }
 .hero__tags { display: flex; gap: 16px; }
@@ -1874,3 +1874,16 @@ a.tag:hover { background: #f1efe8; }
 .ab-profile__role, .ab-profile__name, .ab-profile__en { font-family: var(--ff-serif); font-weight: 400; color: #444; }
 .ab-profile__name { font-size: 22px; }
 .ab-profile__en { font-size: 13px; letter-spacing: .1em; }
+
+/* 取扱業務・顧問弁護士：冒頭の英語とページ内リンクの間隔を事務所案内に合わせる */
+@media (min-width: 768px) {
+  .page-head > .ab-anchors, .dtl-head__text .ab-anchors { margin-top: 48px; }
+}
+@media (min-width: 1201px) {
+  .page-head > .ab-anchors, .dtl-head__text .ab-anchors { margin-top: 64px; }
+}
+/* 事務所案内：役職・名前は写真の左端（本文と同じ左揃え） */
+.ab-profile figcaption { justify-items: start; text-align: left; }
+@media (max-width: 880px) {
+  .ab-profile { margin-inline: 0; }
+}
