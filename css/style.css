@@ -986,8 +986,7 @@ a:hover .link-arrow__txt,
 .st-card { padding: 24px 24px 48px; background: var(--c-white); border-radius: 8px; }
 .st-card__top { display: flex; justify-content: space-between; align-items: flex-start; }
 .st-card__num { font-family: var(--ff-en); font-size: 14px; letter-spacing: .08em; color: var(--c-gray); }
-.st-card__icon { display: block; width: 60px; height: 60px; color: var(--c-green); }
-.st-card__icon svg { display: block; width: 100%; height: 100%; }
+.st-card__icon { width: 60px; height: 60px; background: var(--c-green); }
 .st-card__title { font-family: var(--ff-serif); font-weight: 400; font-size: 24px; line-height: 1.6; letter-spacing: .04em; margin-top: 24px; }
 .st-card__text { font-size: 14px; line-height: 1.8; margin-top: 24px; }
 
