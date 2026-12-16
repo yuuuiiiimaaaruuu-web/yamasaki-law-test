@@ -1897,7 +1897,7 @@ a.tag:hover { background: #f1efe8; }
   .ab-career__row dd span + span { margin-top: 4px; }
 }
 @media (min-width: 768px) and (max-width: 1239px) {
-  .ab-split.ab-greeting__body { grid-template-columns: clamp(170px, 22vw, 240px) minmax(0, 1fr); }
+  .ab-split.ab-greeting__body { grid-template-columns: 46vw minmax(0, 1fr); column-gap: 32px; }  /* 写真は画面幅の約半分 */
   .ab-profile { width: 100%; }
 }
 @media (max-width: 767px) {
@@ -1906,4 +1906,8 @@ a.tag:hover { background: #f1efe8; }
 @media (min-width: 1240px) {
   .ab-greeting__body { grid-template-columns: 200px minmax(0, 420px) 320px; }
   .ab-profile { width: 100%; margin-inline: 0; }
+}
+@media (min-width: 768px) and (max-width: 1239px) {
+  .ab-career { padding: 32px 24px 31px; grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .ab-career__row { grid-template-columns: 56px minmax(0, 1fr); font-size: 13px; }
 }
