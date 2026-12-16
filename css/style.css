@@ -1882,8 +1882,11 @@ a.tag:hover { background: #f1efe8; }
 @media (min-width: 1201px) {
   .page-head > .ab-anchors, .dtl-head__text .ab-anchors { margin-top: 64px; }
 }
-/* 事務所案内：役職・名前は写真の左端（本文と同じ左揃え） */
-.ab-profile figcaption { justify-items: start; text-align: left; }
+/* 事務所案内：写真は小さめ、役職・名前は写真の真下で中央揃え */
+.ab-profile figcaption { justify-items: center; text-align: center; }
+@media (min-width: 1240px) {
+  .ab-profile { width: 200px; margin-inline: auto; }
+}
 @media (max-width: 880px) {
-  .ab-profile { margin-inline: 0; }
+  .ab-profile { margin-inline: auto; }
 }
