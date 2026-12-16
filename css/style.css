@@ -956,7 +956,7 @@ a:hover .link-arrow__txt,
 }
 .dtl-head__en { font-family: var(--ff-en); font-size: 24px; letter-spacing: .08em; line-height: 1.4; margin-top: 8px; }
 .dtl-head__img { flex: none; width: min(480px, 40%); border-radius: 8px; overflow: hidden; }
-.dtl-head__img img { width: 100%; aspect-ratio: 480 / 307; object-fit: cover; }
+.dtl-head__img img { width: 100%; aspect-ratio: 1994 / 1098; object-fit: cover; }  /* 写真の比率のまま（見切れなし） */
 
 /* ----- Lead ----- */
 .dtl-lead { padding: 128px 0 160px; text-align: center; }
@@ -1203,7 +1203,7 @@ a.tag:hover { background: #f1efe8; }
 .vc__meta span { display: block; }
 
 .vc__main { padding: 176px 0 140px; min-width: 0; }
-.vc__img img { width: 100%; aspect-ratio: 992 / 536; object-fit: cover; }
+.vc__img img { width: 100%; aspect-ratio: 1994 / 1098; object-fit: cover; }
 .vc-qa { position: relative; padding-left: 24px; }
 .vc__img + .vc-qa { margin-top: 64px; }
 .vc-qa + .vc-qa { margin-top: 76px; }
@@ -1235,7 +1235,7 @@ a.tag:hover { background: #f1efe8; }
   .vc__meta { position: static; margin-top: 20px; font-size: 14px; }
   .vc__main { padding: 32px 0 72px; }
   .vc__img { margin-inline: calc(var(--gutter) * -1); }
-  .vc__img img { aspect-ratio: 4 / 3; }
+  .vc__img img { aspect-ratio: 1994 / 1098; }
   .vc__img + .vc-qa { margin-top: 40px; }
   .vc-qa + .vc-qa { margin-top: 48px; }
   .vc-qa__q { font-size: 17px; }
