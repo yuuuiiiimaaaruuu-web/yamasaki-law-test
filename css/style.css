@@ -1162,7 +1162,7 @@ a.tag:hover { background: #f1efe8; }
   .col-cat__list a { padding: 4px 14px; border: 1px solid var(--c-line); border-radius: 999px; font-size: 13px; }
   .col-cat__list a.is-current { border-color: var(--c-green); }
   .col-item a { padding: 24px 8px; align-items: start; column-gap: 16px; }
-  .col-item .arrow { margin-top: 3px; }
+  .col-item .arrow { grid-row: 2; align-self: start; margin-top: 10px; }  /* TOPと同じく、矢印はタイトル行（1行目）の高さに */
   .col-item__meta { gap: 14px; font-size: 12px; }
   .col-item__title { font-size: 14px; margin-top: 8px; }
   .col-list { margin-inline: -12px; }
