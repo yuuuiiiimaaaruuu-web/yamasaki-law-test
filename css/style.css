@@ -151,7 +151,7 @@ a:hover .link-arrow__txt,
               linear-gradient(90deg, rgba(20,30,40,.35) 0%, rgba(20,30,40,.1) 45%, rgba(20,30,40,0) 70%),
               linear-gradient(0deg, rgba(20,30,40,.25) 0%, rgba(20,30,40,0) 40%);
 }
-.hero__content { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 60px; }
+.hero__content { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 56px; }
 .hero__en {  /* PC：右下に右揃え（タグの下端にそろえる） */
   position: absolute; right: 0; bottom: 0;
   font-family: var(--ff-en); font-size: 15px; line-height: 1.75; letter-spacing: .08em; text-align: right;
