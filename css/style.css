@@ -1405,7 +1405,7 @@ a.tag:hover { background: #f1efe8; }
   .ab-greeting__text { font-size: 15px; }
   .ab-greeting__text p + p { margin-top: 28px; }
   .ab-career {
-    align-self: start; margin-top: 0; padding: 40px 24px 40px 32px;
+    align-self: start; margin-top: 0; padding: 32px 40px 31px 40px;
     grid-template-columns: minmax(0, 1fr); row-gap: 20px;
     font-size: 12px; line-height: 1.8;
   }
@@ -1902,4 +1902,8 @@ a.tag:hover { background: #f1efe8; }
 }
 @media (max-width: 767px) {
   .ab-profile { width: 50vw; }
+}
+@media (min-width: 1240px) {
+  .ab-greeting__body { grid-template-columns: 200px minmax(0, 420px) 320px; }
+  .ab-profile { width: 100%; margin-inline: 0; }
 }
