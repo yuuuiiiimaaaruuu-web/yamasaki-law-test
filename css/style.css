@@ -1890,3 +1890,16 @@ a.tag:hover { background: #f1efe8; }
 @media (max-width: 880px) {
   .ab-profile { margin-inline: auto; }
 }
+
+/* 事務所案内 あいさつ：タブレットの経歴の行間／写真は画面幅に応じて可変（縦並びの幅は画面の半分） */
+@media (min-width: 768px) and (max-width: 1239px) {
+  .ab-career__row + .ab-career__row { margin-top: 4px; }
+  .ab-career__row dd span + span { margin-top: 4px; }
+}
+@media (min-width: 768px) and (max-width: 1239px) {
+  .ab-split.ab-greeting__body { grid-template-columns: clamp(170px, 22vw, 240px) minmax(0, 1fr); }
+  .ab-profile { width: 100%; }
+}
+@media (max-width: 767px) {
+  .ab-profile { width: 50vw; }
+}
