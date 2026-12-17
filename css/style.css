@@ -239,7 +239,7 @@ a:hover .link-arrow__txt,
 .advisor:hover .advisor__bg { transform: scale(1.08); }
 .advisor__inner {
   position: relative; z-index: 1; height: 100%;
-  padding: clamp(12px, 5.5556vw, 80px);  /* 上下も左右と同じく、画面幅に応じて可変（最小12px・最大80px） */
+  padding: min(5.5556vw, 80px);  /* 上下左右とも同じ余白。画面幅に応じて可変（1440pxで80px・それ以上は80px） */
   display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto;
   text-shadow: 0 1px 14px rgba(0,0,0,.28);
   column-gap: 40px;
@@ -529,7 +529,8 @@ a:hover .link-arrow__txt,
   .advisor__inner { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto auto; row-gap: 0; }
   .advisor__title { font-size: clamp(22px, 7.18vw, 28px); }  /* 画面幅に応じて可変 */
   .advisor__text { grid-row: 3; font-size: clamp(12px, 3.4vw, 14px); }
-  .advisor .link-arrow { grid-row: 4; margin-top: 16px; justify-self: start; }
+  .advisor .link-arrow { grid-row: 4; margin-top: 24px; justify-self: start; }
+  .advisor__inner { padding: 40px 5.5556vw; }  /* 上下40px固定、左右は画面幅に応じて可変（393pxで約22px） */
 
   /* Strength */
   .strength { --head: 64px; --pad: 64px; }
