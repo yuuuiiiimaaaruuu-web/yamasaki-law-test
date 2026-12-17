@@ -2220,3 +2220,13 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 @media (min-width: 450px) and (max-width: 767px) {
   #advisor .advisor__text .pc-only { display: inline; }
 }
+
+/* TOP（SP）：各セクションの上下は80pxに統一（取扱業務は上が0で、aboutの下余白100pxがすき間になる） */
+@media (max-width: 767px) {
+  .about { padding: 80px 0 100px; }
+  .page-top .voice { padding: 80px 0 80px; }
+  .page-top .column { padding-top: 80px; padding-bottom: 80px; }
+  .page-top .contact__inner { padding: 80px 20px; }
+  .page-top .strength { --pad: 80px; }
+  .page-top .strength__photos { height: clamp(140px, calc(100svh - 639px), 310px); }  /* 上下余白+16pxずつの分だけ写真を小さく */
+}
