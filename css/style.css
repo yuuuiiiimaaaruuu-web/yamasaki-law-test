@@ -1354,7 +1354,7 @@ a.tag:hover { background: #f1efe8; }
 }
 .help-card__btn .arrow { width: 16px; height: 10px; background: none; }
 .help-card__btn .arrow::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M0 4h13M9.5.5 13 4 9.5 7.5' fill='none' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E"); }
-.page-inheritance .bg-light { padding-top: 120px; }
+.page-inheritance .bg-light { padding-top: 0; }
 
 @media (max-width: 1200px) {
   .inh-case__inner { grid-template-columns: minmax(0, 1fr); gap: 48px; }
@@ -1390,7 +1390,7 @@ a.tag:hover { background: #f1efe8; }
   .inh-faq__a { padding: 0 0 22px 44px; font-size: 14px; }
   .help-card__more { margin-top: 20px; }
   .help-card__btn { padding: 9px 20px; }
-  .page-inheritance .bg-light { padding-top: 72px; }
+  .page-inheritance .bg-light { padding-top: 0; }
 }
 
 /* =========================================================
