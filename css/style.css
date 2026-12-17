@@ -1451,7 +1451,7 @@ a.tag:hover { background: #f1efe8; }
   background: var(--c-white); color: var(--c-text); border-radius: 8px;
 }
 .adv-service__title {
-  padding: 4px 0 4px 20px; border-left: 6px solid var(--c-green);
+  padding: 0 0 0 20px; border-left: 6px solid var(--c-green);
   font-family: var(--ff-serif); font-weight: 400; font-size: 30px; line-height: 1.5; letter-spacing: .06em;
 }
 .adv-service__text { margin-top: 40px; font-size: 15px; line-height: 2.1; letter-spacing: .005em; }
@@ -1497,7 +1497,7 @@ a.tag:hover { background: #f1efe8; }
 @media (max-width: 767px) {
   .adv-intro { grid-template-columns: minmax(0, 1fr); row-gap: 32px; padding: 40px 0 0; }
   .adv-intro__body { padding-inline: var(--gutter); }
-  .adv-intro__title { font-size: 26px; line-height: 1.8; }
+  .adv-intro__title { font-size: 26px; line-height: 1.4; }
   .adv-intro__text { margin-top: 24px; font-size: 14px; line-height: 2; }
   .adv-feat { padding: 72px 0; }
   .adv-service { padding: 72px 0 80px; }
