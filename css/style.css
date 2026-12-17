@@ -897,7 +897,7 @@ a:hover .link-arrow__txt,
   content: ""; position: absolute; left: -20px; top: .72em;
   width: 5px; height: 5px; border-radius: 50%; background: var(--c-green);
 }
-.sv-group__more { margin-top: 14px; padding-left: 104px; font-size: 13px; line-height: 1.7; }
+.sv-group__more { margin-top: 14px; padding-left: 104px; font-size: 16px; line-height: 1.7; }
 .sv-group__more a { text-decoration: underline; text-underline-offset: 4px; transition: opacity .3s; }
 .sv-group__more a:hover { opacity: .6; }
 .page-sv .contact-sec { padding-top: 128px; }
@@ -1954,5 +1954,5 @@ a.tag:hover { background: #f1efe8; }
 }
 /* 主な業務内容の外側ボックス（タブレット）：左右48px、上下は画面幅に応じて可変 */
 @media (min-width: 768px) and (max-width: 1200px) {
-  .sv-card { padding: clamp(80px, 10.4167vw, 96px) 48px clamp(96px, 12.5vw, 112px); }
+  .sv-card { padding: 80px clamp(64px, 8.3333vw, 80px) 96px; }  /* 左右：768pxで64px、画面幅に応じて可変（上限80px） */
 }
