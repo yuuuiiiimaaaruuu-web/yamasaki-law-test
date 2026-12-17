@@ -239,7 +239,7 @@ a:hover .link-arrow__txt,
 .advisor:hover .advisor__bg { transform: scale(1.08); }
 .advisor__inner {
   position: relative; z-index: 1; height: 100%;
-  padding: 40px clamp(12px, 5.5556vw, 80px);  /* 上下40px固定、左右は画面幅に応じて可変（最小12px） */
+  padding: clamp(12px, 5.5556vw, 80px);  /* 上下も左右と同じく、画面幅に応じて可変（最小12px・最大80px） */
   display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto;
   text-shadow: 0 1px 14px rgba(0,0,0,.28);
   column-gap: 40px;
@@ -384,7 +384,6 @@ a:hover .link-arrow__txt,
 /* お問い合わせボタン：ホバーは背景色のみ（矢印の動き・下線なし） */
 .contact__btn { transition: background-color .3s; }
 .contact__btn:hover { background: #abc3bf; }
-.contact__btn:hover .arrow::before { animation: none; }
 .contact__btn:hover .link-arrow__txt { background-size: 0 1px; }
 
 /* ===== Column ===== */
@@ -1862,7 +1861,6 @@ a.tag:hover { background: #f1efe8; }
 /* タブレット */
 @media (min-width: 768px) and (max-width: 1200px) {
   .dtl-matters__list { gap: 16px 32px; }
-  .advisor__inner { padding-block: 56px; }
 }
 
 /* 880px以下：相談内容は縦並び */
