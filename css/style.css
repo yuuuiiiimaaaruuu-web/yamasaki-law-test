@@ -2078,3 +2078,36 @@ a.tag:hover { background: #f1efe8; }
   .page-anchors .ab-anchors { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .page-anchors .ab-anchors a { height: 52px; padding: 0 12px 0 16px; font-size: 13px; }
 }
+
+/* ===== 下層ページの見出し・ページ内リンク（調整） ===== */
+/* タイトル：画面幅に応じて可変（1440pxで56px） */
+.page-head__title, .dtl-head__title, .page-head--img .page-head__title, .vc__title .page-head__title {
+  font-size: clamp(40px, 2.2222vw + 24px, 56px);
+}
+/* ヘッダーとパンくずの間は4px */
+.page-head { padding: 4px var(--gutter) 48px; }
+.page-head--img { padding-bottom: 40px; }
+.dtl-head { padding-top: 4px; }
+.dtl-head__text { padding-top: 0; }
+@media (max-width: 767px) {
+  .page-head { padding: 24px var(--gutter) 40px; }
+  .dtl-head { padding-top: 24px; }
+}
+/* 写真つきの見出し（タブレット以上）：タイトルを写真の縦中央に */
+@media (min-width: 768px) {
+  .dtl-head__text { position: relative; display: flex; flex-direction: column; justify-content: center; padding-block: 28px; }
+  .dtl-head__text .breadcrumb { position: absolute; top: 0; left: 0; right: 0; }
+  .dtl-head__title { margin-top: 0; }
+  .page-head--img .page-head__text { position: relative; display: flex; flex-direction: column; justify-content: center; padding-block: 28px; }
+  .page-head--img .breadcrumb { position: absolute; top: 0; left: 0; right: 0; }
+  .page-head--img .page-head__titlebox { align-self: auto; }
+}
+/* ページ内リンク：文字13px、高さはSP48px／タブレット・PC50px、セクションとの間は80px */
+.page-anchors { padding: 16px var(--gutter) 80px; }
+.page-anchors + section { padding-top: 0; }
+.page-anchors .ab-anchors a { height: 50px; font-size: 13px; }
+@media (min-width: 768px) and (max-width: 1200px) { .page-anchors .ab-anchors a { height: 50px; font-size: 13px; } }
+@media (max-width: 767px) {
+  .page-anchors { padding-top: 16px; }
+  .page-anchors .ab-anchors a { height: 48px; padding: 0 12px 0 16px; font-size: 13px; }
+}
