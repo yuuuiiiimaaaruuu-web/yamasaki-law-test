@@ -1956,3 +1956,9 @@ a.tag:hover { background: #f1efe8; }
 @media (min-width: 768px) and (max-width: 1200px) {
   .sv-card { padding: 80px clamp(64px, 8.3333vw, 80px) 96px; }  /* 左右：768pxで64px、画面幅に応じて可変（上限80px） */
 }
+
+/* 主な業務内容（タブレット）：箇条書きを枠の中央に配置（左の点まで含めて中央寄せ） */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .sv-group__body { width: fit-content; max-width: 100%; margin-inline: auto; padding-left: 20px; }
+  .sv-group__body .sv-group__list, .sv-group__body .sv-group__more { padding-left: 0; }
+}
