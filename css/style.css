@@ -1986,3 +1986,15 @@ a.tag:hover { background: #f1efe8; }
 
 /* 顧問弁護士のトップ写真（バッジ）は元の比率 */
 .page-advisor .dtl-head__img img { aspect-ratio: 958 / 614; }
+
+/* 顧問の料金表（SP）：横スクロールなしで2プランとも収める */
+@media (max-width: 767px) {
+  .adv-fee__scroll { overflow-x: visible; }
+  .fee-table { min-width: 0; }
+  .fee-table thead td, .fee-table tbody th { width: 30%; }
+  .fee-table thead th { padding: 12px 4px; font-size: 14px; letter-spacing: .04em; }
+  .fee-table tbody th { padding: 12px 6px; font-size: 12px; line-height: 1.6; }
+  .fee-table td { padding: 12px 6px; font-size: 13px; line-height: 1.6; }
+  .fee__sub { font-size: 11px; margin-top: 2px; }
+  .fee-table tbody th { text-wrap: balance; }  /* 1文字だけ落ちる折り返しを防ぐ */
+}
