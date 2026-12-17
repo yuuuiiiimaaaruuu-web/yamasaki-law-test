@@ -1998,3 +1998,10 @@ a.tag:hover { background: #f1efe8; }
   .fee__sub { font-size: 11px; margin-top: 2px; }
   .fee-table tbody th { text-wrap: balance; }  /* 1文字だけ落ちる折り返しを防ぐ */
 }
+
+/* 料金表：全角カッコの余白で中央からずれないよう、約物の余白を詰める */
+.fee-table th, .fee-table td { font-feature-settings: "palt"; text-spacing-trim: trim-start; }
+@media (max-width: 767px) {
+  .fee-table .kk-s { margin-left: -.5em; }  /* 行頭の「（」・行末の「）」の空きを消して中央に */
+  .fee-table .kk-e { margin-right: -.5em; }
+}
