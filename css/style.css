@@ -1788,9 +1788,9 @@ a.tag:hover { background: #f1efe8; }
   /* ご依頼者の声：タイトルは左、文章とボタンは右、写真は下 */
   .voice__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 24px var(--gutter); padding-inline: var(--gutter) 0; align-items: start; }
   .voice__text-area { display: contents; }
-  .voice .sec-label { grid-column: 1; grid-row: 1 / 3; }
-  .voice__text { grid-column: 2; grid-row: 1; margin: 0; padding-right: var(--gutter); }
-  .voice .link-arrow { grid-column: 2; grid-row: 2; justify-self: start; }
+  .voice .sec-label { grid-column: 1 / -1; grid-row: 1; }
+  .voice__text { grid-column: 1; grid-row: 2; margin: 0; }
+  .voice .link-arrow { grid-column: 2; grid-row: 2; justify-self: end; align-self: end; padding-right: var(--gutter); }
   .voice__img { grid-column: 1 / -1; grid-row: 3; margin-top: 24px; }
 }
 
@@ -2013,3 +2013,6 @@ a.tag:hover { background: #f1efe8; }
 @media (min-width: 768px) and (max-width: 1200px) {
   .adv-fee__head { grid-template-columns: minmax(0, 1fr) clamp(440px, 60vw, 540px); }
 }
+
+/* 顧問料の表の上余白（タブレット以上） */
+@media (min-width: 768px) { .adv-fee__scroll { margin-top: 40px; } }
