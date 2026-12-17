@@ -2260,5 +2260,15 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .page-head--img { row-gap: 20px; padding-bottom: 32px; }
   .page-head--img .page-head__text { row-gap: 0; }
   .page-head--img .page-head__title { margin-top: 40px; line-height: 1.4; }
-  .page-head--img .page-head__en { margin-top: 4px; line-height: 1.4; }
+  .page-head--img .page-head__en { margin-top: 6px; line-height: 1.4; }
+}
+
+/* SP：下層ページのタイトル。393pxで36px、画面幅に応じて可変（上限40px） */
+@media (max-width: 767px) {
+  .page-head__title, .dtl-head__title, .page-head--img .page-head__title, .vc__title .page-head__title {
+    font-size: clamp(28px, 9.1603vw, 40px);
+  }
+  /* 相続・事業承継のページ内リンク：2つを横並び（アンカーのボタンと同じ高さ48px・文字13px） */
+  .inh-anchors { flex-direction: row; gap: 12px; padding-top: 16px; }
+  .inh-anchors a { flex: 1 1 0; width: auto; min-width: 0; height: 48px; padding: 0 12px 0 16px; font-size: 13px; }
 }
