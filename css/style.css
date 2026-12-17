@@ -764,7 +764,7 @@ a:hover .link-arrow__txt,
 .ab-profile__role { font-size: 13px; line-height: 1.6; }
 .ab-profile__name { margin-top: 4px; font-size: 24px; line-height: 1.4; letter-spacing: .04em; }
 .ab-profile__en { margin-top: 4px; font-family: var(--ff-en); font-size: 14px; letter-spacing: .12em; line-height: 1.4; }
-.ab-greeting__text { font-size: 16px; line-height: 2; letter-spacing: .005em; padding-top: 12px; }
+.ab-greeting__text { line-height: 2; letter-spacing: .005em; }
 .ab-greeting__text p + p { margin-top: 8px; }
 
 .ab-career {
@@ -772,7 +772,7 @@ a:hover .link-arrow__txt,
   display: grid; grid-template-columns: 126px minmax(0, 1fr);
   background: #f3f1ef; border: 0; border-radius: 6px;  /* 外枠なし */
 }
-.ab-career__label { font-size: 15px; font-weight: 400; line-height: 1.7; font-family: var(--ff-serif); padding-bottom: 16px; border-bottom: 1px solid var(--c-line); }  /* 見出しの下線 */
+.ab-career__label { font-weight: 400; line-height: 1.7; font-family: var(--ff-serif); padding-bottom: 8px; border-bottom: 1px solid var(--c-line); }  /* 見出しの下線 */
 .ab-career__row {
   display: grid; grid-template-columns: 110px minmax(0, 1fr);
   font-size: 14px; line-height: 1.7;
