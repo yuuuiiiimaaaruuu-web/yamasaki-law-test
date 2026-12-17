@@ -1465,9 +1465,9 @@ a.tag:hover { background: #f1efe8; }
 
 /* 顧問料 */
 .adv-fee { padding: 120px 0; background: var(--c-white); }
-.adv-fee__head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.adv-fee__head { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: 40px; align-items: start; }  /* 右の文章を広く（画面幅に応じて可変） */
 .adv-fee__lead { font-size: 15px; line-height: 2.1; letter-spacing: .005em; }
-.adv-fee__scroll { margin-top: 40px; overflow-x: auto; }
+.adv-fee__scroll { margin-top: 24px; overflow-x: auto; }
 .fee-table { width: 100%; min-width: 640px; table-layout: fixed; border-collapse: collapse; }
 .fee-table thead td, .fee-table tbody th { width: 20%; }
 .fee-table thead td { background: var(--c-green); }
@@ -1483,7 +1483,7 @@ a.tag:hover { background: #f1efe8; }
 .fee-table td { padding: 24px 16px; border-bottom: 1px solid var(--c-line); border-left: 1px solid var(--c-line); font-size: 18px; line-height: 1.6; text-align: center; }
 .fee-table thead td { border: 0; padding: 0; }
 .fee__sub { display: block; margin-top: 4px; font-size: 13px; }
-.adv-fee__note { margin-top: 24px; font-size: 12px; line-height: 2; color: var(--c-gray); }
+.adv-fee__note { margin-top: 8px; font-size: 12px; line-height: 2; color: var(--c-gray); }
 
 /* ご依頼者の声（TOPと同じ部品）・FAQ */
 .page-advisor .voice { padding: 120px 0 0; }
@@ -1748,7 +1748,6 @@ a.tag:hover { background: #f1efe8; }
 }
 
 @media (max-width: 767px) {
-  .adv-fee__lead br { display: none; }  /* 顧問料の導入文はSPで改行なし */
   .adv-fee__lead { word-break: normal; text-wrap: wrap; }
   .adv-faq { padding: 80px 0 80px; }
 }
@@ -2005,3 +2004,7 @@ a.tag:hover { background: #f1efe8; }
   .fee-table .kk-s { margin-left: -.5em; }  /* 行頭の「（」・行末の「）」の空きを消して中央に */
   .fee-table .kk-e { margin-right: -.5em; }
 }
+
+/* 顧問料の導入文：全幅で改行なし（流して読ませる） */
+.adv-fee__lead br { display: none; }
+.adv-fee__lead { word-break: normal; text-wrap: wrap; }
