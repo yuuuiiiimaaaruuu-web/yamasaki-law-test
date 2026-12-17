@@ -1793,16 +1793,20 @@ a.tag:hover { background: #f1efe8; }
   .voice__img { grid-column: 1 / -1; grid-row: 3; margin-top: 24px; }
 }
 
-/* 強み（768〜1079px）：縦並び。SPと同じく、選択中の項目の文章だけ表示。写真は切り替わる */
+/* 強み（768〜1079px）：SPと同じ見た目（欧文ラベル・余白・文字サイズ）。選択中の項目の文章だけ表示 */
 @media (min-width: 768px) and (max-width: 1079px) {
-  .strength { --pad: 64px; }
+  .strength { --head: 64px; --pad: 64px; }
   .strength__container { padding-inline: var(--gutter); }
-  .strength__inner { grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 32px; }
+  .strength__inner { grid-template-columns: minmax(0, 1fr); gap: 64px; margin-top: 40px; }
   .strength__visual { justify-self: center; }
-  .strength__photos { height: clamp(180px, calc(100svh - 779px), 520px); }
-  .strength__num { right: -28px; bottom: -28px; font-size: 64px; }
-  .strength-item { padding: 36px 0; }
-}
+  .strength__photos { height: clamp(140px, calc(100svh - 578px), 600px); }
+  .strength__num { right: -24px; bottom: -22px; font-size: 52px; }
+  .strength-item { padding: 12px 0; }
+  .strength-item.is-active { padding: 26px 0; }
+  .strength-item__head { font-size: 19px; }
+  .strength-item__label { display: none; font-size: 12px; margin-bottom: 6px; }
+  .strength-item.is-active .strength-item__label { display: block; }
+  .strength-item__text { font-size: 14px; padding-top: 12px; }
 }
 
 /* 事務所案内（768〜900px）：写真は左、本文と経歴は右 */
