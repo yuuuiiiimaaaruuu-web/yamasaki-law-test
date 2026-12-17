@@ -1983,3 +1983,6 @@ a.tag:hover { background: #f1efe8; }
 @media (max-width: 767px) {
   .adv-intro__img, .adv-intro__img img { border-radius: 4px 0 0 4px; }
 }
+
+/* 顧問弁護士のトップ写真（バッジ）は元の比率 */
+.page-advisor .dtl-head__img img { aspect-ratio: 958 / 614; }
