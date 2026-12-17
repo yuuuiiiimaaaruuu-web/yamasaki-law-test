@@ -1834,7 +1834,7 @@ a.tag:hover { background: #f1efe8; }
 
 /* 事務所案内（〜880px）：セクションのタイトルは本文の上（SPと同じ縦並び）。あいさつは写真｜本文のまま */
 @media (max-width: 880px) {
-  .ab-split:not(.ab-greeting__body) { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }  /* 768〜880px */
+  .ab-split:not(.ab-greeting__body) { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
 }
 /* 区切り写真（768〜1000px）：右の余白を狭く */
 @media (min-width: 768px) and (max-width: 1000px) {
@@ -1928,13 +1928,15 @@ a.tag:hover { background: #f1efe8; }
 
 .ab-profile figcaption { margin-top: 12px; }
 
-/* 事務所案内：セクションの縦の余白（基本40px／〜880pxは縦並びで48px／SPは24px） */
+/* 事務所案内：セクションの縦の余白（768px以上は40px／SPは32px、事務所概要のみ24px） */
 .ab-split:not(.ab-greeting__body) { row-gap: 40px; }
-@media (max-width: 880px) {
-  .ab-split:not(.ab-greeting__body) { row-gap: 48px; }
+@media (min-width: 768px) and (max-width: 1239px) {
+  .ab-principle__body { margin-top: 20px; font-size: 15px; line-height: 1.8; letter-spacing: .005em; }
+  .ab-principle:first-child { padding-top: 32px; }
 }
 @media (max-width: 767px) {
-  .ab-split:not(.ab-greeting__body) { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .ab-split:not(.ab-greeting__body) { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .ab-outline .ab-split { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
   .ab-split.ab-greeting__body { grid-template-columns: minmax(0, 1fr); row-gap: 40px; margin-top: 32px; }
   .ab-greeting__text p + p { margin-top: 20px; }
   .ab-career { margin-top: 48px; padding: 24px 32px; grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
