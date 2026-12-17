@@ -2206,3 +2206,8 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 @media (max-width: 900px) {
   .service-row a { gap: clamp(18px, 4.5802vw, 32px); }
 }
+
+/* 顧問バナー（SP〜767px）：幅が広がっても縦が伸び続けないよう、高さの上限を設ける（393pxの高さ約527pxはそのまま） */
+@media (max-width: 767px) {
+  .advisor { aspect-ratio: auto; height: min(540px, calc((100vw - 24px) * 1142 / 800)); }
+}
