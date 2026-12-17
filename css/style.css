@@ -2323,3 +2323,9 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 @media (max-width: 1200px) {
   .ab-career { margin-top: 48px; padding: 24px 32px 32px; grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
 }
+
+/* 業務ページの見出し写真（タブレット）：幅は45%、比率は3:2 */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .dtl-head__img { width: min(420px, 45%); }
+  .dtl-head__img img { aspect-ratio: 3 / 2; }
+}
