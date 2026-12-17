@@ -1157,7 +1157,7 @@ a.tag:hover { background: #f1efe8; }
 .post-nav__back:hover { background: #0b4239; }
 
 @media (max-width: 767px) {
-  .col-archive { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 48px var(--gutter) 96px; }
+  .col-archive { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px var(--gutter) 80px; }
   .col-cat { margin-inline: calc(var(--gutter) * -1); overflow-x: auto; scrollbar-width: none; }
   .col-cat::-webkit-scrollbar { display: none; }
   .col-cat__list { display: flex; gap: 8px; width: max-content; padding-inline: var(--gutter); }
@@ -2276,4 +2276,9 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 /* SP：写真のない見出し（取扱業務・コラム・お問い合わせ・プライバシーポリシーなど）の下余白は32pxに統一 */
 @media (max-width: 767px) {
   .page-head { padding-bottom: 32px; }
+}
+
+/* SP：カード内の「〜の詳細を見る」ボタンの右にも余白（本文と同じ24px） */
+@media (max-width: 767px) {
+  .help-card__more { padding-inline: 24px; }
 }
