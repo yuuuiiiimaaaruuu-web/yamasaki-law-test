@@ -1533,7 +1533,7 @@ a.tag:hover { background: #f1efe8; }
   .gnav__list > li > a { position: relative; padding: 24px 10px; font-size: 17px; }
   .gnav__list > li:not(.gnav__svc):not(.gnav__sub):not(.gnav__contact) > a::after {
     content: ""; position: absolute; right: 10px; top: 50%; width: 20px; height: 20px; margin-top: -10px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 12H17' stroke='white' stroke-opacity='.85' stroke-width='1.25'/%3E%3Cpath d='M11.9238 6L17.9238 12L11.9238 18' stroke='white' stroke-opacity='.85' stroke-width='1.25'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M0 4h13M9.5.5 13 4 9.5 7.5' fill='none' stroke='white' stroke-opacity='.85' stroke-width='1'/%3E%3C/svg%3E") no-repeat center / 14px 8px;
   }
   .gnav__list .gnav__contact { order: -1; border: 0; margin: 0 0 24px; }
   .is-menu-open .header .gnav__contact a, .gnav .gnav__contact a {
@@ -1543,7 +1543,7 @@ a.tag:hover { background: #f1efe8; }
   .gnav__contact a::after {
     content: ""; position: absolute; right: 12px; top: 50%; width: 24px; height: 24px; margin-top: -12px;
     border: 1px solid var(--c-line); border-radius: 2px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 12H17' stroke='%23444' stroke-width='1.25'/%3E%3Cpath d='M11.9238 6L17.9238 12L11.9238 18' stroke='%23444' stroke-width='1.25'/%3E%3C/svg%3E") no-repeat center / 20px 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M0 4h13M9.5.5 13 4 9.5 7.5' fill='none' stroke='%23444' stroke-width='1'/%3E%3C/svg%3E") no-repeat center / 14px 8px;
   }
   .gnav__list .gnav__svc { border-bottom: 0; }
   .gnav__list .gnav__svc a { padding-bottom: 8px; }
@@ -1592,7 +1592,7 @@ a.tag:hover { background: #f1efe8; }
   .footer__col > li > a { position: relative; display: block; padding: 20px 8px; font-size: 16px; }
   .footer__col > li:not(:has(> .footer__sub)):not(.footer__privacy) > a::after {
     content: ""; position: absolute; right: 8px; top: 50%; width: 20px; height: 20px; margin-top: -10px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 12H17' stroke='%23444' stroke-width='1.25'/%3E%3Cpath d='M11.9238 6L17.9238 12L11.9238 18' stroke='%23444' stroke-width='1.25'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M0 4h13M9.5.5 13 4 9.5 7.5' fill='none' stroke='%23444' stroke-width='1'/%3E%3C/svg%3E") no-repeat center / 14px 8px;
   }
   .footer__col > li:has(> .footer__sub) { border-bottom: 0; }
   .footer__col > li:has(> .footer__sub) > a { padding-bottom: 8px; }
