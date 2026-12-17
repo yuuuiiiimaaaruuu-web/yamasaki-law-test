@@ -1959,6 +1959,6 @@ a.tag:hover { background: #f1efe8; }
 
 /* 主な業務内容（タブレット）：箇条書きを枠の中央に配置（左の点まで含めて中央寄せ） */
 @media (min-width: 768px) and (max-width: 1200px) {
-  .sv-group__body { width: fit-content; max-width: 100%; margin-inline: auto; padding-left: 20px; }
+  .sv-group__body { box-sizing: content-box; width: 24.5em; max-width: calc(100% - 20px); margin-inline: auto; padding-left: 20px; font-size: 18px; }  /* 全グループで同じ幅（一番長い行に合わせる）→ 左端が揃う */
   .sv-group__body .sv-group__list, .sv-group__body .sv-group__more { padding-left: 0; }
 }
