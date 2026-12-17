@@ -1968,3 +1968,18 @@ a.tag:hover { background: #f1efe8; }
 /* 写真の角丸：基本は4px。顧問弁護士は右側だけ、顧問先の声は左側だけ */
 .page-advisor .dtl-head__img { border-radius: 0 4px 4px 0; }
 .vc__img img { border-radius: 4px 0 0 4px; }
+
+/* ===== 写真の角丸（全ページ共通 4px） ===== */
+.service-card__img, .service-row__img, .svc__img, .help-card__img, .adv-service__img,
+.strength__photos, .page-head__img, .ab-profile img, .ab-band__doc, .post-body figure img,
+.service-card__img img, .service-row__img img, .svc__img img, .help-card__img img, .adv-service__img img,
+.page-head__img img, .ab-band__doc img { border-radius: 4px; }
+.strength__photos { overflow: hidden; }
+.strength__photos img { border-radius: 4px; }
+.ab-profile { border-radius: 4px; }
+/* 画面の端に接している写真は、端側の角は丸めない */
+.ab-band__wide, .ab-band__wide img { border-radius: 0 4px 4px 0; }
+.adv-intro__img, .adv-intro__img img { border-radius: 0 4px 4px 0; }
+@media (max-width: 767px) {
+  .adv-intro__img, .adv-intro__img img { border-radius: 4px 0 0 4px; }
+}
