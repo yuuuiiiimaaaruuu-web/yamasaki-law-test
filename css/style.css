@@ -413,7 +413,7 @@ a:hover .link-arrow__txt,
 .footer__logo { display: inline-block; line-height: 0; }
 .footer__logo .logo { width: clamp(255px, 23.68vw, 341px); }  /* 画面幅に応じて可変 */
 .footer__name { margin-top: 36px; font-size: 16px; line-height: 1.6; letter-spacing: .06em; }
-.footer__address { margin-top: 12px; font-size: 13px; line-height: 1.85; letter-spacing: .02em; }
+.footer__address { margin-top: 12px; font-size: 13px; line-height: 1.6; letter-spacing: .02em; }
 .footer__nav { grid-area: nav; display: flex; gap: 0; padding-right: clamp(0px, 5.5556vw, 80px); }  /* 画面幅に応じて可変 */
 .footer__col { width: 234px; }
 .footer__col:last-child { width: auto; }
@@ -2028,4 +2028,11 @@ a.tag:hover { background: #f1efe8; }
   .voice__text-area { display: block; }
   .voice__text { margin: 40px 0 24px; }
   .voice .link-arrow { display: flex; width: fit-content; margin: 0 var(--gutter) 0 auto; }
+}
+
+/* フッター（SP）：事務所名・住所の間隔、「コルネリオビル」の前で改行 */
+@media (max-width: 767px) {
+  .footer__name { margin-top: 24px; font-size: 14px; }
+  .footer__address { margin-top: 4px; }
+  .footer__address .br-tab { display: inline; }
 }
