@@ -2282,3 +2282,44 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 @media (max-width: 767px) {
   .help-card__more { padding-inline: 24px; }
 }
+
+/* ===== 下層ページ・余白の統一（タブレット 768〜1200px） ===== */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .ab-sec { padding-top: 120px; scroll-margin-top: 64px; }
+  .ab-outline { padding-bottom: 120px; }
+  .svc-sec { padding-bottom: 120px; }
+  .sv-lead__text, .dtl-lead__text, .adv-intro__text { margin-top: 48px; }
+  .page-sv .advisor { margin-top: 80px; }
+  .page-sv .contact-sec { padding-top: 80px; }
+  .dtl-matters { padding: 120px 0; }
+  .dtl-strength { padding: 96px 0; }
+  .contact__inner { padding: 80px 40px 96px; }
+  .inh-handle { padding: 80px 0 96px; }
+  .inh-faq { padding: 0 0 120px; }
+  .help-card { padding: 40px 40px 40px 0; }
+  .help-card__more { margin-top: 32px; }
+  .adv-service__card { margin: 40px auto 0; }
+  .adv-fee { padding: 88px 0; }
+  .page-advisor .voice { padding: 96px 0 0; }
+  .adv-faq { padding: 120px 0; }
+  .vc-qa__q { font-size: 20px; }
+  .col-archive { padding: 80px var(--gutter) 120px; column-gap: calc(6.9444vw - 23.33px); }  /* 768pxで30px → 1200pxで60px（タイトルが768pxで1行に収まる幅） */
+  .form-sec { padding: 80px var(--gutter) 150px; }
+  .page-head { padding: 4px var(--gutter) 40px; }
+  .dtl-head__en { font-size: 20px; margin-top: 8px; }
+  /* セクションタイトル（日本語） */
+  .sec-label__ja, .sec-head__ja, .voice .sec-label__ja, .page-about .sec-label__ja, .dtl-ttl__ja, .svc__title {
+    font-size: 40px; line-height: 1.4; margin-top: 4px;
+  }
+}
+/* 見出しが40pxになった分（+10px）、強みの写真を小さくして画面内に収める */
+@media (min-width: 768px) and (max-width: 1079px) {
+  .strength__photos { height: clamp(140px, calc(100svh - 588px), 600px); }
+}
+@media (min-width: 1080px) and (max-width: 1200px) {
+  .strength { --st-h: clamp(520px, calc(100svh - 368px), 600px); }
+}
+/* 経歴ボックス（SP・タブレット） */
+@media (max-width: 1200px) {
+  .ab-career { margin-top: 48px; padding: 24px 32px 32px; grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+}
