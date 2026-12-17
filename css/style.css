@@ -2114,3 +2114,25 @@ a.tag:hover { background: #f1efe8; }
 
 /* 取扱業務一覧：アンカーの左右端を下の一覧（写真と文章）にそろえる */
 .page-anchors--svc { max-width: calc(1080px + var(--gutter) * 2); }
+
+/* ===== 矢印ボタン（最初の形に統一）：正方形・角丸2px・グレー → ホバーでグリーン ===== */
+.arrow { width: 24px; height: 24px; border-radius: 2px; background: #e6e5e1; transition: background-color .3s; }
+.arrow::before {
+  background: none; background-color: #444; transition: background-color .3s;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M0 4h13M9.5.5 13 4 9.5 7.5' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") no-repeat center / 14px 8px; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M0 4h13M9.5.5 13 4 9.5 7.5' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") no-repeat center / 14px 8px;
+}
+a:hover .arrow, .link-arrow:hover .arrow { background: var(--c-green); }
+a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #fff; }
+@media (max-width: 767px) {
+  .arrow { width: 20px; height: 20px; }
+  .arrow::before { -webkit-mask-size: 12px 7px; mask-size: 12px 7px; }
+}
+/* 緑の面の上（白い矢印ボタン） */
+.link-arrow--white .arrow, a:hover .link-arrow--white .arrow, .link-arrow--white:hover .arrow { background: var(--c-white); }
+.link-arrow--white .arrow::before, a:hover .link-arrow--white .arrow::before, .link-arrow--white:hover .arrow::before { background-image: none; background-color: var(--c-green); }
+.advisor .link-arrow--white .arrow { background: transparent; }
+.advisor:hover .link-arrow--white .arrow { background: var(--c-green); }
+.advisor .link-arrow--white .arrow::before, .advisor:hover .link-arrow--white .arrow::before { background-image: none; background-color: #fff; }
+/* 対応内容のボタン：緑の面の上は、白い矢印のまま */
+.help-card__btn .arrow, .help-card__btn:hover .arrow { background: none; }
+.help-card__btn .arrow::before, .help-card__btn:hover .arrow::before { -webkit-mask: none; mask: none; background-color: transparent; }
