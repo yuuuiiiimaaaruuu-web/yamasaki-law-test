@@ -2176,3 +2176,17 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 @media (min-width: 768px) and (max-width: 880px) {
   .service-row__head { gap: 16px; margin-bottom: 2px; }
 }
+
+/* TOP 取扱業務のサブ行（観光法務・相続）：写真を大きくし、高さを文章の高さにそろえる（〜900px） */
+@media (max-width: 900px) {
+  .service-row a { align-items: stretch; }
+  .service-row__img { position: relative; aspect-ratio: 7 / 5; }
+  .service-row__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .service-row__body { align-self: start; }
+}
+@media (max-width: 767px) {
+  .service-row a { grid-template-columns: clamp(128px, 36vw, 220px) 1fr; }  /* 画面幅に応じて大きく */
+}
+@media (min-width: 768px) and (max-width: 900px) {
+  .service-row a { grid-template-columns: clamp(160px, 22vw, 220px) 1fr; }
+}
