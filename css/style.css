@@ -2033,3 +2033,19 @@ a.tag:hover { background: #f1efe8; }
   .footer__logo { display: block; }
   .footer__logo .logo { margin-inline: auto; }
 }
+
+/* ご依頼者の声ページ（768〜1023px）：SPと同じ縦並び。1024px以上は左固定の横並び */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .page-voice { padding-top: 64px; }
+  .vc { display: block; }
+  .vc__side { position: static; height: auto; padding: 24px 0 0; }
+  .vc__title { position: static; transform: none; margin-top: 40px; }
+  .vc__title .page-head__title { font-size: 40px; }
+  .vc__meta { position: static; display: flex; justify-content: flex-end; gap: 16px; margin-top: 20px; font-size: 14px; }
+  .vc__main { padding: 32px 0 72px; }
+  .vc__img { margin-inline: calc(var(--gutter) * -1); }
+  .vc__img + .vc-qa { margin-top: 40px; }
+  .vc-qa + .vc-qa { margin-top: 48px; }
+  .vc-qa__q { font-size: 18px; }
+  .vc-qa__a { margin-top: 16px; font-size: 14px; line-height: 1.95; }
+}
