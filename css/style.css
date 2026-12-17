@@ -1415,7 +1415,7 @@ a.tag:hover { background: #f1efe8; }
   .ab-career__label { font-size: 14px; }
   .ab-career__row { grid-template-columns: 56px minmax(0, 1fr); font-size: 12px; letter-spacing: .01em; }
   .ab-career__row dt, .ab-career__row dd { font-size: 12px; }
-  .ab-career__row + .ab-career__row { margin-top: 0; }
+  .ab-career__row + .ab-career__row { margin-top: 4px; }
   .ab-career__row dd span + span { margin-top: 0; }
 }
 @media (max-width: 767px) {
