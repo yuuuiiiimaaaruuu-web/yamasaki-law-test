@@ -2254,3 +2254,11 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .breadcrumb ol { font-size: 10px; gap: 0 12px; }
   .dtl-head__en { letter-spacing: .08em; line-height: 1.4; margin-top: 4px; }
 }
+
+/* SP：写真つきの見出し（事務所案内・一般企業法務）を、国際取引などの見出しと同じ並び・余白にそろえる */
+@media (max-width: 767px) {
+  .page-head--img { row-gap: 20px; padding-bottom: 32px; }
+  .page-head--img .page-head__text { row-gap: 0; }
+  .page-head--img .page-head__title { margin-top: 40px; line-height: 1.4; }
+  .page-head--img .page-head__en { margin-top: 4px; line-height: 1.4; }
+}
