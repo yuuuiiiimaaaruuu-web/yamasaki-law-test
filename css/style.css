@@ -2339,3 +2339,11 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .dtl-head__en { font-size: calc(1.852vw + 1.78px); }        /* 16px → 24px（PCの24pxにつながる） */
   .page-head__en { margin-top: 4px; }
 }
+
+/* 事務所案内・一般企業法務の見出し（タブレット）：業務ページと写真・文字の大きさをそろえる */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .page-head--img { grid-template-columns: minmax(0, 1fr) min(420px, 45%); }
+  .page-head__img img { aspect-ratio: 3 / 2; }
+  .page-head__title { line-height: 1.4; }
+  .page-head__en { line-height: 1.4; }
+}
