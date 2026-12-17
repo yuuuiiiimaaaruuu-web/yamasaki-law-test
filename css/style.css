@@ -2136,3 +2136,15 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 /* 対応内容のボタン：緑の面の上は、白い矢印のまま */
 .help-card__btn .arrow, .help-card__btn:hover .arrow { background: none; }
 .help-card__btn .arrow::before, .help-card__btn:hover .arrow::before { -webkit-mask: none; mask: none; background-color: transparent; }
+
+/* ===== 矢印ボタン：塗りなし。線（枠と矢印）をグレー → ホバーでグリーン ===== */
+.arrow { background: transparent; border: 1px solid var(--c-gray); box-sizing: border-box; transition: border-color .3s; }
+.arrow::before { inset: -1px; background-color: var(--c-gray); }
+a:hover .arrow, .link-arrow:hover .arrow { background: transparent; border-color: var(--c-green); }
+a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: var(--c-green); }
+/* 暗い面の上：白い線 */
+.link-arrow--white .arrow, a:hover .link-arrow--white .arrow, .link-arrow--white:hover .arrow { background: transparent; border-color: rgba(255,255,255,.9); }
+.link-arrow--white .arrow::before, a:hover .link-arrow--white .arrow::before, .link-arrow--white:hover .arrow::before { background-color: #fff; }
+.advisor .link-arrow--white .arrow { background: transparent; border: 1px solid rgba(255,255,255,.9); }
+.advisor:hover .link-arrow--white .arrow { background: var(--c-green); border-color: var(--c-green); }
+.help-card__btn .arrow, .help-card__btn:hover .arrow { border: 0; }
