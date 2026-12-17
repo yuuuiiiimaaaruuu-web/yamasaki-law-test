@@ -734,7 +734,7 @@ a:hover .link-arrow__txt,
 }
 .ab-anchors__icon::before {
   content: ""; position: absolute; inset: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1.5v7M2 5.8l3 3 3-3' fill='none' stroke='%231a1a1a' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat center / 10px 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M4 0v13M.5 9.5 4 13l3.5-3.5' fill='none' stroke='%23444' stroke-width='1'/%3E%3C/svg%3E") no-repeat center / 7px 12px;
 }
 .ab-anchors a:hover .ab-anchors__icon::before { animation: arrowFlowDown .5s cubic-bezier(.5,0,.3,1); }
 @keyframes arrowFlowDown {
@@ -1257,7 +1257,7 @@ a.tag:hover { background: #f1efe8; }
 .inh-anchors__icon { position: relative; flex: none; width: 24px; height: 24px; overflow: hidden; }
 .inh-anchors__icon::before {
   content: ""; position: absolute; inset: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1.5v7M2 5.8l3 3 3-3' fill='none' stroke='%23444' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat center / 12px 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M4 0v13M.5 9.5 4 13l3.5-3.5' fill='none' stroke='%23444' stroke-width='1'/%3E%3C/svg%3E") no-repeat center / 7px 12px;
 }
 .inh-anchors a:hover .inh-anchors__icon::before { animation: arrowFlowDown .5s cubic-bezier(.5,0,.3,1); }
 
@@ -2073,7 +2073,7 @@ a.tag:hover { background: #f1efe8; }
 }
 .page-anchors .ab-anchors a:hover { background: #e8e5db; }
 .page-anchors .ab-anchors__icon { flex: none; background: none; border-radius: 0; }
-.page-anchors .ab-anchors__icon::before { background-size: 12px 12px; }
+.page-anchors .ab-anchors__icon::before { background-size: 7px 12px; }
 @media (min-width: 768px) and (max-width: 1200px) {
   .page-anchors .ab-anchors { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .page-anchors .ab-anchors a { height: 54px; padding: 0 16px 0 20px; font-size: 14px; }
@@ -2229,4 +2229,13 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .page-top .contact__inner { padding: 80px 20px; }
   .page-top .strength { --pad: 80px; }
   .page-top .strength__photos { height: clamp(140px, calc(100svh - 639px), 310px); }  /* 上下余白+16pxずつの分だけ写真を小さく */
+}
+
+/* タブレット（768〜1200px）：セクションの余白 */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .ab-sec { padding-top: 80px; scroll-margin-top: 64px; }
+  .footer { padding: 96px 0 40px; }
+  .about { padding: 120px 0 0; }
+  .voice { padding: 120px 0 120px; }
+  .column { padding-top: 120px; padding-bottom: 120px; }
 }
