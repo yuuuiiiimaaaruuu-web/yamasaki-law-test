@@ -2212,3 +2212,11 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   /* 高さは、393pxの高さ(527px)が上限。画面の高さからヘッダー(74px)と上下の余白を引いた範囲に収める（下限420px） */
   .advisor { aspect-ratio: auto; height: max(420px, min(527px, calc(100svh - 114px), calc((100vw - 24px) * 1142 / 800))); }
 }
+
+/* TOPの顧問バナー（SP）：幅があるときは「継続して支える顧問弁護士」を1行に、文章は「経営判断まで、」で改行 */
+@media (min-width: 440px) and (max-width: 767px) {
+  #advisor .advisor__title .sp-only { display: none; }
+}
+@media (min-width: 450px) and (max-width: 767px) {
+  #advisor .advisor__text .pc-only { display: inline; }
+}
