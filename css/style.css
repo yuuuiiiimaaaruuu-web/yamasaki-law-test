@@ -2207,7 +2207,8 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .service-row a { gap: clamp(18px, 4.5802vw, 32px); }
 }
 
-/* 顧問バナー（SP〜767px）：幅が広がっても縦が伸び続けないよう、高さの上限を設ける（393pxの高さ約527pxはそのまま） */
+/* 顧問バナー（SP〜767px）：幅が広がっても縦が伸び続けず、画面内に収まるようにする */
 @media (max-width: 767px) {
-  .advisor { aspect-ratio: auto; height: min(540px, calc((100vw - 24px) * 1142 / 800)); }
+  /* 高さは、393pxの高さ(527px)が上限。画面の高さからヘッダー(74px)と上下の余白を引いた範囲に収める（下限420px） */
+  .advisor { aspect-ratio: auto; height: max(420px, min(527px, calc(100svh - 114px), calc((100vw - 24px) * 1142 / 800))); }
 }
