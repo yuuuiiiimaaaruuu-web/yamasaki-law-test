@@ -473,7 +473,7 @@ a:hover .link-arrow__txt,
   .gnav__list .gnav__contact { border: 0; margin-top: 32px; }
   .gnav__contact a { display: block; padding: 16px; background: var(--c-green); color: var(--c-white); }
   .page { padding-top: 74px; }
-  .hero__en { position: static; text-align: left; font-size: 14px; line-height: 1.75; margin-bottom: 8px; }
+  .hero__en { position: static; text-align: left; font-size: 15px; line-height: 1.75; margin-bottom: 8px; }
   .hero__title { margin-bottom: 24px; }
 }
 
@@ -488,7 +488,7 @@ a:hover .link-arrow__txt,
 
   /* Hero：タテ動画を画面いっぱいに */
   .hero__content { bottom: 56px; }
-  .hero__en { position: static; text-align: left; font-size: 14px; line-height: 1.75; margin-bottom: 8px; }
+  .hero__en { position: static; text-align: left; font-size: 15px; line-height: 1.75; margin-bottom: 8px; }
   .hero__title { margin-bottom: 24px; }
   .hero__title img { width: clamp(200px, 66vw, 280px); }  /* スマホも画面幅に応じて可変 */
   .hero__tags { gap: 8px; flex-wrap: wrap; }
