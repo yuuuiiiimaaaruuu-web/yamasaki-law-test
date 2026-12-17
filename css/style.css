@@ -403,7 +403,7 @@ a:hover .link-arrow__txt,
 .column__more { display: flex; width: fit-content; margin: 36px 0 0 auto; font-size: 13px; }
 
 /* ===== Footer ===== */
-.footer { background: var(--c-footer); color: var(--c-text); padding: 120px 0 110px; }
+.footer { background: var(--c-footer); color: var(--c-text); padding: 120px 0 40px; }
 .footer__inner {
   display: grid; grid-template-columns: 1fr auto;
   grid-template-areas: "info nav" ". copy";
@@ -1784,15 +1784,6 @@ a.tag:hover { background: #f1efe8; }
 @media (min-width: 768px) and (max-width: 1200px) {
   .advisor { aspect-ratio: 1920 / 960; }  /* 高さを出す */
 }
-@media (min-width: 768px) and (max-width: 1000px) {
-  /* ご依頼者の声：タイトルは左、文章とボタンは右、写真は下 */
-  .voice__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 24px var(--gutter); padding-inline: var(--gutter) 0; align-items: start; }
-  .voice__text-area { display: contents; }
-  .voice .sec-label { grid-column: 1 / -1; grid-row: 1; }
-  .voice__text { grid-column: 1; grid-row: 2; margin: 0; }
-  .voice .link-arrow { grid-column: 2; grid-row: 2; justify-self: end; align-self: end; padding-right: var(--gutter); }
-  .voice__img { grid-column: 1 / -1; grid-row: 3; margin-top: 24px; }
-}
 
 /* 強み（768〜1079px）：縦並び。3つとも本文まで表示したまま、スクロールで選択中の項目だけ濃く（他は薄く）・写真も切り替わる */
 @media (min-width: 768px) and (max-width: 1079px) {
@@ -1814,10 +1805,6 @@ a.tag:hover { background: #f1efe8; }
   .ab-career__row { grid-template-columns: 72px minmax(0, 1fr); font-size: 13px; }
 }
 
-/* ご依頼者の声（768〜1000px）：文章の列は文字の幅に合わせ、右の余白の隣へ */
-@media (min-width: 768px) and (max-width: 1000px) {
-  .voice__inner { grid-template-columns: minmax(0, 1fr) auto; }
-}
 /* フッター：1280pxまでは右の余白なし（コピーライトと右端をそろえる）。それ以上は幅に応じて最大80px */
 @media (min-width: 768px) {
   .footer__nav { padding-right: 0; }
@@ -2033,4 +2020,12 @@ a.tag:hover { background: #f1efe8; }
   .footer__info { text-align: center; }
   .footer__logo { display: block; }
   .footer__logo .logo { margin-inline: auto; }
+}
+
+/* ご依頼者の声（768〜1023px）：SPと同じ縦並び。1024px以上は横並び */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .voice__inner { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-inline: var(--gutter) 0; }
+  .voice__text-area { display: block; }
+  .voice__text { margin: 40px 0 24px; }
+  .voice .link-arrow { display: flex; width: fit-content; margin: 0 var(--gutter) 0 auto; }
 }
