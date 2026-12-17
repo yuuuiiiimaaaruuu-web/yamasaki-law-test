@@ -1793,16 +1793,15 @@ a.tag:hover { background: #f1efe8; }
   .voice__img { grid-column: 1 / -1; grid-row: 3; margin-top: 24px; }
 }
 
-/* 強み（768〜1079px）：縦並び。3つとも本文まで表示したまま、スクロールで選択中の項目だけ濃く（他は薄く）・写真も切り替わる */
+/* 強み（768〜1079px）：縦並び。SPと同じく、選択中の項目の文章だけ表示。写真は切り替わる */
 @media (min-width: 768px) and (max-width: 1079px) {
   .strength { --pad: 64px; }
   .strength__container { padding-inline: var(--gutter); }
   .strength__inner { grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 32px; }
   .strength__visual { justify-self: center; }
-  .strength__photos { height: clamp(180px, calc(100svh - 956px), 380px); }
+  .strength__photos { height: clamp(180px, calc(100svh - 779px), 520px); }
   .strength__num { right: -28px; bottom: -28px; font-size: 64px; }
   .strength-item { padding: 36px 0; }
-  .strength-item__body { grid-template-rows: 1fr; }  /* 本文は常に開く */
 }
 }
 
@@ -2148,3 +2147,24 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: var
 .advisor .link-arrow--white .arrow { background: transparent; border: 1px solid rgba(255,255,255,.9); }
 .advisor:hover .link-arrow--white .arrow { background: var(--c-green); border-color: var(--c-green); }
 .help-card__btn .arrow, .help-card__btn:hover .arrow { border: 0; }
+
+/* ===== 矢印ボタン：#CFCFCFの線 → ホバーで背景グリーン・矢印白（矢印は少し小さく短く） ===== */
+.arrow { border-color: #cfcfcf; }
+.arrow::before { background-color: #cfcfcf; -webkit-mask-size: 12px 7px; mask-size: 12px 7px; }
+a:hover .arrow, .link-arrow:hover .arrow { background: var(--c-green); border-color: var(--c-green); }
+a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #fff; }
+@media (max-width: 767px) { .arrow::before { -webkit-mask-size: 10px 6px; mask-size: 10px 6px; } }
+.link-arrow--white .arrow, a:hover .link-arrow--white .arrow, .link-arrow--white:hover .arrow { background: transparent; border-color: rgba(255,255,255,.9); }
+.link-arrow--white .arrow::before, a:hover .link-arrow--white .arrow::before, .link-arrow--white:hover .arrow::before { background-color: #fff; }
+.advisor:hover .link-arrow--white .arrow { background: var(--c-green); border-color: var(--c-green); }
+.help-card__btn .arrow, .help-card__btn:hover .arrow { background: none; border: 0; }
+
+/* ===== 強み ===== */
+/* 横並びの幅（1080px以上）：右の一覧の高さを、左の写真の高さにそろえる */
+@media (min-width: 1080px) {
+  .strength { --st-h: clamp(520px, calc(100svh - 358px), 600px); }
+  .strength__photos { height: var(--st-h); }
+  .strength__list { display: flex; flex-direction: column; min-height: var(--st-h); }
+  .strength-item { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .strength-item:last-child { justify-content: flex-end; padding-bottom: 0; }
+}
