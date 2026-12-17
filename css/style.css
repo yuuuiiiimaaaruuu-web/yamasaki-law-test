@@ -2049,3 +2049,10 @@ a.tag:hover { background: #f1efe8; }
   .vc-qa__q { font-size: 18px; }
   .vc-qa__a { margin-top: 16px; font-size: 14px; line-height: 1.95; }
 }
+
+/* ページ内リンク：見出し部分（線）の下に1行で置く */
+.page-anchors {
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto; padding: 32px var(--gutter) 0;
+}
+@media (max-width: 767px) { .page-anchors { padding-top: 24px; } }
