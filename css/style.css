@@ -1916,3 +1916,9 @@ a.tag:hover { background: #f1efe8; }
 @media (min-width: 1240px) {
   .ab-profile__name { font-size: 20px; }
 }
+
+/* セクション見出し（日本語・明朝）の文字間をFVのコピーに合わせて統一（全幅） */
+.sec-label__ja, .sec-head__ja, .about__lead, .page-head__title, .dtl-ttl__ja,
+.dtl-head__title, .dtl-lead__catch, .sv-lead__title, .contact__title, .adv-intro__title {
+  letter-spacing: .03em;
+}
