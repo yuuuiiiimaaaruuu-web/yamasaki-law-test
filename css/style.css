@@ -1465,7 +1465,7 @@ a.tag:hover { background: #f1efe8; }
 
 /* 顧問料 */
 .adv-fee { padding: 120px 0; background: var(--c-white); }
-.adv-fee__head { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: 40px; align-items: start; }  /* 右の文章を広く（画面幅に応じて可変） */
+.adv-fee__head { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: 40px; align-items: end; }  /* 右の文章を広く（画面幅に応じて可変） */
 .adv-fee__lead { font-size: 15px; line-height: 2.1; letter-spacing: .005em; }
 .adv-fee__scroll { margin-top: 24px; overflow-x: auto; }
 .fee-table { width: 100%; min-width: 640px; table-layout: fixed; border-collapse: collapse; }
@@ -2008,3 +2008,8 @@ a.tag:hover { background: #f1efe8; }
 /* 顧問料の導入文：全幅で改行なし（流して読ませる） */
 .adv-fee__lead br { display: none; }
 .adv-fee__lead { word-break: normal; text-wrap: wrap; }
+
+/* 顧問料の導入文（タブレット）：3行に収まる長さ（画面幅に応じて可変） */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .adv-fee__head { grid-template-columns: minmax(0, 1fr) clamp(440px, 60vw, 540px); }
+}
