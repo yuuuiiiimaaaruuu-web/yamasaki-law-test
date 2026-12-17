@@ -2190,3 +2190,9 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 @media (min-width: 768px) and (max-width: 900px) {
   .service-row a { grid-template-columns: clamp(160px, 22vw, 220px) 1fr; }
 }
+
+/* TOP 取扱業務のサブ行（SP）：写真と右側は縦中央でそろえる（PCと同じ） */
+@media (max-width: 767px) {
+  .service-row a { align-items: center; }
+  .service-row__body { align-self: center; }
+}
