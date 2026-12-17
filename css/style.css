@@ -2056,3 +2056,25 @@ a.tag:hover { background: #f1efe8; }
   margin-inline: auto; padding: 32px var(--gutter) 0;
 }
 @media (max-width: 767px) { .page-anchors { padding-top: 24px; } }
+
+/* ページ内リンク：事業承継ページと同じボタン形（ベージュの箱＋下矢印） */
+.page-anchors .ab-anchors {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px;
+}
+.page-anchors .ab-anchors a {
+  display: flex; align-items: center; justify-content: space-between; flex-direction: row-reverse;
+  height: 58px; padding: 0 20px 0 24px; gap: 8px;
+  background: #f1efe8; font-size: 15px; font-weight: 350; line-height: 1.4;
+  transition: background-color .3s;
+}
+.page-anchors .ab-anchors a:hover { background: #e8e5db; }
+.page-anchors .ab-anchors__icon { flex: none; background: none; border-radius: 0; }
+.page-anchors .ab-anchors__icon::before { background-size: 12px 12px; }
+@media (min-width: 768px) and (max-width: 1200px) {
+  .page-anchors .ab-anchors { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .page-anchors .ab-anchors a { height: 54px; padding: 0 16px 0 20px; font-size: 14px; }
+}
+@media (max-width: 767px) {
+  .page-anchors .ab-anchors { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .page-anchors .ab-anchors a { height: 52px; padding: 0 12px 0 16px; font-size: 13px; }
+}
