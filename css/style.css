@@ -2022,3 +2022,15 @@ a.tag:hover { background: #f1efe8; }
   .adv-service__card { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .adv-service__img img { min-height: 0; aspect-ratio: 16 / 9; }
 }
+
+/* フッター（タブレット）：余白を詰める */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .footer { padding: 80px 0 40px; }
+  .footer__copy { margin-top: 72px; }
+}
+/* フッター（SP）：ロゴ・事務所名・住所を中央に配置 */
+@media (max-width: 767px) {
+  .footer__info { text-align: center; }
+  .footer__logo { display: block; }
+  .footer__logo .logo { margin-inline: auto; }
+}
