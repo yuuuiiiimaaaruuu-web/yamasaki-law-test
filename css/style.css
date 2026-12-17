@@ -2016,3 +2016,9 @@ a.tag:hover { background: #f1efe8; }
 
 /* 顧問料の表の上余白（タブレット以上） */
 @media (min-width: 768px) { .adv-fee__scroll { margin-top: 40px; } }
+
+/* 顧問契約に含まれるサービス（768〜1023px）：SPと同じ縦並び。写真は16:9で浅く */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .adv-service__card { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .adv-service__img img { min-height: 0; aspect-ratio: 16 / 9; }
+}
