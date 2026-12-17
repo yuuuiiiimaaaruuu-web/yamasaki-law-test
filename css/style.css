@@ -2239,3 +2239,18 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .voice { padding: 120px 0 120px; }
   .column { padding-top: 120px; padding-bottom: 120px; }
 }
+
+/* ===== SP：下層ページの余白・見出しまわりを統一 ===== */
+@media (max-width: 767px) {
+  .ab-sec { padding-top: 80px; scroll-margin-top: 64px; }
+  .ab-outline { padding-top: 56px; padding-bottom: 80px; }
+  /* 取扱業務の個別ページ */
+  .dtl-lead { padding: 64px 0 80px; }
+  .dtl-matters { padding: 80px 0; }
+  /* 見出しまわり（全下層ページ） */
+  .dtl-head, .page-head { padding-top: 10px; }
+  .vc__side { padding-top: 10px; }
+  .dtl-head { gap: 20px; }
+  .breadcrumb ol { font-size: 10px; gap: 0 12px; }
+  .dtl-head__en { letter-spacing: .08em; line-height: 1.4; margin-top: 4px; }
+}
