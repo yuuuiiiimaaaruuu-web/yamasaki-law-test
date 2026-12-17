@@ -957,13 +957,13 @@ a:hover .link-arrow__txt,
   margin-top: 88px;
 }
 .dtl-head__en { font-family: var(--ff-en); font-size: 24px; letter-spacing: .08em; line-height: 1.4; margin-top: 8px; }
-.dtl-head__img { flex: none; width: min(480px, 40%); border-radius: 8px; overflow: hidden; }
+.dtl-head__img { flex: none; width: min(480px, 40%); border-radius: 4px; overflow: hidden; }
 .dtl-head__img img { width: 100%; aspect-ratio: 1994 / 1098; object-fit: cover; }  /* 写真の比率のまま（見切れなし） */
 
 /* ----- Lead ----- */
 .dtl-lead { padding: 128px 0 160px; text-align: center; }
 .dtl-lead__catch { font-family: var(--ff-serif); font-weight: 400; font-size: 40px; line-height: 1.6; letter-spacing: .1em; }
-.dtl-lead__text { font-size: 15px; line-height: 1.8; margin-top: 64px; }
+.dtl-lead__text { font-size: 15px; line-height: 2; margin-top: 64px; }
 
 /* ----- 対応できること ----- */
 .dtl-help { padding-bottom: 120px; }
@@ -1366,7 +1366,7 @@ a.tag:hover { background: #f1efe8; }
   .inh-anchors a { width: 100%; }
   .inh-lead { padding: 64px 0 80px; }
   .inh-lead--succession { padding-top: 64px; }
-  .inh-lead .dtl-lead__text { line-height: 1.9; }
+  .inh-lead .dtl-lead__text { line-height: 2; }
   .inh-consult { padding-bottom: 80px; }
   .inh-consult__box { padding: 32px 24px 40px; }
   .inh-consult__head::before { left: -24px; width: 6px; }
@@ -1962,3 +1962,11 @@ a.tag:hover { background: #f1efe8; }
   .sv-group__body { box-sizing: content-box; width: 24.5em; max-width: calc(100% - 20px); margin-inline: auto; padding-left: 20px; font-size: 18px; }  /* 全グループで同じ幅（一番長い行に合わせる）→ 左端が揃う */
   .sv-group__body .sv-group__list, .sv-group__body .sv-group__more { padding-left: 0; }
 }
+
+/* 各取扱業務のリード：タブレットの上下padding */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .dtl-lead { padding: 104px 0 160px; }
+}
+/* 写真の角丸：基本は4px。顧問弁護士は右側だけ、顧問先の声は左側だけ */
+.page-advisor .dtl-head__img { border-radius: 0 4px 4px 0; }
+.vc__img img { border-radius: 4px 0 0 4px; }
