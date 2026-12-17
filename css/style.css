@@ -2111,3 +2111,6 @@ a.tag:hover { background: #f1efe8; }
   .page-anchors { padding-top: 16px; }
   .page-anchors .ab-anchors a { height: 48px; padding: 0 12px 0 16px; font-size: 13px; }
 }
+
+/* 取扱業務一覧：アンカーの左右端を下の一覧（写真と文章）にそろえる */
+.page-anchors--svc { max-width: calc(1080px + var(--gutter) * 2); }
