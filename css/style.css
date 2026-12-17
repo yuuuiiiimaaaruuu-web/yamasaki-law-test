@@ -2150,7 +2150,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: var
 
 /* ===== 矢印ボタン：#CFCFCFの線 → ホバーで背景グリーン・矢印白（矢印は少し小さく短く） ===== */
 .arrow { border-color: #cfcfcf; }
-.arrow::before { background-color: #cfcfcf; -webkit-mask-size: 12px 7px; mask-size: 12px 7px; }
+.arrow::before { background-color: #444; -webkit-mask-size: 12px 7px; mask-size: 12px 7px; }
 a:hover .arrow, .link-arrow:hover .arrow { background: var(--c-green); border-color: var(--c-green); }
 a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #fff; }
 @media (max-width: 767px) { .arrow::before { -webkit-mask-size: 10px 6px; mask-size: 10px 6px; } }
