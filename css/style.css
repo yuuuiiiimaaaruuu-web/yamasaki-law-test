@@ -2200,3 +2200,8 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .service-row a { align-items: center; }
   .service-row__body { align-self: center; }
 }
+
+/* TOP 取扱業務のサブ行：写真と文章の間は393pxで18px、画面幅に応じて広がる（最大32px） */
+@media (max-width: 900px) {
+  .service-row a { gap: clamp(18px, 4.5802vw, 32px); }
+}
