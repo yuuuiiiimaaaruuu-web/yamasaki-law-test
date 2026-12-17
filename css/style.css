@@ -2329,3 +2329,13 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .dtl-head__img { width: min(420px, 45%); }
   .dtl-head__img img { aspect-ratio: 3 / 2; }
 }
+
+/* 下層ページの見出し（タブレット）：768pxで 和文36px・英字16px、1200pxでPCの大きさにつながる */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .page-head__title, .dtl-head__title, .page-head--img .page-head__title, .vc__title .page-head__title {
+    font-size: calc(3.4028vw + 9.87px);
+  }
+  .page-head__en { font-size: calc(0.463vw + 12.44px); }      /* 16px → 18px */
+  .dtl-head__en { font-size: calc(1.852vw + 1.78px); }        /* 16px → 24px（PCの24pxにつながる） */
+  .page-head__en { margin-top: 4px; }
+}
