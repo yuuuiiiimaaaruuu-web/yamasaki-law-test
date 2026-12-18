@@ -2368,3 +2368,6 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .footer__col > li > a { font-size: 15px; }
   .footer__sub a { font-size: 14px; }
 }
+
+/* 経歴の見出し：375pxで16px、画面幅に応じて大きく（1440pxで20px） */
+.ab-career__label { font-size: clamp(16px, calc(0.3756vw + 14.59px), 20px); }
