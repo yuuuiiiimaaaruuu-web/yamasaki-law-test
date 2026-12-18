@@ -2259,3 +2259,13 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .page-top .strength__sticky { padding-bottom: 64px; }
   .page-top .strength__photos { height: clamp(140px, calc(100svh - 629px), 330px); }
 }
+
+/* ===== 角丸の統一：ボタン・写真 4px／小さな四角（タグ・ラベル・Q・矢印・お問い合わせページ）2px／箱 8px ===== */
+.contact__btn, .gnav__contact a, .help-card__btn, .post-nav__back, .ab-anchors a, .inh-anchors a { border-radius: 4px; }
+.hero__tags a, .inh-label, .inh-faq__q, .col-cat__list a, .arrow { border-radius: 2px; }
+.page-contact .input, .page-contact input, .page-contact textarea, .page-contact .btn-submit, .page-contact .btn-back { border-radius: 2px; }
+.ab-career { border-radius: 8px; }
+
+/* TOP・顧問のセクション末尾のボタン（事務所について・ご依頼者の声の一覧・コラムの一覧）は、背景が緑・矢印が白 */
+.about .link-arrow .arrow, .voice .link-arrow .arrow, .column__more .arrow { background: var(--c-green); border-color: var(--c-green); }
+.about .link-arrow .arrow::before, .voice .link-arrow .arrow::before, .column__more .arrow::before { background-color: #fff; }
