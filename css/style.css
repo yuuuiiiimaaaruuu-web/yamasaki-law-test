@@ -2348,3 +2348,6 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 @media (max-width: 767px) {
   .post-nav__back .arrow, a.post-nav__back:hover .arrow { margin-top: -10px; }
 }
+@media (min-width: 768px) {
+  .post-nav { gap: 40px; margin-top: 160px; }
+}
