@@ -2342,7 +2342,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 .post-nav__back { position: relative; min-width: 240px; padding: 16px 52px; }
 .post-nav__back .arrow, a.post-nav__back:hover .arrow {
   position: absolute; left: 12px; top: 50%; margin-top: -12px;
-  background: transparent; border-color: rgba(255,255,255,.9);
+  background: transparent; border-color: transparent;  /* 白い枠線は付けない */
 }
 .post-nav__back .arrow::before, a.post-nav__back:hover .arrow::before { background-color: #fff; }
 @media (max-width: 767px) {
