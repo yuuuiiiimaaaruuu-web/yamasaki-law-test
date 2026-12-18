@@ -2457,3 +2457,9 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .strength-item__label { margin-bottom: 4px; }
   .page-top .strength__photos { height: clamp(140px, calc(100svh - 645px), 310px); }  /* 文章の上+4px・ラベルの下-2px・ラベル文字の増加分だけ小さく */
 }
+
+/* 強み（SP・TOP）：下の余白を64pxにして、その分（16px）写真を大きく */
+@media (max-width: 767px) {
+  .page-top .strength__sticky { padding-bottom: 64px; }
+  .page-top .strength__photos { height: clamp(140px, calc(100svh - 629px), 330px); }
+}
