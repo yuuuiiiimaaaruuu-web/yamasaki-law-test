@@ -2285,3 +2285,10 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 .svc__en, .dtl-head__en, .dtl-ttl__en, .inh-consult__en, .page-head__en, .st-card__num,
 .strength-item__label, .hero__en { letter-spacing: .08em; }
 .service-card__title, .fee-table thead th { letter-spacing: .04em; }
+
+/* ===== ヘッダー（タブレット 768〜1200px） ===== */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .header__inner { height: 74px; padding-inline: 20px 24px; }
+  .page { padding-top: 74px; }
+  html { scroll-padding-top: 74px; }
+}
