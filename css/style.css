@@ -2371,3 +2371,37 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 
 /* 経歴の見出し：375pxで16px、画面幅に応じて大きく（1440pxで20px） */
 .ab-career__label { font-size: clamp(16px, calc(0.3756vw + 14.59px), 20px); }
+
+/* ===== SPのフォントサイズ：375pxで下の値、767pxで右の値まで、画面幅に応じて少しずつ大きくなる ===== */
+@media (max-width: 767px) {
+  /* セクションタイトル（h2） 28px → 32px */
+  .sec-label__ja, .sec-head__ja, .page-about .sec-label__ja, .voice .sec-label__ja, .adv-intro__title, .dtl-ttl__ja, .svc__title, .contact__title, .dtl-lead__catch, .sv-lead__title, .advisor__title { font-size: clamp(28px, calc(28px + (100vw - 375px) * 4 / 392), 32px); }
+  /* TOPのaboutとコラムのタイトル 32px → 36px */
+  .about__lead, .column .sec-label__ja { font-size: clamp(32px, calc(32px + (100vw - 375px) * 4 / 392), 36px); }
+  /* h3（大） 22px → 24px */
+  .service-card__title, .adv-service__title { font-size: clamp(22px, calc(22px + (100vw - 375px) * 2 / 392), 24px); }
+  /* h3（中） 20px → 22px */
+  .st-card__title, .help-card__title, .inh-hcard__head, .inh-consult__ja, .strength-item__head, .ab-principle__title, .sv-group__title { font-size: clamp(20px, calc(20px + (100vw - 375px) * 2 / 392), 22px); }
+  /* h3（小） 18px → 20px */
+  .service-row__title, .inh-hcard__ttl, .inh-case__title { font-size: clamp(18px, calc(18px + (100vw - 375px) * 2 / 392), 20px); }
+  /* ページ見出しの英字（タブレットの16pxにつなぐ） 14px → 16px */
+  .page-head__en, .dtl-head__en { font-size: clamp(14px, calc(14px + (100vw - 375px) * 2 / 392), 16px); }
+  /* セクションの英字 14px → 15px */
+  .sec-label__en, .sec-head__en, .voice .sec-label__en, .page-about .sec-label__en, .about__head .sec-label__en, .dtl-ttl__en, .contact__en, .svc__en, .inh-consult__en, .advisor__en, .ab-principle__en { font-size: clamp(14px, calc(14px + (100vw - 375px) * 1 / 392), 15px); }
+  /* 本文 14px → 15px */
+  .about__text, .service-card__text, .service-row__text, .inh-case__body, .advisor__text, .ab-principle__body, .adv-fee__lead, .adv-intro__text, .adv-service__text, .col-item__title, .contact__text, .dtl-lead__text, .form-lead, .help-card__text, .inh-case__text, .inh-faq__a, .inh-faq__text, .sv-lead__text, .svc__text, .vc-qa__a, .voice__text, .strength-item__text, .st-card__text, .ab-outline-table dt, .ab-outline-table dd { font-size: clamp(14px, calc(14px + (100vw - 375px) * 1 / 392), 15px); }
+  /* ボタン 15px → 16px */
+  .link-arrow__txt, .column__more .link-arrow__txt, .contact__btn, .btn-submit, .btn-back { font-size: clamp(15px, calc(15px + (100vw - 375px) * 1 / 392), 16px); }
+  /* アンカーリンク 13px → 14px */
+  .ab-anchors a, .page-anchors .ab-anchors a, .inh-anchors a { font-size: clamp(13px, calc(13px + (100vw - 375px) * 1 / 392), 14px); }
+  /* パンくず 10px → 11px */
+  .breadcrumb ol, .breadcrumb li, .breadcrumb a { font-size: clamp(10px, calc(10px + (100vw - 375px) * 1 / 392), 11px); }
+  /* ハンバーガー：大項目 15px → 16px */
+  .gnav__list > li > a, .is-menu-open .header .gnav__contact a, .gnav .gnav__contact a { font-size: clamp(15px, calc(15px + (100vw - 375px) * 1 / 392), 16px); }
+  /* ハンバーガー：各種 14px → 15px */
+  .gnav__list .gnav__sub a, .gnav__list .gnav__svc .gnav__sub a { font-size: clamp(14px, calc(14px + (100vw - 375px) * 1 / 392), 15px); }
+  /* フッター：大項目 15px → 16px */
+  .footer__col > li > a { font-size: clamp(15px, calc(15px + (100vw - 375px) * 1 / 392), 16px); }
+  /* フッター：各種 14px → 15px */
+  .footer__sub a { font-size: clamp(14px, calc(14px + (100vw - 375px) * 1 / 392), 15px); }
+}
