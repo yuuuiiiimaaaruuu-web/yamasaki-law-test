@@ -2134,7 +2134,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 }
 /* 見出しが40pxになった分（+10px）、強みの写真を小さくして画面内に収める */
 @media (min-width: 768px) and (max-width: 1079px) {
-  .strength__photos { height: clamp(140px, calc(100svh - 588px), 600px); }
+  .strength__photos { height: clamp(140px, calc(100svh - 564px), 600px); }  /* 余白整理で空いた24px分、写真を大きく */
 }
 @media (min-width: 1080px) and (max-width: 1200px) {
   .strength { --st-h: clamp(520px, calc(100svh - 368px), 600px); }
@@ -2249,8 +2249,8 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .dtl-help__note { text-align: left; }
 }
 
-/* 強み（SP）：開いている項目の余白を整理 */
-@media (max-width: 767px) {
+/* 強み（SP・タブレット）：開いている項目の余白を整理 */
+@media (max-width: 1079px) {
   .strength-item:last-child.is-active { padding: 26px 0 0; }  /* 3番目は下の余白なし */
   .strength-item__text { padding-top: 16px; }
   .strength-item__label { margin-bottom: 4px; }
