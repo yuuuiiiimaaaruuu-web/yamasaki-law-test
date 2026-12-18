@@ -2365,3 +2365,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 @media (min-width: 880px) {
   .inh-hcard__body { padding: 48px clamp(24px, calc(24px + (100vw - 880px) * 16 / 320), 40px) 56px; }
 }
+/* タブレット幅でも改行する箇所 */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .br-tab { display: inline; }
+}
