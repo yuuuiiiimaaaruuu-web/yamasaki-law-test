@@ -939,7 +939,7 @@ a:hover .link-arrow__txt,
   .help-card__head { padding-left: 20px; }
   .help-card__text {padding-inline: 24px; margin-top: 16px; }
 
-  .dtl-strength { padding: 72px 0 80px; }
+  .dtl-strength { padding: 72px 0; }
   .dtl-strength__list { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 40px; }
   .st-card { padding: 24px 24px 32px; }
   .st-card__icon { width: 48px; height: 48px; }
@@ -1132,7 +1132,7 @@ a.tag:hover { background: #f1efe8; }
   .vc__side { position: static; height: auto; padding: 24px 0 0; }
   .vc__title { position: static; transform: none; margin-top: 40px; }
   .vc__meta { position: static; margin-top: 20px;}
-  .vc__main { padding: 32px 0 72px; }
+  .vc__main { padding: 32px 0 80px; }
   .vc__img { margin-inline: calc(var(--gutter) * -1); }
   .vc__img img { aspect-ratio: 1994 / 1098; }
   .vc__img + .vc-qa { margin-top: 56px; }
@@ -1267,14 +1267,14 @@ a.tag:hover { background: #f1efe8; }
   .inh-consult__ja {letter-spacing: .06em; }
   .inh-consult__list { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; margin-top: 28px; }
   .inh-consult__list li {padding: 14px 0 12px; }
-  .inh-handle { padding: 64px 0 80px; }
+  .inh-handle { padding: 72px 0; }
   .inh-handle__grid { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
   .inh-hcard__head {padding: 16px; }
   .inh-hcard__body { padding: 32px 24px 36px; }
-  .inh-case { padding: 72px 0; }
+  .inh-case { padding: 80px 0 0; }
   .inh-case__card { padding: 32px 24px 36px; }
   .inh-case__cols { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
-  .inh-faq { padding: 72px 0 80px; }
+  .inh-faq { padding: 80px 0; }
   .inh-faq__list { margin-top: 40px; }
   .inh-faq__item summary { gap: 14px; padding: 22px 0; }
   .inh-faq__q { width: 30px; height: 30px;}
@@ -1384,8 +1384,8 @@ a.tag:hover { background: #f1efe8; }
   .adv-intro__body { padding-inline: var(--gutter); }
   .adv-intro__title {line-height: 1.4; }
   .adv-intro__text { margin-top: 24px;line-height: 2; }
-  .adv-feat { padding: 72px 0; }
-  .adv-service { padding: 72px 0 80px; }
+  .adv-feat { padding: 80px 0; }
+  .adv-service { padding: 72px 0; }
   .adv-service__card { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 40px; padding: 28px 20px; }
   .adv-service__title {padding-left: 16px; }
   .adv-service__text { margin-top: 24px;}
@@ -1394,7 +1394,7 @@ a.tag:hover { background: #f1efe8; }
   .adv-fee { padding: 72px 0; }
   .adv-fee__head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .adv-fee__lead {line-height: 2; }
-  .page-advisor .voice { padding: 72px 0 0; }
+  .page-advisor .voice { padding: 80px 0 0; }
 }
 
 /* about：プロフィールの名前を写真に重ねる（デザインどおり） */
