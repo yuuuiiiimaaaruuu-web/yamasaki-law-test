@@ -2351,3 +2351,17 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 @media (min-width: 768px) {
   .post-nav { gap: 40px; margin-top: 160px; }
 }
+
+/* ===== 相続：対応内容（海外・国内）のカード ===== */
+/* 879pxまでは、スマホと同じ1列 */
+@media (min-width: 768px) and (max-width: 879px) {
+  .inh-handle__grid { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
+  .inh-hcard__head { padding: 16px; }
+  .inh-hcard__body { padding: 32px 24px 36px; }
+  .inh-hcard__list li { margin-top: 0; }
+  .inh-hcard__group + .inh-hcard__group { margin-top: 36px; }
+}
+/* 880px以上は2列。カード内の左右の余白は、24px（880px）→ 40px（1200px以上）で可変 */
+@media (min-width: 880px) {
+  .inh-hcard__body { padding: 48px clamp(24px, calc(24px + (100vw - 880px) * 16 / 320), 40px) 56px; }
+}
