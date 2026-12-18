@@ -2270,8 +2270,8 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 .about .link-arrow .arrow, .voice .link-arrow .arrow, .column__more .arrow { background: var(--c-green); border-color: var(--c-green); }
 .about .link-arrow .arrow::before, .voice .link-arrow .arrow::before, .column__more .arrow::before { background-color: #fff; }
 
-/* 取扱業務の「詳細を見る」（取扱業務ページ・TOPの取扱業務）の矢印は、背景が緑・矢印が白 */
-.svc .link-arrow .arrow, .service-card .arrow, .service-row .arrow { background: var(--c-green); border-color: var(--c-green); }
-.svc .link-arrow .arrow::before, .service-card .arrow::before, .service-row .arrow::before { background-color: #fff; }
+/* 取扱業務ページの「詳細を見る」の矢印は、背景が緑・矢印が白（TOPの取扱業務は対象外） */
+.svc .link-arrow .arrow { background: var(--c-green); border-color: var(--c-green); }
+.svc .link-arrow .arrow::before { background-color: #fff; }
 /* 相続ページのタグ */
 .inh-tag { border-radius: 2px; }
