@@ -546,8 +546,8 @@ a:hover .link-arrow__txt,
   /* Footer */
   .footer { padding: 64px 0 48px; }
   .footer__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "info" "nav" "copy"; row-gap: 48px; }
-  .footer__logo .logo { width: 255px; }
-  .footer__name { margin-top: 20px;}
+  .footer__logo .logo { width: 280px; }
+  .footer__name { margin-top: 24px;}
   .footer__address { margin-top: 8px; }
   .footer__col, .footer__col:last-child {flex: 1; }
 }
@@ -1136,8 +1136,8 @@ a.tag:hover { background: #f1efe8; }
   .vc__img { margin-inline: calc(var(--gutter) * -1); }
   .vc__img img { aspect-ratio: 1994 / 1098; }
   .vc__img + .vc-qa { margin-top: 56px; }
-  .vc-qa + .vc-qa { margin-top: 56px; }
-  .vc-qa__a { margin-top: 16px;line-height: 2; }
+  .vc-qa + .vc-qa { margin-top: 60px; }
+  .vc-qa__a { margin-top: 24px;line-height: 2; }
 }
 
 /* TOP 取扱業務：タイトル横の矢印は正方形にする */
