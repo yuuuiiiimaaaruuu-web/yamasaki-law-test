@@ -1770,7 +1770,7 @@ a.tag:hover { background: #f1efe8; }
   .col-cat__list a { padding: 2px 10px; border: 0; border-radius: 1px; font-size: 14px; }
   .col-cat__list a.is-current { border-color: transparent; }
 }
-@media (max-width: 767px) { .page-privacy .page-head__title { font-size: 32px; } }  /* 1行に収める */
+@media (max-width: 767px) { .page-privacy .page-head__title { font-size: clamp(32px, calc(32px + (100vw - 375px) * 4 / 392), 36px); } }  /* 1行に収める（375pxで32px→767pxで36px） */
 
 /* 目次：タイトルが折り返しても、数字は1行目と同じ高さ */
 .toc__list li { align-items: flex-start; }
@@ -2404,4 +2404,48 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .footer__col > li > a { font-size: clamp(15px, calc(15px + (100vw - 375px) * 1 / 392), 16px); }
   /* フッター：各種 14px → 15px */
   .footer__sub a { font-size: clamp(14px, calc(14px + (100vw - 375px) * 1 / 392), 15px); }
+}
+
+/* ===== SPのフォントサイズ（追加分）：固定だった要素も、375px→767pxで少しずつ大きく ===== */
+@media (max-width: 767px) {
+  /* 下層ページのタイトル（h1） 32px → 36px */
+  .page-head__title, .dtl-head__title, .page-head--img .page-head__title, .vc__title .page-head__title { font-size: clamp(32px, calc(32px + (100vw - 375px) * 4 / 392), 36px); }
+  /* 強みの大きい数字 56px → 60px */
+  .strength__num { font-size: clamp(56px, calc(56px + (100vw - 375px) * 4 / 392), 60px); }
+  /* h3（大）の追加 22px → 24px */
+  .ab-profile__name { font-size: clamp(22px, calc(22px + (100vw - 375px) * 2 / 392), 24px); }
+  /* 見出し24px 24px → 26px */
+  .post__title, .sv-card__title { font-size: clamp(24px, calc(24px + (100vw - 375px) * 2 / 392), 26px); }
+  /* h3（小）の追加 18px → 20px */
+  .vc-qa__q, .post-body h2, .pager__dots { font-size: clamp(18px, calc(18px + (100vw - 375px) * 2 / 392), 20px); }
+  /* 16px の見出し・ラベル 16px → 18px */
+  .post-body h3, .inh-label, .toc__title { font-size: clamp(16px, calc(16px + (100vw - 375px) * 2 / 392), 18px); }
+  /* 本文15pxだったもの（リスト・ラベル含む） 14px → 15px */
+  .ab-greeting__text, .ab-greeting__text p, .adv-service__ex-list li, .dtl-matters__list li, .inh-consult__list li, .inh-hcard__list li, .sv-group__list li, .adv-service__ex-ttl, .field__label, .inh-case__lbl, .inh-case__meta, .inh-case__meta span, .check, .check span, .radio, .radio span, .toc__num, .inh-faq__q { font-size: clamp(14px, calc(14px + (100vw - 375px) * 1 / 392), 15px); }
+  /* 本文14pxだったもの 14px → 15px */
+  .col-cat__list a, .post-body p, .post-body li, .help-card__btn, .help-card__btn span, .vc__meta, .vc__meta span, .inh-tag, .st-card__num { font-size: clamp(14px, calc(14px + (100vw - 375px) * 1 / 392), 15px); }
+  /* 15pxの英字・事務所名 15px → 16px */
+  .footer__name, .hero__en { font-size: clamp(15px, calc(15px + (100vw - 375px) * 1 / 392), 16px); }
+  /* 13px→14px 13px → 14px */
+  .agree-note, .agree-note a, .footer__privacy a, .footer__address, .post-nav__back, .post-nav__next, .post-nav__prev, .post-nav__arrow, .post-nav__back span, .ab-career__row dt, .ab-career__row dd, .ab-career__row dd span, .ab-profile__en, .ab-profile__role, .dtl-help__note { font-size: clamp(13px, calc(13px + (100vw - 375px) * 1 / 392), 14px); }
+  /* 必須マーク 13.5px → 14.5px */
+  .req { font-size: clamp(13.5px, calc(13.5px + (100vw - 375px) * 1.0 / 392), 14.5px); }
+  /* 12px→13px 12px → 13px */
+  .gnav__copy, .strength-item__label, .col-item__meta, .col-item__meta time, .sv-group__more, .sv-group__more a { font-size: clamp(12px, calc(12px + (100vw - 375px) * 1 / 392), 13px); }
+  /* 11px→12px 11px → 12px */
+  .tag, .adv-fee__note, .fee__sub, .kk-e, .kk-s, .footer__copy, .footer__copy small { font-size: clamp(11px, calc(11px + (100vw - 375px) * 1 / 392), 12px); }
+  /* 顧問料の表 */
+  .fee-table thead th { font-size: clamp(14px, calc(14px + (100vw - 375px) * 1 / 392), 15px); }
+  .fee-table tbody th { font-size: clamp(12px, calc(12px + (100vw - 375px) * 1 / 392), 13px); }
+  .fee-table td { font-size: clamp(13px, calc(13px + (100vw - 375px) * 1 / 392), 14px); }
+  .footer__privacy a { font-size: clamp(13px, calc(13px + (100vw - 375px) * 1 / 392), 14px) !important; }
+  /* 見出しと写真・パンくずの間隔 */
+  .dtl-head { gap: 24px; }
+  .page-head--img { row-gap: 24px; }
+  /* 取扱業務の詳細：リードの見出しは中央 */
+  .sv-lead__title { text-align: center; }
+}
+/* 注釈は左寄せ（SP・タブレット） */
+@media (max-width: 1200px) {
+  .dtl-help__note { text-align: left; }
 }
