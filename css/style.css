@@ -505,7 +505,7 @@ a:hover .link-arrow__txt,
   .advisor__inner { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto auto; row-gap: 0; }
   .advisor__text { grid-row: 3;}
   .advisor .link-arrow { grid-row: 4; margin-top: 24px; justify-self: start; }
-  .advisor__inner { padding: 40px 5.5556vw; }  /* 上下40px固定、左右は画面幅に応じて可変（393pxで約22px） */
+  .advisor__inner { padding: clamp(40px, 12.214vw, 64px) 5.5556vw; }  /* 上下も画面幅に応じて可変（393pxで48px、40〜64px）、左右は5.5556vw */
 
   /* Strength */
   .strength { --head: 64px; --pad: 64px; }
