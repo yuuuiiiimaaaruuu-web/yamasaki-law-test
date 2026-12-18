@@ -253,6 +253,7 @@ a:hover .link-arrow__txt,
    ・中身の上下に104px（SP 64px）の余白をとって画面に固定
    ・画面に収まらないときは、下の余白が見える位置で固定 */
 .strength {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 100%;
   --head: 84px;  /* 固定ヘッダーの高さ */
   --pad: 104px;  /* 上下の余白（上はヘッダーの下から） */
   position: relative;
@@ -262,7 +263,7 @@ a:hover .link-arrow__txt,
 .strength__bgs {
   position: sticky; top: 0; z-index: 0;
   height: 100vh; height: 100svh;
-  margin-bottom: -100vh; margin-bottom: -100svh;
+  grid-area: 1 / 1; align-self: start;  /* 中身と同じ枠に重ねる（セクションの下端まで一緒に固定され、一緒に流れる） */
   overflow: hidden;
 }
 .strength__bgs img {
@@ -275,6 +276,7 @@ a:hover .link-arrow__txt,
 /* 背景画像はあらかじめ暗く調整済みのため、重ねる影はなし */
 .strength__sticky {
   position: sticky; top: 0; z-index: 1;
+  grid-area: 1 / 1; align-self: start;
   padding: var(--pad) 0;  /* 上下とも104px（SPは64px） */
 }
 /* 左右の余白：1440px幅で160px（＝画面幅の約11.1%）にして中央に配置 */

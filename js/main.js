@@ -110,11 +110,13 @@
   // ・中身が画面より高いときは、下の104pxまで見える位置で固定
   const sticky = sec.querySelector('.strength__sticky');
   const STEP = 0.7;  // 1項目あたりのスクロール量（画面の高さ×0.7）
+  const ZONES = [0.34, 0.8];  // 02・03 に切り替わる位置（スクロール量の割合）。03が出たあとは、すぐ次のセクションへ流れる
   let padTop = 0, pinTop = 0, range = 0;
   const layout = () => {
     const bgsWrap = sec.querySelector('.strength__bgs');
     const vh = window.innerHeight;
     padTop = parseFloat(getComputedStyle(sec).paddingTop);
+    sticky.style.minHeight = '';
     const h = sticky.offsetHeight;
     // 固定位置：SPはヘッダーの下10pxから中身を始める。画面に収まらないときは下の余白が見える位置まで上げるが、
     // 写真はヘッダーに隠れないよう、ヘッダーの下16pxより上には上げない
@@ -124,8 +126,13 @@
     const ideal = Math.min(window.innerWidth <= 767 ? headerH + 10 - pad : 0, vh - h);
     pinTop = Math.max(ideal, headerH + 16 - photoOff);
     sticky.style.top = `${pinTop}px`;
+    // 中身の下端を画面の下端まで伸ばす（背景と同じタイミングで固定が外れて、一緒に上へ流れていく）
+    const h2 = Math.max(h, vh - pinTop);
+    sticky.style.minHeight = `${h2}px`;
+    const bgH = Math.max(vh, pinTop + h2);  // 背景の下端 = 中身の下端
+    bgsWrap.style.height = `${bgH}px`;
     range = vh * STEP * (total - 1);
-    sec.style.height = `${padTop + h + range}px`;
+    sec.style.height = `${padTop + h2 + range}px`;
     bgsWrap.style.top = '';
   };
 
@@ -139,20 +146,30 @@
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      activate(Math.min(total - 1, Math.floor(progress() * total)));
+      const pr = progress();
+      let idx = 0;
+      ZONES.forEach((t, n) => { if (pr >= t) idx = n + 1; });
+      activate(Math.min(total - 1, idx));
       ticking = false;
     });
   };
   layout();
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', () => { layout(); onScroll(); });
+  let lastW = window.innerWidth, lastH = window.innerHeight;
+  window.addEventListener('resize', () => {
+    // スマホのアドレスバーの出入り（幅が同じで高さの変化が小さい）では、高さを計算し直さない
+    const w = window.innerWidth, h = window.innerHeight;
+    if (w === lastW && Math.abs(h - lastH) < 150) { onScroll(); return; }
+    lastW = w; lastH = h;
+    layout(); onScroll();
+  });
   window.addEventListener('load', () => { layout(); onScroll(); });
   onScroll();
 
   // 項目をクリックしたら、その強みが表示される位置までスクロール
   items.forEach((el, i) => {
     el.querySelector('.strength-item__head').addEventListener('click', () => {
-      const top = sec.getBoundingClientRect().top + window.scrollY + padTop - pinTop + range * ((i + 0.5) / total);
+      const top = sec.getBoundingClientRect().top + window.scrollY + padTop - pinTop + range * (((i === 0 ? 0 : ZONES[i - 1]) + (i >= ZONES.length ? 1 : ZONES[i])) / 2);
       window.scrollTo({ top, behavior: 'smooth' });
     });
   });
