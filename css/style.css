@@ -199,7 +199,7 @@ a:hover .link-arrow__txt,
 .service-card__img { aspect-ratio: 382 / 286; }
 .service-card__head { display: flex; align-items: center; justify-content: flex-start; gap: 16px; margin: 34px 0 20px; }
 .service-card__title { font-family: var(--ff-serif); font-weight: 400; font-size: 24px; letter-spacing: 0; line-height: 1.4; }
-.service-card__text { font-size: 15px; line-height: 1.8; letter-spacing: .005em; color: #666; }
+.service-card__text { font-size: 15px; line-height: 1.8; letter-spacing: .005em; color: var(--c-text); }
 
 .service__sub {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 5.625vw, 80px);  /* 1280pxで72px */
@@ -210,7 +210,7 @@ a:hover .link-arrow__txt,
 .service-row__img { aspect-ratio: 260 / 182; }
 .service-row__head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
 .service-row__title { font-family: var(--ff-serif); font-weight: 400; font-size: 24px; letter-spacing: .04em; }
-.service-row__text { font-size: 15px; line-height: 1.8; letter-spacing: .005em; color: #666; }
+.service-row__text { font-size: 15px; line-height: 1.8; letter-spacing: .005em; color: var(--c-text); }
 
 /* 顧問弁護士バナー（画像全体が見えるよう、画像と同じ比率で表示） */
 .advisor {
