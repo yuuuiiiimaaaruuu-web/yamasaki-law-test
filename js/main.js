@@ -118,12 +118,12 @@
     padTop = parseFloat(getComputedStyle(sec).paddingTop);
     sticky.style.minHeight = '';
     const h = sticky.offsetHeight;
-    // 固定位置：SPはヘッダーの下10pxから中身を始める。画面に収まらないときは下の余白が見える位置まで上げるが、
+    // 固定位置：SP・タブレット（1079px以下）はヘッダーの下10pxから中身を始める。画面に収まらないときは下の余白が見える位置まで上げるが、
     // 写真はヘッダーに隠れないよう、ヘッダーの下16pxより上には上げない
     const headerH = (document.querySelector('.header') || {}).offsetHeight || 0;
     const pad = parseFloat(getComputedStyle(sticky).paddingTop);
     const photoOff = sec.querySelector('.strength__photos').getBoundingClientRect().top - sticky.getBoundingClientRect().top;
-    const ideal = Math.min(window.innerWidth <= 767 ? headerH + 10 - pad : 0, vh - h);
+    const ideal = Math.min(window.innerWidth <= 1079 ? headerH + 10 - pad : 0, vh - h);
     pinTop = Math.max(ideal, headerH + 16 - photoOff);
     sticky.style.top = `${pinTop}px`;
     // 中身の下端を画面の下端まで伸ばす（背景と同じタイミングで固定が外れて、一緒に上へ流れていく）
