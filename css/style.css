@@ -494,7 +494,7 @@ a:hover .link-arrow__txt,
   /* Service */
   .service { padding: 0 0 80px; }
   .service__main { grid-template-columns: minmax(0, 1fr); }
-  .service__main { row-gap: 48px; }
+  .service__main { row-gap: 60px; }
   .service-card__img { aspect-ratio: 16 / 9; }
   .service-card__head { margin: 20px 0 10px; }
   .service-row__head { margin-bottom: 12px; gap: 12px; }
@@ -1539,7 +1539,7 @@ a.tag:hover { background: #f1efe8; }
 
 /* ===== 下層ページ SP調整 ===== */
 @media (max-width: 767px) {
-  .svc__text {margin-top: 28px; }
+  .svc__text {margin-top: 32px; }
   .svc .link-arrow { margin-top: 24px; }
   .page-head__img { margin-inline: 0; }  /* ページ上部の画像は左右に余白 */
   /* 主な業務内容：PCと同じ装飾（背景＋内側のシャドウ）、外側の余白は顧問バナーと同じ12px */
