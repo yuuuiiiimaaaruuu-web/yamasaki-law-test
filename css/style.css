@@ -2124,7 +2124,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .strength__photos { height: clamp(140px, calc(100svh - 640px), 600px); }
 }
 @media (min-width: 1024px) and (max-width: 1079px) {
-  .strength__photos { height: clamp(140px, calc(100svh - 612px), 600px); }
+  .strength__photos { height: clamp(140px, calc(100svh - 624px), 600px); }
 }
 @media (min-width: 1080px) and (max-width: 1200px) {
   .strength { --st-h: clamp(520px, calc(100svh - 358px), 600px); }
@@ -2296,27 +2296,27 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   html { scroll-padding-top: 74px; }
 }
 
-/* ===== タブレット（768〜1200px）の文字サイズ整理 ===== */
+/* ===== タブレット（768〜1200px）の文字サイズ整理：768pxの値 → 1200pxの値へ可変 ===== */
 @media (min-width: 768px) and (max-width: 1200px) {
-  /* TOP：About・コラムのタイトル 36px */
-  .about__lead, .column .sec-label__ja { font-size: 36px; }
-  /* それ以外のタイトル 32px */
+  /* TOP：About・コラムのタイトル 36→40 */
+  .about__lead, .column .sec-label__ja { font-size: clamp(36px, calc(36px + (100vw - 768px) * 4 / 432), 40px); }
+  /* それ以外のタイトル 32→36 */
   .sec-label__ja, .sec-head__ja, .voice .sec-label__ja, .page-about .sec-label__ja, .dtl-ttl__ja, .svc__title,
-  .contact__title, .dtl-lead__catch, .sv-lead__title, .adv-intro__title, .advisor__title { font-size: 32px; }
-  .column .sec-label__ja { font-size: 36px; }
-  /* h3 24px */
+  .contact__title, .dtl-lead__catch, .sv-lead__title, .adv-intro__title, .advisor__title { font-size: clamp(32px, calc(32px + (100vw - 768px) * 4 / 432), 36px); }
+  .column .sec-label__ja { font-size: clamp(36px, calc(36px + (100vw - 768px) * 4 / 432), 40px); }
+  /* h3 24→26 */
   .adv-service__title, .ab-profile__name, .inh-hcard__ttl, .ab-principle__title, .vc-qa__q,
-  .strength-item__head { font-size: 24px; }
-  /* 本文 15px */
+  .strength-item__head { font-size: clamp(24px, calc(24px + (100vw - 768px) * 2 / 432), 26px); }
+  /* 本文 15→16 */
   .contact__text, .ab-greeting__text, .inh-faq__text, .st-card__text, .inh-case__text, .strength-item__text,
-  .vc-qa__a, .svc__text, .ab-outline-table dt, .ab-outline-table dd { font-size: 15px; }
-  /* ボタン 16px */
+  .vc-qa__a, .svc__text, .ab-outline-table dt, .ab-outline-table dd { font-size: clamp(15px, calc(15px + (100vw - 768px) * 1 / 432), 16px); }
+  /* ボタン 16→17 */
   .contact__btn, .btn-submit, .btn-back, .help-card__btn, .help-card__btn span, .post-nav__back,
-  .link-arrow__txt { font-size: 16px; }
-  /* パンくず 11px */
-  .breadcrumb ol, .breadcrumb li, .breadcrumb a { font-size: 11px; }
-  /* 強みの大きな数字 */
-  .strength__num { font-size: 72px; }
+  .link-arrow__txt { font-size: clamp(16px, calc(16px + (100vw - 768px) * 1 / 432), 17px); }
+  /* パンくず 11→12 */
+  .breadcrumb ol, .breadcrumb li, .breadcrumb a { font-size: clamp(11px, calc(11px + (100vw - 768px) * 1 / 432), 12px); }
+  /* 強みの大きな数字 72→80 */
+  .strength__num { font-size: clamp(72px, calc(72px + (100vw - 768px) * 8 / 432), 80px); }
 }
 /* ハンバーガーメニュー（880px以下）はSPと同じ */
 @media (min-width: 768px) and (max-width: 880px) {
@@ -2327,10 +2327,11 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 
 /* ===== タブレット（768〜1200px）：記事内見出し・英字ラベル ===== */
 @media (min-width: 768px) and (max-width: 1200px) {
-  .post-body h2 { font-size: 24px; }
-  .post-body h3 { font-size: 20px; }
-  /* 各セクションの英字ラベル 16px */
-  .sec-label__en, .sec-head__en, .voice .sec-label__en, .page-about .sec-label__en, .about__head .sec-label__en, .svc__en, .dtl-ttl__en, .inh-consult__en, .contact__en, .advisor__en { font-size: 16px; }
-  /* 下層ページのタイトル下の英字 18px */
-  .page-head__en, .dtl-head__en { font-size: 18px; }
+  .post-body h2 { font-size: clamp(24px, calc(24px + (100vw - 768px) * 2 / 432), 26px); }
+  .post-body h3 { font-size: clamp(20px, calc(20px + (100vw - 768px) * 2 / 432), 22px); }
+  /* 各セクションの英字ラベル 16→18 */
+  .sec-label__en, .sec-head__en, .voice .sec-label__en, .page-about .sec-label__en, .about__head .sec-label__en,
+  .svc__en, .dtl-ttl__en, .inh-consult__en, .contact__en, .advisor__en { font-size: clamp(16px, calc(16px + (100vw - 768px) * 2 / 432), 18px); }
+  /* 下層ページのタイトル下の英字 18→20 */
+  .page-head__en, .dtl-head__en { font-size: clamp(18px, calc(18px + (100vw - 768px) * 2 / 432), 20px); }
 }
