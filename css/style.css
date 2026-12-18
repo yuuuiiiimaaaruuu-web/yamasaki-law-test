@@ -2120,10 +2120,10 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 }
 /* 見出しが40pxになった分（+10px）、強みの写真を小さくして画面内に収める */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .strength__photos { height: clamp(140px, calc(100svh - 640px), 600px); }
+  .strength__photos { height: clamp(120px, calc(100svh - 636px), 600px); }
 }
 @media (min-width: 1024px) and (max-width: 1079px) {
-  .strength__photos { height: clamp(140px, calc(100svh - 624px), 600px); }
+  .strength__photos { height: clamp(120px, calc(100svh - 640px), 600px); }
 }
 @media (min-width: 1080px) and (max-width: 1200px) {
   .strength { --st-h: clamp(520px, calc(100svh - 358px), 600px); }
@@ -2355,9 +2355,9 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 /* ===== 相続：対応内容（海外・国内）のカード ===== */
 /* 879pxまでは、スマホと同じ1列 */
 @media (min-width: 768px) and (max-width: 879px) {
-  .inh-handle__grid { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
+  .inh-handle__grid { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
   .inh-hcard__head { padding: 16px; }
-  .inh-hcard__body { padding: 32px 24px 36px; }
+  .inh-hcard__body { padding: 40px 80px 56px; }
   .inh-hcard__list li { margin-top: 0; }
   .inh-hcard__group + .inh-hcard__group { margin-top: 36px; }
 }
@@ -2368,4 +2368,43 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 /* タブレット幅でも改行する箇所 */
 @media (min-width: 768px) and (max-width: 1200px) {
   .br-tab { display: inline; }
+}
+
+/* ===== タブレット（768〜1200px）：余白・レイアウトの調整 ===== */
+@media (min-width: 768px) and (max-width: 1200px) {
+  /* 事務所案内：考え方 */
+  .ab-principle:first-child { padding-top: 40px; }
+  .ab-principle__body { margin-top: 24px; font-size: 15px; line-height: 2; letter-spacing: .005em; }
+  /* 見出しの行間 */
+  .contact__title, .service-row__title, .page-head__en, .dtl-head__en, .dtl-lead__catch, .help-card__title,
+  .post__title, .st-card__title, .inh-case__title, .ab-principle__title, .ab-principle__en, .post-body h2,
+  .adv-service__ex-ttl, .ab-career__label { line-height: 1.6; }
+  /* ご依頼者の声 */
+  .vc-qa__q { font-size: clamp(20px, calc(20px + (100vw - 768px) * 2 / 432), 22px); }
+  .vc-qa__a { margin-top: 24px; line-height: 2; }
+  .vc-qa + .vc-qa { margin-top: 60px; }
+  /* 各業務ページ共通 */
+  .dtl-lead { padding: 80px 0 120px; }
+  .sv-lead { padding-top: 80px; }
+  .sv-detail { padding-top: 120px; }
+  .dtl-strength__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+  .dtl-help__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .dtl-matters__box { max-width: 1200px; margin: 48px auto 0; padding: 56px 32px; }
+  /* 対応できること：写真をカードの高さいっぱいに */
+  .help-card__img { align-self: stretch; }
+  .help-card__img img { height: 100%; aspect-ratio: auto; }
+  /* お問い合わせ：ご相談内容は3列 */
+  .radios { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; padding-top: 4px; }
+  /* TOP：取扱業務の一覧は、文章を写真の縦中央に */
+  .service-row__body { align-self: center; }
+}
+/* お問い合わせ以外のパンくず上の余白をそろえる（ご依頼者の声） */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .vc__side { padding-top: 4px; }
+}
+/* 強み（768〜1079px）の余白 */
+@media (min-width: 768px) and (max-width: 1079px) {
+  .strength-item.is-active { padding: 32px 0; }
+  .strength-item:last-child.is-active { padding: 32px 0 0; }
+  .strength-item__text { padding-top: 20px; }
 }
