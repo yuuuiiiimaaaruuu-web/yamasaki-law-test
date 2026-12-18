@@ -2269,3 +2269,9 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 /* TOP・顧問のセクション末尾のボタン（事務所について・ご依頼者の声の一覧・コラムの一覧）は、背景が緑・矢印が白 */
 .about .link-arrow .arrow, .voice .link-arrow .arrow, .column__more .arrow { background: var(--c-green); border-color: var(--c-green); }
 .about .link-arrow .arrow::before, .voice .link-arrow .arrow::before, .column__more .arrow::before { background-color: #fff; }
+
+/* 取扱業務の「詳細を見る」（取扱業務ページ・TOPの取扱業務）の矢印は、背景が緑・矢印が白 */
+.svc .link-arrow .arrow, .service-card .arrow, .service-row .arrow { background: var(--c-green); border-color: var(--c-green); }
+.svc .link-arrow .arrow::before, .service-card .arrow::before, .service-row .arrow::before { background-color: #fff; }
+/* 相続ページのタグ */
+.inh-tag { border-radius: 2px; }
