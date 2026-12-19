@@ -2495,8 +2495,7 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 .st-card__num::before { content: "Strength "; }
 .st-card .st-card__title { font-size: 18px; line-height: 1.5; margin-top: 8px; }
 .st-card .st-card__text { margin-top: 20px; line-height: 1.8; }
-/* タブレット：2列＋1（3枚目は全幅） */
+/* タブレット：2列＋1（3枚目は左の列と同じ幅） */
 @media (min-width: 768px) and (max-width: 1200px) {
   .dtl-strength__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dtl-strength__list > .st-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
