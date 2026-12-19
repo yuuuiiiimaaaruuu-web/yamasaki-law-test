@@ -2499,3 +2499,9 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 @media (min-width: 768px) and (max-width: 1200px) {
   .dtl-strength__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* 強みカードのタイトル：タブレット・PCは最大24px（カード幅が狭いときは2行に収まるよう縮む） */
+@media (min-width: 768px) {
+  .st-card { container-type: inline-size; }
+  .st-card .st-card__title { font-size: min(24px, 7.6cqw); }
+}
