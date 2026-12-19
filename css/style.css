@@ -2413,3 +2413,35 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .strength-item:last-child.is-active { padding: 32px 0 0; }
   .strength-item__text { padding-top: 20px; }
 }
+
+/* ===== ホバーで文字が上から下へ入れ替わる動き（PC・タブレットの横並びメニュー／フッター／お問い合わせボタン） ===== */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .header { --rc: var(--c-white); }
+  .header.is-scrolled { --rc: var(--c-text); }
+  .footer__nav a { --rc: var(--c-text); }
+  .footer__sub a { --rc: var(--c-gray); }
+  .contact__btn .link-arrow__txt { --rc: var(--c-text); }
+
+  .footer__nav a, .contact__btn .link-arrow__txt {
+    display: inline-block; overflow: hidden; vertical-align: top; line-height: 1.6;
+    color: transparent;
+    text-shadow: 0 -1.6em 0 var(--rc), 0 0 0 var(--rc);
+    transition: text-shadow .3s;
+  }
+  .footer__nav a:hover, .contact__btn:hover .link-arrow__txt {
+    opacity: 1;
+    text-shadow: 0 0 0 var(--rc), 0 1.6em 0 var(--rc);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 881px) {
+  .gnav__list > li:not(.gnav__contact):not(.gnav__sub) > a {
+    display: inline-block; overflow: hidden; vertical-align: top; line-height: 1.6;
+    color: transparent;
+    text-shadow: 0 -1.6em 0 var(--rc), 0 0 0 var(--rc);
+    transition: text-shadow .3s;
+  }
+  .gnav__list > li:not(.gnav__contact):not(.gnav__sub) > a:hover {
+    opacity: 1;
+    text-shadow: 0 0 0 var(--rc), 0 1.6em 0 var(--rc);
+  }
+}
