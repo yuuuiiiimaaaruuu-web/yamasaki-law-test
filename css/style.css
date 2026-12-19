@@ -2455,7 +2455,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .vc-qa__q { font-size: 20px; }
   /* 本文 15px */
   .contact__text, .ab-greeting__text, .inh-faq__text, .st-card__text, .inh-case__text, .strength-item__text,
-  .vc-qa__a, .svc__text, .ab-outline-table dt, .ab-outline-table dd { font-size: 15px; }
+  .vc-qa__a, .svc__text, .advisor__text, .ab-outline-table dt, .ab-outline-table dd { font-size: 15px; }
   /* ボタン 16px */
   .contact__btn, .btn-submit, .btn-back, .help-card__btn, .help-card__btn span, .post-nav__back,
   .link-arrow__txt { font-size: 16px; }
