@@ -2445,3 +2445,33 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
     text-shadow: 0 0 0 var(--rc), 0 1.6em 0 var(--rc);
   }
 }
+
+/* ===== PC（1201px以上）の文字サイズ整理：タブレット（768px）の値にそろえる ===== */
+@media (min-width: 1201px) {
+  /* TOP：About・コラムのタイトル 40px */
+  .about__lead, .column .sec-label__ja { font-size: 40px; }
+  /* それ以外のセクションタイトル 32px */
+  .sec-label__ja, .sec-head__ja, .voice .sec-label__ja, .page-about .sec-label__ja, .dtl-ttl__ja, .svc__title,
+  .contact__title, .dtl-lead__catch, .sv-lead__title, .adv-intro__title, .advisor__title { font-size: 32px; }
+  .column .sec-label__ja { font-size: 40px; }
+  /* h3 24px */
+  .adv-service__title, .ab-profile__name, .inh-hcard__ttl, .ab-principle__title, .strength-item__head { font-size: 24px; }
+  .vc-qa__q { font-size: 20px; }
+  /* 本文 15px */
+  .contact__text, .ab-greeting__text, .inh-faq__text, .st-card__text, .inh-case__text, .strength-item__text,
+  .vc-qa__a, .svc__text, .ab-outline-table dt, .ab-outline-table dd { font-size: 15px; }
+  /* ボタン 16px */
+  .contact__btn, .btn-submit, .btn-back, .help-card__btn, .help-card__btn span, .post-nav__back,
+  .link-arrow__txt { font-size: 16px; }
+  /* パンくず 11px */
+  .breadcrumb ol, .breadcrumb li, .breadcrumb a { font-size: 11px; }
+  /* 強みの大きな数字 72px */
+  .strength__num { font-size: 72px; }
+  /* 記事内の見出し */
+  .post-body h2 { font-size: 24px; }
+  .post-body h3 { font-size: 20px; }
+  /* 各セクションの英字ラベル 16px／下層ページのタイトル下の英字 18px */
+  .sec-label__en, .sec-head__en, .voice .sec-label__en, .page-about .sec-label__en, .about__head .sec-label__en,
+  .svc__en, .dtl-ttl__en, .inh-consult__en, .contact__en, .advisor__en { font-size: 16px; }
+  .page-head__en, .dtl-head__en { font-size: 18px; }
+}
