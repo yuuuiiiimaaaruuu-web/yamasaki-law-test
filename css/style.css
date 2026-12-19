@@ -2482,3 +2482,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .dtl-head { padding-top: 8px; }
   .vc__side { padding-top: 96px; }
 }
+
+/* 強みカードのアイコン（画像・2x書き出し） */
+img.st-card__icon { display: block; width: 60px; height: 60px; background: none; }
+@media (max-width: 767px) { img.st-card__icon { width: 48px; height: 48px; } }
