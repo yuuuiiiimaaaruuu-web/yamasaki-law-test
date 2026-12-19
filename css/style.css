@@ -2475,3 +2475,10 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .svc__en, .dtl-ttl__en, .inh-consult__en, .contact__en, .advisor__en { font-size: 16px; }
   .page-head__en, .dtl-head__en { font-size: 18px; }
 }
+
+/* PC：下層ページ見出し上余白を8pxに統一（ご利用者の声のパンくずも同じ位置に） */
+@media (min-width: 1201px) {
+  .page-head { padding-top: 8px; }
+  .dtl-head { padding-top: 8px; }
+  .vc__side { padding-top: 96px; }
+}
