@@ -2505,3 +2505,9 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 /* 欧文ラベルと和文タイトルの間はすべて4px（欧文の下4px／和文の上0） */
 .dtl-ttl__en, .inh-consult__en, .advisor__en, .contact__en { margin-bottom: 4px; }
 .advisor__en, .contact__en { line-height: 1.4; }
+
+/* PC：写真なしの下層ページ見出しの余白／強みラベルの余白 */
+@media (min-width: 1201px) {
+  .page-head__title { margin-top: 56px; }
+  .strength-item__label { margin-bottom: 4px; }
+}
