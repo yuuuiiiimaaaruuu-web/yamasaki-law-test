@@ -124,6 +124,12 @@ a:hover .link-arrow__txt,
 }
 .header.is-scrolled .header__logo { color: var(--c-text); }  /* ロゴ：最初は白、スクロール後は #444 */
 .header.is-scrolled .gnav__contact a { background: var(--c-green); color: var(--c-white); }
+/* ヘッダーのお問い合わせ：ホバーで白地・緑の線と文字に反転（PCの横並びメニュー） */
+@media (min-width: 881px) {
+  .gnav__contact a { border: 1px solid var(--c-green); transition: background-color .3s, color .3s; }
+  .gnav__list .gnav__contact a:hover,
+  .header.is-scrolled .gnav__contact a:hover { background: var(--c-white); color: var(--c-green); opacity: 1; }
+}
 .hamburger { display: none; }
 
 /* ===== Hero ===== */
@@ -374,7 +380,6 @@ a:hover .link-arrow__txt,
 .contact__btn .arrow { pointer-events: none; }
 /* お問い合わせボタン：ホバーは背景色のみ（矢印の動き・下線なし） */
 .contact__btn { transition: background-color .3s; }
-.contact__btn:hover { background: #abc3bf; }
 .contact__btn:hover .link-arrow__txt { background-size: 0 1px; }
 
 /* ===== Column ===== */
@@ -1894,7 +1899,7 @@ a.tag:hover { background: #f1efe8; }
   display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px;
 }
 .page-anchors .ab-anchors a {
-  display: flex; align-items: center; justify-content: space-between; flex-direction: row-reverse;padding: 0 20px 0 24px; gap: 8px;
+  display: flex; align-items: center; justify-content: space-between; flex-direction: row-reverse; padding: 0 10px 0 20px; gap: 8px;
   background: #f1efe8;font-weight: 350; line-height: 1.4;
   transition: background-color .3s;
 }
