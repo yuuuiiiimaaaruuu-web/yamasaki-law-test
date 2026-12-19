@@ -2485,19 +2485,14 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 
 /* 強みカードのアイコン（画像・2x書き出し） */
 img.st-card__icon { display: block; width: 60px; height: 60px; background: none; }
-@media (max-width: 767px) { img.st-card__icon { width: 48px; height: 48px; } }
+@media (max-width: 767px) { img.st-card__icon { width: 60px; height: 60px; } }
 
-/* SP：強みカード＝アイコンの右にタイトル（2行でもアイコンと高さが揃う） */
+/* SP：強みカード＝左下に「Strength 01」、右上にアイコン、タイトル18px */
 @media (max-width: 767px) {
-  .st-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; }
-  .st-card__top { display: contents; }
-  .st-card__num { display: none; }
-  /* アイコン高さ＝タイトル2行分（文字サイズ×1.4×2。文字サイズは20→22px可変） */
-  .st-card .st-card__icon {
-    grid-column: 1; grid-row: 1;
-    width: clamp(56px, calc(56px + (100vw - 375px) * 5.6 / 392), 61.6px);
-    height: clamp(56px, calc(56px + (100vw - 375px) * 5.6 / 392), 61.6px);
-  }
-  .st-card .st-card__title { grid-column: 2; grid-row: 1; margin-top: 0; line-height: 1.4; }
-  .st-card .st-card__text { grid-column: 1 / -1; grid-row: 2; margin-top: 24px; }
+  .st-card__top { align-items: flex-end; }
+  .st-card .st-card__icon { width: 60px; height: 60px; }
+  .st-card__num { font-size: 14px; color: var(--c-text); line-height: 1.6; }
+  .st-card__num::before { content: "Strength "; }
+  .st-card .st-card__title { font-size: 18px; line-height: 1.4; margin-top: 24px; }
+  .st-card .st-card__text { margin-top: 16px; }
 }
