@@ -1112,9 +1112,9 @@ a.tag:hover { background: #f1efe8; }
 .inh-lead--succession { padding-top: 96px; }
 .inh-lead .dtl-lead__text { line-height: 2; }
 .inh-label {
-  display: inline-block; min-width: 106px; margin-bottom: 16px; padding: 4px 16px;
+  display: inline-block; min-width: 106px; margin-bottom: 16px; padding: 6px 16px;
   background: var(--c-green); color: var(--c-white);
-  font-family: var(--ff-serif); font-size: 16px; line-height: 1.6;text-align: center;
+  font-family: var(--ff-serif); font-size: 16px; line-height: 1; text-align: center;
 }
 
 /* このような時ご相談ください */
