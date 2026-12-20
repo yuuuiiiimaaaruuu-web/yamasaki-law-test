@@ -487,7 +487,7 @@ a:hover .link-arrow__txt,
 
   /* About */
   .about__inner { padding-inline: var(--gutter); }
-  .about__lead {margin-top: 4px; }
+  .about__lead {margin-top: 6px; }
   .about__body { width: auto; margin-top: 36px; }
   .about__text {line-height: 2; }
   .about__body .link-arrow { margin-top: 64px; }
@@ -500,7 +500,7 @@ a:hover .link-arrow__txt,
   .service-card__img { aspect-ratio: 16 / 9; }
   .service-card__head { margin: 20px 0 10px; }
   .service-row__head { margin-bottom: 12px; gap: 12px; }
-  .service-row__text {line-height: 2; }
+  .service-row__text {line-height: 1.7; }
 
   .advisor { margin-top: 80px;margin-inline: calc(12px - var(--gutter)); }  /* 外側の余白を24px→12pxに */
   .advisor__bg { object-position: center; }
@@ -2029,6 +2029,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 /* TOPの顧問バナー（SP）：幅があるときは「継続して支える顧問弁護士」を1行に、文章は「経営判断まで、」で改行 */
 @media (min-width: 440px) and (max-width: 767px) {
   #advisor .advisor__title .sp-only { display: none; }
+  #advisor .advisor__title .pc-only { display: inline; }
 }
 @media (min-width: 450px) and (max-width: 767px) {
   #advisor .advisor__text .pc-only { display: inline; }
@@ -2162,10 +2163,10 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 
 /* ===== SPのフォントサイズ：375pxで下の値、767pxで右の値まで、画面幅に応じて少しずつ大きくなる ===== */
 @media (max-width: 767px) {
-  /* セクションタイトル（h2） 28px → 32px */
-  .sec-label__ja, .sec-head__ja, .page-about .sec-label__ja, .voice .sec-label__ja, .adv-intro__title, .dtl-ttl__ja, .svc__title, .contact__title, .dtl-lead__catch, .sv-lead__title, .advisor__title { font-size: clamp(28px, calc(28px + (100vw - 375px) * 4 / 392), 32px); }
-  /* TOPのaboutとコラムのタイトル 32px → 36px */
-  .about__lead, .column .sec-label__ja { font-size: clamp(32px, calc(32px + (100vw - 375px) * 4 / 392), 36px); }
+  /* セクションタイトル（h2） 24px → 32px */
+  .sec-label__ja, .sec-head__ja, .page-about .sec-label__ja, .voice .sec-label__ja, .adv-intro__title, .dtl-ttl__ja, .svc__title, .contact__title, .dtl-lead__catch, .sv-lead__title, .advisor__title { font-size: clamp(24px, calc(24px + (100vw - 375px) * 8 / 392), 32px); }
+  /* TOPのaboutとコラムのタイトル 26px → 36px */
+  .about__lead, .column .sec-label__ja { font-size: clamp(26px, calc(26px + (100vw - 375px) * 10 / 392), 36px); }
   /* h3（大） 22px → 24px */
   .service-card__title, .adv-service__title { font-size: clamp(22px, calc(22px + (100vw - 375px) * 2 / 392), 24px); }
   /* h3（中） 20px → 22px */
