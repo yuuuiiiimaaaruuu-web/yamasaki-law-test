@@ -2447,3 +2447,11 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 @media (min-width: 1201px) {
   .footer__logo .logo { width: clamp(300px, 20.8333vw, 400px); }
 }
+
+/* 国際取引のリードタイトル（長い）：SPは375pxで20px→767pxで32pxに可変、狭い幅は3行・620px以上は2行 */
+@media (max-width: 767px) {
+  .dtl-lead__catch--long { font-size: clamp(20px, calc(20px + (100vw - 375px) * 12 / 392), 32px); }
+}
+@media (min-width: 620px) and (max-width: 767px) {
+  .dtl-lead__catch--long .sp-only { display: none; }
+}
