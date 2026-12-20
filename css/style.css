@@ -2094,7 +2094,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 /* ===== SPのフォントサイズ：375pxで下の値、767pxで右の値まで、画面幅に応じて少しずつ大きくなる ===== */
 @media (max-width: 767px) {
   /* セクションタイトル（h2） 24px → 32px */
-  .sec-label__ja, .sec-head__ja, .page-about .sec-label__ja, .voice .sec-label__ja, .adv-intro__title, .dtl-ttl__ja, .svc__title, .contact__title, .dtl-lead__catch, .sv-lead__title, .advisor__title { font-size: clamp(24px, calc(24px + (100vw - 375px) * 8 / 392), 32px); }
+  .sec-label__ja, .sec-head__ja, .page-about .sec-label__ja, .voice .sec-label__ja, .adv-intro__title, .dtl-ttl__ja, .svc__title, .contact__title, .advisor__title { font-size: clamp(24px, calc(24px + (100vw - 375px) * 8 / 392), 32px); }
   /* TOPのaboutとコラムのタイトル 26px → 36px */
   .about__lead, .column .sec-label__ja { font-size: clamp(26px, calc(26px + (100vw - 375px) * 10 / 392), 36px); }
   /* h3（大） 22px → 24px */
@@ -2448,9 +2448,9 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
   .footer__logo .logo { width: clamp(300px, 20.8333vw, 400px); }
 }
 
-/* 国際取引のリードタイトル（長い）：SPは375pxで20px→767pxで32pxに可変、狭い幅は3行・620px以上は2行 */
+/* リードのタイトル（全ページ共通）：SPは375pxで20px→767pxで32pxに可変。国際取引は狭い幅で3行・620px以上は2行 */
 @media (max-width: 767px) {
-  .dtl-lead__catch--long { font-size: clamp(20px, calc(20px + (100vw - 375px) * 12 / 392), 32px); }
+  .dtl-lead__catch, .sv-lead__title { font-size: clamp(20px, calc(20px + (100vw - 375px) * 12 / 392), 32px); }
 }
 @media (min-width: 620px) and (max-width: 767px) {
   .dtl-lead__catch--long .sp-only { display: none; }
