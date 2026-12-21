@@ -779,7 +779,7 @@ a:hover .link-arrow__txt,
 .sv-group__list li + li { margin-top: 20px; }
 .sv-group__list li::before {
   content: ""; position: absolute; left: -20px; top: .72em;
-  width: 5px; height: 5px; border-radius: 50%; background: var(--c-green);
+  width: 5px; height: 5px; border-radius: 1px; background: var(--c-green);
 }
 .sv-group__more { margin-top: 14px; padding-left: 104px; font-size: 16px; line-height: 2; }
 .sv-group__more a { text-decoration: underline; text-underline-offset: 4px; transition: opacity .3s; }
