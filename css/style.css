@@ -1920,17 +1920,8 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .service-row__img { position: relative; aspect-ratio: 7 / 5; }
   .service-row__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 }
-@media (max-width: 767px) {
-  .service-row a { grid-template-columns: clamp(128px, 36vw, 220px) 1fr; }  /* 画面幅に応じて大きく */
-}
 @media (min-width: 768px) and (max-width: 900px) {
   .service-row a { grid-template-columns: clamp(160px, 22vw, 220px) 1fr; }
-}
-
-/* TOP 取扱業務のサブ行（SP）：写真と右側は縦中央でそろえる（PCと同じ） */
-@media (max-width: 767px) {
-  .service-row a { align-items: center; }
-  .service-row__body { align-self: center; }
 }
 
 /* TOP 取扱業務のサブ行：写真と文章の間は393pxで18px、画面幅に応じて広がる（最大32px） */
@@ -2436,3 +2427,11 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 
 /* 観光法務：顧問弁護士バナーの上下余白 */
 .dtl-advisor { padding: 0 0 120px; }
+
+/* TOP 取扱業務のサブ行（SP）：上の3件と同じ縦並び（写真 → タイトル → 文章） */
+@media (max-width: 767px) {
+  .service__sub { row-gap: 60px; margin-top: 60px; }
+  .service-row a { display: block; }
+  .service-row__img { aspect-ratio: 16 / 9; }
+  .service-row__head { margin: 20px 0 10px; }
+}
