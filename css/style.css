@@ -112,8 +112,8 @@ a:hover .link-arrow__txt,
 .gnav__list a { font-size: 14px; font-weight: 350; letter-spacing: .05em; transition: opacity .3s; }
 .gnav__list a:hover { opacity: .7; }
 .gnav__contact a {
-  display: inline-block; min-width: 170px; text-align: center;
-  padding: 8px 24px;
+  display: inline-block; min-width: 136px; text-align: center;
+  padding: 5px 24px;
   background: var(--c-green); color: var(--c-white);
 }
 .header.is-scrolled {
@@ -354,7 +354,7 @@ a:hover .link-arrow__txt,
   position: relative; overflow: hidden;
   border-radius: 0;
   color: var(--c-white);
-  background: linear-gradient(110deg, #04312f 0%, #08413c 45%, #0f5a4e 100%);
+  background: #0b4a40 url("../images/contact-bg.jpg") center / cover no-repeat;  /* ノイズ入りの緑のグラデーション */
   text-align: center;
 }
 .contact__inner { padding: 88px 40px 96px; }
