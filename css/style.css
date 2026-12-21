@@ -2435,5 +2435,4 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 }
 
 /* 観光法務：顧問弁護士バナーの上下余白 */
-.dtl-advisor { padding: 80px 0 120px; }
-@media (min-width: 768px) { .dtl-advisor { padding: 120px 0 160px; } }
+.dtl-advisor { padding: 0 0 120px; }
