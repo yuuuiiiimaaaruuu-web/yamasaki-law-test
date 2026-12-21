@@ -2433,3 +2433,7 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 @media (max-width: 767px) {
   .dtl-lead__catch, .sv-lead__title { font-size: clamp(20px, calc(20px + (100vw - 375px) * 12 / 392), 32px); }
 }
+
+/* 観光法務：顧問弁護士バナーの上下余白 */
+.dtl-advisor { padding: 80px 0 120px; }
+@media (min-width: 768px) { .dtl-advisor { padding: 120px 0 160px; } }
