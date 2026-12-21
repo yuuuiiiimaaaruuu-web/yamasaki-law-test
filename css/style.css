@@ -2452,6 +2452,3 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 @media (max-width: 767px) {
   .dtl-lead__catch, .sv-lead__title { font-size: clamp(20px, calc(20px + (100vw - 375px) * 12 / 392), 32px); }
 }
-@media (min-width: 620px) and (max-width: 767px) {
-  .dtl-lead__catch--long .sp-only { display: none; }
-}
