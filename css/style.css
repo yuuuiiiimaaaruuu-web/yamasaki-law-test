@@ -862,17 +862,6 @@ a:hover .link-arrow__txt,
 .st-card__title { font-family: var(--ff-serif); font-weight: 400; font-size: 24px;letter-spacing: .04em; margin-top: 24px; }
 .st-card__text {line-height: 2; margin-top: 24px; }
 
-/* ----- 対応実績 ----- */
-.dtl-matters { padding: 120px 0 160px; }
-.dtl-matters__box {
-  max-width: 1200px; margin: 64px auto 0;
-  padding: 56px 32px;
-  background: #f2f1ee; border: 1px solid var(--c-line); border-radius: 8px;
-}
-/* 左列に3件、右列に残りを縦に流す */
-.dtl-matters__list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 28px 40px; }
-.dtl-matters__list li { position: relative; padding-left: 1em; font-size: 16px; line-height: 2; }
-.dtl-matters__list li::before { content: "・"; position: absolute; left: 0; }
 
 @media (max-width: 1200px) {
   .dtl-help__inner { grid-template-columns: minmax(0, 1fr);}
@@ -899,7 +888,6 @@ a:hover .link-arrow__txt,
   .st-card__title {margin-top: 16px; }
   .st-card__text { margin-top: 16px; }
 
-  .dtl-matters__list { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; gap: 16px; }
 }
 
 /* =========================================================
@@ -1538,7 +1526,6 @@ a.tag:hover { background: #f1efe8; }
   /* 顧問弁護士：写真は文章の下、左に余白 */
   .adv-intro__img { order: 2; margin-left: var(--gutter); }
   /* 事業承継・相続 ほか */
-  .dtl-matters__box { margin-top: 40px; padding: 32px 24px; }
   .inh-hcard__list li { padding-left: 16px; margin-top: 0;line-height: 2; }
   .inh-hcard__group + .inh-hcard__group { margin-top: 36px; }
 }
@@ -1646,9 +1633,6 @@ a.tag:hover { background: #f1efe8; }
 .inh-faq__item[open]::details-content { block-size: auto; opacity: 1; }
 .inh-faq__q { display: flex; align-items: center; justify-content: center; padding-bottom: 2px; }
 /* タブレット */
-@media (min-width: 768px) and (max-width: 1200px) {
-  .dtl-matters__list { gap: 16px 32px; }
-}
 
 /* 880px以下：相談内容は縦並び */
 @media (max-width: 880px) {
@@ -1992,7 +1976,6 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .ab-outline { padding-top: 56px; padding-bottom: 80px; }
   /* 取扱業務の個別ページ */
   .dtl-lead { padding: 64px 0 80px; }
-  .dtl-matters { padding: 80px 0; }
   /* 見出しまわり（全下層ページ） */
   .dtl-head, .page-head { padding-top: 10px; }
   .vc__side { padding-top: 10px; }
@@ -2033,7 +2016,6 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .sv-lead__text, .dtl-lead__text, .adv-intro__text { margin-top: 48px; }
   .page-sv .advisor { margin-top: 80px; }
   .page-sv .contact-sec { padding-top: 80px; }
-  .dtl-matters { padding: 120px 0; }
   .dtl-strength { padding: 96px 0; }
   .contact__inner { padding: 80px 40px 96px; }
   .inh-handle { padding: 80px 0 96px; }
@@ -2140,7 +2122,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   /* 16px の見出し・ラベル 16px → 18px */
   .post-body h3, .inh-label, .toc__title { font-size: clamp(16px, calc(16px + (100vw - 375px) * 2 / 392), 18px); }
   /* 本文15pxだったもの（リスト・ラベル含む） 14px → 15px */
-  .ab-greeting__text, .ab-greeting__text p, .adv-service__ex-list li, .dtl-matters__list li, .inh-consult__list li, .inh-hcard__list li, .sv-group__list li, .adv-service__ex-ttl, .field__label, .inh-case__lbl, .inh-case__meta, .inh-case__meta span, .check, .check span, .radio, .radio span, .toc__num, .inh-faq__q { font-size: clamp(14px, calc(14px + (100vw - 375px) * 1 / 392), 15px); }
+  .ab-greeting__text, .ab-greeting__text p, .adv-service__ex-list li, .inh-consult__list li, .inh-hcard__list li, .sv-group__list li, .adv-service__ex-ttl, .field__label, .inh-case__lbl, .inh-case__meta, .inh-case__meta span, .check, .check span, .radio, .radio span, .toc__num, .inh-faq__q { font-size: clamp(14px, calc(14px + (100vw - 375px) * 1 / 392), 15px); }
   /* 本文14pxだったもの 14px → 15px */
   .col-cat__list a, .post-body p, .post-body li, .help-card__btn, .help-card__btn span, .vc__meta, .vc__meta span, .inh-tag, .st-card__num { font-size: clamp(14px, calc(14px + (100vw - 375px) * 1 / 392), 15px); }
   /* 15pxの英字・事務所名 15px → 16px */
@@ -2321,7 +2303,6 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .sv-detail { padding-top: 120px; }
   .dtl-strength__list {gap: 24px; margin-top: 40px; }
   .dtl-help__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .dtl-matters__box { max-width: 1200px; margin: 48px auto 0; padding: 56px 32px; }
   /* 対応できること：写真をカードの高さいっぱいに */
   .help-card__img { align-self: stretch; }
   .help-card__img img { height: 100%; aspect-ratio: auto; }
