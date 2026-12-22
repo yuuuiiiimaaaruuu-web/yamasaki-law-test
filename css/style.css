@@ -1112,7 +1112,7 @@ a.tag:hover { background: #f1efe8; }
 .inh-consult__head::before { content: ""; position: absolute; left: -64px; top: 0; bottom: 0; width: 8px; background: var(--c-green); }
 .inh-consult__en { font-family: var(--ff-en);line-height: 1.4; }
 .inh-consult__ja { font-family: var(--ff-serif); font-weight: 400; font-size: 32px;line-height: 1.4; }
-.inh-consult__list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 48px; margin-top: 48px; }
+.inh-consult__list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: 48px; margin-top: 48px; }
 .inh-consult__list li {
   display: flex; align-items: flex-start; gap: 16px;  /* 折り返したら、チェックは1行目に合わせる */
   padding: 18px 0 16px; border-bottom: 1px dashed #c9c9c9;
