@@ -1141,7 +1141,11 @@ a.tag:hover { background: #f1efe8; }
 
 /* 解決事例 */
 .inh-case { padding: 120px 0; }
-.inh-case__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: calc(960px + var(--gutter) * 2); }  /* 見出しを上、カードは最大960px */
+.inh-case__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: calc(960px + var(--gutter) * 2); }  /* 1365pxまで：見出しを上、カードは最大960px */
+@media (min-width: 1366px) {  /* 1366px以上：見出しを左、カード960pxを右に横並び */
+  .inh-case__inner { grid-template-columns: minmax(0, 1fr) 960px; gap: 0; max-width: calc(var(--container) + var(--gutter) * 2); }
+  .inh-case__head .dtl-ttl { position: sticky; top: 104px; }
+}
 .inh-case__card { padding: 48px 56px 56px; background: var(--c-white); border-radius: 8px; }
 .inh-case__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; }
 .inh-tag { padding: 2px 12px; border: 1px solid var(--c-green); color: var(--c-green); font-size: 14px; line-height: 1.6; }
@@ -2269,16 +2273,16 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 }
 
 /* ===== 相続：対応内容（海外・国内）のカード ===== */
-/* 879pxまでは、スマホと同じ1列 */
-@media (min-width: 768px) and (max-width: 879px) {
+/* タブレット（768〜1200px）は、スマホと同じ1列 */
+@media (min-width: 768px) and (max-width: 1200px) {
   .inh-handle__grid { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
   .inh-hcard__head { padding: 16px; }
   .inh-hcard__body { padding: 40px 80px 56px; }
   .inh-hcard__list li { margin-top: 0; }
   .inh-hcard__group + .inh-hcard__group { margin-top: 36px; }
 }
-/* 880px以上は2列。カード内の左右の余白は、24px（880px）→ 40px（1200px以上）で可変 */
-@media (min-width: 880px) {
+/* PC（1201px以上）は2列。カード内の左右の余白は40px */
+@media (min-width: 1201px) {
   .inh-hcard__body { padding: 48px clamp(24px, calc(24px + (100vw - 880px) * 16 / 320), 40px) 56px; }
 }
 /* タブレット幅でも改行する箇所 */
