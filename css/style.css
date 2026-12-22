@@ -760,7 +760,7 @@ a:hover .link-arrow__txt,
    ========================================================= */
 .sv-lead { padding: 128px var(--gutter) 0; text-align: center; }
 .sv-lead__title { font-family: var(--ff-serif); font-weight: 400;line-height: 1.4;}
-.sv-lead__text { margin-top: 72px; font-size: 15px; line-height: 2; letter-spacing: .005em; }
+.sv-lead__text { margin-top: 56px; font-size: 15px; line-height: 2; letter-spacing: .005em; }
 
 .sv-detail { padding-top: 128px; padding-bottom: 0; }
 .sv-card {
@@ -832,7 +832,7 @@ a:hover .link-arrow__txt,
 /* ----- Lead ----- */
 .dtl-lead { padding: 128px 0 160px; text-align: center; }
 .dtl-lead__catch { font-family: var(--ff-serif); font-weight: 400;}
-.dtl-lead__text { font-size: 15px; line-height: 2; margin-top: 64px; }
+.dtl-lead__text { font-size: 15px; line-height: 2; margin-top: 56px; }
 
 /* ----- 対応できること ----- */
 .dtl-help { padding-bottom: 120px; }
@@ -1141,17 +1141,18 @@ a.tag:hover { background: #f1efe8; }
 
 /* 解決事例 */
 .inh-case { padding: 120px 0; }
-.inh-case__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; }
-.inh-case__head .dtl-ttl { position: sticky; top: 104px; }
+.inh-case__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: calc(960px + var(--gutter) * 2); }  /* 見出しを上、カードは最大960px */
 .inh-case__card { padding: 48px 56px 56px; background: var(--c-white); border-radius: 8px; }
 .inh-case__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; }
 .inh-tag { padding: 2px 12px; border: 1px solid var(--c-green); color: var(--c-green); font-size: 14px; line-height: 1.6; }
 .inh-case__title { margin-top: 12px; font-family: var(--ff-serif); font-weight: 400; font-size: 24px;}
 .inh-case__text { margin-top: 28px;line-height: 2; }
-.inh-case__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
-.inh-case__lbl { padding: 6px 16px; background: var(--c-green); color: var(--c-white); font-size: 15px; line-height: 1.6; }
+.inh-case__cols { margin-top: 48px; }
+.inh-case__cols > div { background: var(--c-bg); border-radius: 0 0 4px 4px; padding-bottom: 32px; }
+.inh-case__cols > div + div { margin-top: 24px; }
+.inh-case__lbl { display: inline-block; min-width: 96px; padding: 4px 16px; background: var(--c-green); color: var(--c-white); font-size: 15px; line-height: 1.6; text-align: center; border-radius: 0 4px 4px 0; }
 .inh-case__lbl--gold { background: #bd9a12; }
-.inh-case__body { padding: 20px 16px 0; font-size: 15px; line-height: 2; }
+.inh-case__body { padding: 20px 32px 0; font-size: 15px; line-height: 2; }
 
 /* FAQ */
 .inh-faq { padding: 120px 0 160px; }
@@ -1190,8 +1191,7 @@ a.tag:hover { background: #f1efe8; }
 .page-inheritance .bg-light { padding-top: 0; }
 
 @media (max-width: 1200px) {
-  .inh-case__inner { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .inh-case__head .dtl-ttl { position: static; }
+  .inh-case__inner { gap: 48px; }
 }
 @media (max-width: 767px) {
   .inh-lead { padding: 64px 0 80px; }
@@ -1208,7 +1208,10 @@ a.tag:hover { background: #f1efe8; }
   .inh-hcard__body { padding: 32px 24px 36px; }
   .inh-case { padding: 80px 0 0; }
   .inh-case__card { padding: 32px 24px 36px; }
-  .inh-case__cols { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
+  .inh-case__cols { margin-top: 32px; }
+  .inh-case__cols > div { padding-bottom: 24px; }
+  .inh-case__cols > div + div { margin-top: 16px; }
+  .inh-case__body { padding: 16px 20px 0; }
   .inh-faq { padding: 80px 0; }
   .inh-faq__list { margin-top: 40px; }
   .inh-faq__item summary { gap: 14px; padding: 22px 0; }
