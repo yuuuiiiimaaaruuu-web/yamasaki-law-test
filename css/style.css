@@ -837,7 +837,7 @@ a:hover .link-arrow__txt,
 /* ----- 対応できること ----- */
 .dtl-help { padding-bottom: 120px; }
 .dtl-help__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; }
-.dtl-help__head .dtl-ttl { position: sticky; top: 104px; }
+.dtl-help__head .dtl-ttl { position: sticky; top: 90px; }  /* ヘッダー（80px）の10px下で止める */
 .help-list { display: grid; gap: 20px; }
 .help-card {
   display: flex; justify-content: space-between; gap: 40px;
@@ -850,7 +850,7 @@ a:hover .link-arrow__txt,
 .help-card__text { font-size: 15px; line-height: 2; padding-left: 40px; margin-top: 24px; }
 .help-card__img { flex: none; width: 216px; overflow: hidden; background: #ddd; }
 .help-card__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.dtl-help__note { font-size: 13px; text-align: right; margin-top: 24px; }
+.dtl-help__note { font-size: 13px; text-align: left; margin-top: 24px; }
 
 /* ----- 3つの強み ----- */
 .dtl-strength { padding: 96px 0 120px; background: var(--c-footer); }
@@ -1140,21 +1140,21 @@ a.tag:hover { background: #f1efe8; }
 .inh-hcard--blue .inh-hcard__list li::before { background: #4a78a8; }
 
 /* 解決事例 */
-.inh-case { padding: 120px 0; }
+.inh-case { padding: 120px 0 0; }
 .inh-case__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: calc(960px + var(--gutter) * 2); }  /* 1365pxまで：見出しを上、カードは最大960px */
 @media (min-width: 1366px) {  /* 1366px以上：見出しを左、カード960pxを右に横並び */
   .inh-case__inner { grid-template-columns: minmax(0, 1fr) 960px; gap: 0; max-width: calc(var(--container) + var(--gutter) * 2); }
-  .inh-case__head .dtl-ttl { position: sticky; top: 104px; }
+  .inh-case__head .dtl-ttl { position: sticky; top: 90px; }
 }
 .inh-case__card { padding: 48px 56px 56px; background: var(--c-white); border-radius: 8px; }
 .inh-case__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; }
 .inh-tag { padding: 2px 12px; border: 1px solid var(--c-green); color: var(--c-green); font-size: 14px; line-height: 1.6; }
-.inh-case__title { margin-top: 12px; font-family: var(--ff-serif); font-weight: 400; font-size: 24px;}
+.inh-case__title { margin-top: 12px; font-family: var(--ff-serif); font-weight: 400; font-size: 24px; line-height: 1.6; }
 .inh-case__text { margin-top: 28px;line-height: 2; }
 .inh-case__cols { margin-top: 48px; }
 .inh-case__cols > div { background: var(--c-bg); border-radius: 0 0 4px 4px; padding-bottom: 32px; }
 .inh-case__cols > div + div { margin-top: 24px; }
-.inh-case__lbl { display: inline-block; min-width: 96px; padding: 4px 16px; background: var(--c-green); color: var(--c-white); font-size: 15px; line-height: 1.6; text-align: center; border-radius: 0 4px 4px 0; }
+.inh-case__lbl { display: inline-block; min-width: 96px; padding: 4px 16px; background: var(--c-green); color: var(--c-white); font-size: 15px; line-height: 1.6; text-align: center; border-radius: 0 0 4px 0; }
 .inh-case__lbl--gold { background: #bd9a12; }
 .inh-case__body { padding: 20px 32px 0; font-size: 15px; line-height: 2; }
 
@@ -2415,9 +2415,12 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 }
 
 /* 強みカードのタイトル：タブレット・PCは最大24px（カード幅が狭いときは2行に収まるよう縮む） */
-@media (min-width: 768px) {
-  .st-card { container-type: inline-size; }
-  .st-card .st-card__title { font-size: min(24px, 7.6cqw); }
+/* （本文の高さをそろえる仕組みと一緒に使えるよう、カード幅の計算を画面幅から行う。見た目は今までと同じ） */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .st-card .st-card__title { font-size: min(24px, calc(3.3778vw - 4.56px)); }
+}
+@media (min-width: 1201px) {
+  .st-card .st-card__title { font-size: min(24px, calc(2.2519vw - 4.864px)); }
 }
 
 /* 欧文ラベルと和文タイトルの間はすべて4px（欧文の下4px／和文の上0） */
@@ -2463,3 +2466,12 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 @media (min-width: 768px) {
   .inh-hcard .inh-hcard__ttl { font-size: 20px; }
 }
+
+/* 強みカード（タブレット・PC）：横に並んだカードどうしで、タイトルが1行・2行と違っても本文の始まりをそろえる */
+@media (min-width: 768px) {
+  .dtl-strength__list { grid-template-rows: auto; }
+  .st-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+}
+
+/* 解決事例のタイトル：行間1.6 */
+.inh-case .inh-case__title { line-height: 1.6; }
