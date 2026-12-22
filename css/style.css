@@ -1714,6 +1714,14 @@ a.tag:hover { background: #f1efe8; }
   .sv-card { padding: 80px clamp(64px, 8.3333vw, 80px) 96px; }  /* 左右：768pxで64px、画面幅に応じて可変（上限80px） */
 }
 
+/* 主な業務内容（PC）：一番長い行（売買契約、業務委託契約、…）が1行に収まるよう枠を広げ、
+   箇条書きを左の点まで含めて中央に配置（タブレットと同じ考え方）。見出しの下線も枠の幅に合わせて広がる */
+@media (min-width: 1201px) {
+  .sv-card__body { max-width: 744px; }
+  .sv-group__body { box-sizing: content-box; width: 36.5em; max-width: calc(100% - 20px); margin-inline: auto; padding-left: 20px; font-size: 18px; }  /* 36.5em＝一番長い行の幅 */
+  .sv-group__body .sv-group__list, .sv-group__body .sv-group__more { padding-left: 0; }
+}
+
 /* 主な業務内容（タブレット）：箇条書きを枠の中央に配置（左の点まで含めて中央寄せ） */
 @media (min-width: 768px) and (max-width: 1200px) {
   .sv-group__body { box-sizing: content-box; width: 24.5em; max-width: calc(100% - 20px); margin-inline: auto; padding-left: 20px; font-size: 18px; }  /* 全グループで同じ幅（一番長い行に合わせる）→ 左端が揃う */
