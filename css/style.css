@@ -1033,11 +1033,11 @@ a.tag:hover { background: #f1efe8; }
 }
 .vc__side {
   position: sticky; top: 0; height: 100vh; height: 100svh;
-  padding: 132px 0 56px 40px;
+  padding: 132px 0 56px;
 }
-.vc__title { position: absolute; top: 50%; left: 40px; right: 0; transform: translateY(-50%); }
+.vc__title { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%); }
 .vc__title .page-head__title { margin-top: 0; }
-.vc__meta { position: absolute; left: 40px; bottom: 56px; font-size: 16px; line-height: 2; letter-spacing: .04em; }
+.vc__meta { position: absolute; left: 0; bottom: 56px; font-size: 16px; line-height: 2; letter-spacing: .04em; }
 .vc__meta span { display: block; }
 
 .vc__main { padding: 176px 0 140px; min-width: 0; }
