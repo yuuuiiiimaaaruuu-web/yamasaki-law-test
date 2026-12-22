@@ -159,7 +159,7 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
             <li><a href="service.html">その他</a></li>
           </ul></li>
           <li><a href="advisor.html">顧問弁護士</a></li>
-          <li><a href="voice.html">ご依頼者の声</a></li>
+          <li><a href="voice.html">ご依頼者様の声</a></li>
           <li><a href="column.html">コラム</a></li>
           <li class="gnav__contact"><a href="contact.html">お問い合わせ</a></li>
         </ul>
@@ -318,7 +318,7 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
         </ul>
         <ul class="footer__col">
           <li><a href="advisor.html">顧問弁護士</a></li>
-          <li><a href="voice.html">ご依頼者の声</a></li>
+          <li><a href="voice.html">ご依頼者様の声</a></li>
           <li><a href="column.html">コラム</a></li>
           <li><a href="contact.html">お問い合わせ</a></li>
           <li class="footer__privacy"><a href="privacy.html">プライバシーポリシー</a></li>
