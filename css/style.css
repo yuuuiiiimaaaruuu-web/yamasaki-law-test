@@ -2435,3 +2435,10 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
   .service-row__img { aspect-ratio: 16 / 9; }
   .service-row__head { margin: 20px 0 10px; }
 }
+
+/* お問い合わせ：送信前の注意書き */
+.form-note { margin-top: 40px; font-size: 13px; line-height: 1.8; color: var(--c-gray, #777); }
+.form-note li + li { margin-top: 4px; }
+@media (max-width: 767px) {
+  .form-note { margin-top: 32px; }
+}

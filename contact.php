@@ -11,10 +11,10 @@ header('X-Content-Type-Options: nosniff');
 $configFile = __DIR__ . '/inc/config.php';
 $config = is_file($configFile) ? require $configFile : null;
 
-const CATEGORIES = ['一般企業法務', '国際取引', 'M&A', '観光法務', '相続・事業承継', '顧問弁護士について', 'その他'];
+const CATEGORIES = ['一般企業法務', '国際取引', 'M&A', '観光法務', '相続・事業承継', '顧問契約について', 'その他'];
 const LABELS = [
     'category' => 'ご相談内容', 'name' => 'お名前', 'kana' => 'ふりがな', 'company' => '会社名',
-    'tel' => '電話番号', 'email' => 'メールアドレス', 'message' => 'お問い合わせ内容',
+    'tel' => '電話番号', 'email' => 'メールアドレス', 'opponent' => '相手方の名称', 'message' => 'お問い合わせ内容',
 ];
 
 function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
@@ -26,7 +26,7 @@ $csrf = $_SESSION['csrf'];
 
 $step = 'input';
 $errors = [];
-$old = $_SESSION['form'] ?? ['category' => CATEGORIES[0], 'name' => '', 'kana' => '', 'company' => '', 'tel' => '', 'email' => '', 'message' => ''];
+$old = $_SESSION['form'] ?? ['category' => CATEGORIES[0], 'name' => '', 'kana' => '', 'company' => '', 'tel' => '', 'email' => '', 'opponent' => '', 'message' => ''];
 $agree = false;
 $fatal = '';
 
@@ -44,6 +44,7 @@ function validate(array $d, bool $agree): array {
     if ($d['name'] === '' || mb_strlen($d['name']) > 100) $e['name'] = 'お名前を入力してください';
     if ($d['kana'] === '' || mb_strlen($d['kana']) > 100) $e['kana'] = 'ふりがなを入力してください';
     if (mb_strlen($d['company']) > 100) $e['company'] = '会社名は100文字以内で入力してください';
+    if (mb_strlen($d['opponent']) > 200) $e['opponent'] = '相手方の名称は200文字以内で入力してください';
     $tel = mb_convert_kana($d['tel'], 'n', 'UTF-8');
     if (!preg_match('/^[0-9\-－ー ]{10,14}$/u', $tel)) $e['tel'] = '電話番号を正しく入力してください';
     if (!filter_var($d['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($d['email']) > 200) $e['email'] = 'メールアドレスを正しく入力してください';
@@ -132,7 +133,7 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow"><!-- テスト公開用：本番公開時に削除 -->
   <title>お問い合わせ｜山﨑国際法律事務所</title>
-  <meta name="description" content="山﨑国際法律事務所へのお問い合わせフォームです。原則2営業日以内にご連絡します。">
+  <meta name="description" content="山﨑国際法律事務所へのお問い合わせフォームです。原則として2営業日以内にご連絡します。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+JP:wght@100..900&family=Zen+Kaku+Gothic+New:wght@400;500&family=Zen+Old+Mincho:wght@400;500&display=swap" rel="stylesheet">
@@ -191,7 +192,7 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
       <!-- 完了画面 -->
       <div class="form-step">
         <p class="done__title">お問い合わせありがとうございます。</p>
-        <p class="form-lead">内容を確認し、原則2営業日以内にご連絡します。</p>
+        <p class="form-lead">内容を確認し、原則として2営業日以内にご連絡します。</p>
         <div class="form-btns"><a href="index.html" class="btn-back">トップページへ戻る</a></div>
       </div>
 
@@ -214,7 +215,7 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
       <?php else: ?>
       <!-- 入力画面 -->
       <div class="form-step">
-        <p class="form-lead">ご相談の分野と、ご状況をご記入ください。<br>内容を確認し、原則2営業日以内にご連絡します。<br><span class="req">*</span>は必須項目です。</p>
+        <p class="form-lead">ご相談の分野とご状況をご記入のうえ、送信してください。<br>内容を確認し、原則として2営業日以内にご連絡します。<br><span class="req">*</span>は必須項目です。</p>
 
         <form class="form" method="post" action="contact.php" novalidate>
           <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
@@ -257,6 +258,11 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
             <input class="input" id="f-email" name="email" type="email" placeholder="sample@example.com" autocomplete="email" required value="<?= h($old['email']) ?>">
             <?= errMsg($errors, 'email') ?>
           </div>
+          <div class="field<?= fieldError($errors, 'opponent') ?>">
+            <label class="field__label" for="f-opponent">相手方の名称（分かる範囲で）</label>
+            <input class="input" id="f-opponent" name="opponent" type="text" placeholder="例：株式会社〇〇" value="<?= h($old['opponent']) ?>">
+            <?= errMsg($errors, 'opponent') ?>
+          </div>
           <div class="field<?= fieldError($errors, 'message') ?>">
             <label class="field__label" for="f-message">お問い合わせ内容<span class="req">*</span></label>
             <textarea class="input input--area" id="f-message" name="message" placeholder="お問い合わせ内容をご記入ください" required><?= h($old['message']) ?></textarea>
@@ -267,10 +273,16 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
             <p class="field__label">同意事項<span class="req">*</span></p>
             <div>
               <label class="check"><input type="checkbox" name="agree" id="f-agree" required<?= $agree ? ' checked' : '' ?>><span>プライバシーポリシーに同意する</span></label>
-              <p class="agree-note"><a href="privacy.html" data-newtab-pc>プライバシーポリシー</a>をご確認の上、「同意する」にチェックをしてから「入力内容を確認」ボタンを押してください</p>
+              <p class="agree-note"><a href="privacy.html" data-newtab-pc>プライバシーポリシー</a>をご確認のうえ、「同意する」にチェックを入れて「入力内容を確認」ボタンを押してください</p>
               <?= errMsg($errors, 'agree') ?>
             </div>
           </div>
+
+          <ul class="form-note">
+            <li>※お問い合わせの送信のみでは、ご依頼（委任契約）は成立しません。</li>
+            <li>※ご相談内容によっては、お受けできない場合があります。</li>
+            <li>※いただいた情報は、弁護士の守秘義務に基づき厳重に管理します。</li>
+          </ul>
 
           <div class="form-btns">
             <button type="submit" class="btn-submit">入力内容を確認</button>
