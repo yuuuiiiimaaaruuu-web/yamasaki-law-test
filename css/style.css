@@ -2458,8 +2458,8 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
   .form-note { margin-top: 32px; }
 }
 
-/* 相続・主な業務内容：小見出しの下に線。国際相続の小見出しは20px（PC・タブレット） */
+/* 相続・主な業務内容：小見出しの下に線。小見出しは国内・国際とも20px（PC・タブレット） */
 .inh-hcard__ttl { padding-bottom: 12px; border-bottom: 1px solid var(--c-line); }
 @media (min-width: 768px) {
-  .inh-hcard--blue .inh-hcard__ttl { font-size: 20px; }
+  .inh-hcard .inh-hcard__ttl { font-size: 20px; }
 }
