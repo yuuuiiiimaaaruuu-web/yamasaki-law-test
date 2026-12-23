@@ -2506,3 +2506,6 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
   .ab-career__row + .ab-career__row { margin-top: 4px; }
   .ab-career__row dd span + span { margin-top: 0; }
 }
+
+/* 国際取引の注釈：文節ごとの改行をやめ、行いっぱいまで流す（右に余白が残らないように） */
+.dtl-help__note { word-break: normal; text-wrap: wrap; }
