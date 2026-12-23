@@ -2475,3 +2475,34 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 
 /* 解決事例のタイトル：行間1.6 */
 .inh-case .inh-case__title { line-height: 1.6; }
+
+/* =========================================================
+   弁護士あいさつ（1024px以上）：写真｜本文の2列。経歴は本文の下に枠で。
+   ・本文は幅560pxで固定、写真は幅264px（元の写真の縦横比がほぼそのまま）
+   ・写真の高さは本文に合わせて伸び縮みし、英語名の下が本文の最後の行とそろう
+   ・写真と本文はひとまとまりで中央に置く
+   ========================================================= */
+@media (min-width: 1024px) {
+  .ab-split.ab-greeting__body {
+    grid-template-columns: 264px 560px; grid-template-rows: auto auto;
+    justify-content: center; column-gap: clamp(64px, calc(64px + (100vw - 1024px) * 36 / 416), 100px);  /* 1024pxで64px → 1440pxで100px */
+    row-gap: 0; padding: 0;
+  }
+  .ab-greeting__main { display: contents; }
+  .ab-profile { grid-column: 1; grid-row: 1; align-self: stretch; display: flex; flex-direction: column; width: auto; margin: 0; padding-bottom: 5px; }
+  .ab-profile img { flex: 1 1 0; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: 50% 20%; }
+  .ab-greeting__text { grid-column: 2; grid-row: 1; padding-top: 0; }
+  .ab-greeting__text, .ab-greeting__text p { font-size: 15px; line-height: 2; }  /* 本文の大きさを固定して、写真の比率と下のそろいを保つ */
+  .ab-greeting__text p + p { margin-top: 0; }
+  .ab-career {
+    grid-column: 2; grid-row: 2; align-self: start;
+    display: grid; grid-template-columns: 72px minmax(0, 1fr); row-gap: 0;
+    margin-top: 48px; padding: 40px 32px 40px 40px;
+    background: #f2f1ef; border: 1px solid #dad9d7; border-radius: 4px;
+  }
+  .ab-career__label { padding-bottom: 0; border-bottom: 0; font-size: 15px; line-height: 1.6; }
+  .ab-career__row { grid-template-columns: 60px minmax(0, 1fr); }
+  .ab-career__row, .ab-career__row dt, .ab-career__row dd, .ab-career__row dd span { font-size: 13px; line-height: 1.9; }
+  .ab-career__row + .ab-career__row { margin-top: 4px; }
+  .ab-career__row dd span + span { margin-top: 0; }
+}
