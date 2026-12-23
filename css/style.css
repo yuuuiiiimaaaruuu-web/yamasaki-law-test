@@ -2509,3 +2509,6 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 
 /* 国際取引の注釈：文節ごとの改行をやめ、行いっぱいまで流す（右に余白が残らないように） */
 .page-detail .dtl-help__note { word-break: normal; text-wrap: wrap; }
+
+/* 強みカードの本文：文節ごとの改行をやめ、行いっぱいまで流す（右に余白が残らないように） */
+.page-detail .st-card__text { word-break: normal; text-wrap: pretty; }  /* 最後の行に1文字だけ残るのは防ぐ */
