@@ -1573,7 +1573,7 @@ a.tag:hover { background: #f1efe8; }
 .pp__num > li::before { content: counter(ppn) "."; position: absolute; left: 0; }
 .pp__dots { margin: 8px 0 4px; }
 .pp__dots > li { position: relative; padding-left: 1.2em; }
-.pp__dots > li::before { content: ""; position: absolute; left: .3em; top: calc(.9em - 2px); width: 4px; height: 4px; border-radius: 50%; background: currentColor; }  /* 1行目の中央（行の高さ1.8の半分）に合わせる */
+.pp__dots > li::before { content: ""; position: absolute; left: .3em; top: calc(.9em - 2px); width: 4px; height: 4px; border-radius: 50%; background: #A3A19C; }  /* 1行目の中央（行の高さ1.8の半分）に合わせる */
 .pp__date { margin-top: 88px; }
 @media (max-width: 767px) {
   .pp { padding: 56px 20px 120px; }
@@ -1582,7 +1582,6 @@ a.tag:hover { background: #f1efe8; }
   .pp__ttl { font-size: 18px; }
   .pp__sec > .pp__ttl + * { margin-top: 12px; }
   .pp__list > li { padding-left: 1.6em; }
-  .pp__dots > li::before { background: #A3A19C; }
 }
 /* 下層ページのタイトルも、先頭の文字を英語の左端にそろえる */
 .page-head__title, .dtl-head__title { margin-left: -.1em; }
