@@ -273,7 +273,7 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
             <p class="field__label">同意事項<span class="req">*</span></p>
             <div>
               <label class="check"><input type="checkbox" name="agree" id="f-agree" required<?= $agree ? ' checked' : '' ?>><span>プライバシーポリシーに同意する</span></label>
-              <p class="agree-note"><a href="privacy.html" data-newtab-pc>プライバシーポリシー</a>をご確認のうえ、<br class="sp-only">「同意する」にチェックを入れて<br class="sp-only">「入力内容を確認」ボタンを押してください</p>
+              <p class="agree-note"><a href="privacy.html" data-newtab-pc>プライバシーポリシー</a>をご確認のうえ、<br class="sp-only"><span class="kakko">「</span>同意する」にチェックを入れて<br class="sp-only"><span class="kakko">「</span>入力内容を確認」ボタンを押してください</p>
               <?= errMsg($errors, 'agree') ?>
             </div>
           </div>
