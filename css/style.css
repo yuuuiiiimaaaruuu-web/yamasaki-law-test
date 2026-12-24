@@ -1005,11 +1005,11 @@ a.tag:hover { background: #f1efe8; }
   .col-cat { margin-inline: calc(var(--gutter) * -1); overflow-x: auto; scrollbar-width: none; }
   .col-cat::-webkit-scrollbar { display: none; }
   .col-cat__list { display: flex; gap: 8px; width: max-content; padding-inline: var(--gutter); }
-  .col-item a { padding: 24px 8px; align-items: start; column-gap: 16px; }
+  .col-item a { padding: 24px 0; align-items: start; column-gap: 16px; }
   .col-item .arrow { grid-row: 2; align-self: start; margin-top: 10px; }  /* TOPと同じく、矢印はタイトル行（1行目）の高さに */
   .col-item__meta { gap: 14px;}
   .col-item__title {margin-top: 8px; }
-  .col-list { margin-inline: -12px; }
+  .col-list { margin-inline: 0; }  /* スマホはホバーがないので、線も文字も左右24pxの幅に収める */
   .pager { margin-top: 48px; }
 
   .post { padding: 48px var(--gutter) 96px; }
@@ -1021,7 +1021,7 @@ a.tag:hover { background: #f1efe8; }
   .post-body h3 + p { margin-top: 16px; }
   .post-body figure { margin-block: 32px; }
   .post-nav { grid-template-columns: 1fr 1fr; margin-top: 104px; }
-  .post-nav__back { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: 100%; max-width: 200px; padding: 12px 52px; }
+  .post-nav__back { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: 100%; max-width: 240px; padding: 12px 52px; }
 }
 
 /* =========================================================
