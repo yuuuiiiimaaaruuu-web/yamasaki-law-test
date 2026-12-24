@@ -191,7 +191,7 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
       <?php if ($step === 'done'): ?>
       <!-- 完了画面 -->
       <div class="form-step">
-        <p class="done__title">お問い合わせありがとうございます。</p>
+        <p class="done__title">お問い合わせ<br class="sp-only">ありがとうございます。</p>
         <p class="form-lead">内容を確認のうえ、追ってご連絡いたします。</p>
         <div class="form-btns"><a href="index.html" class="btn-back">トップページへ戻る</a></div>
       </div>
