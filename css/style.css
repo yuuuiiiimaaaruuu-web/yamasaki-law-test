@@ -2560,3 +2560,14 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 @media (max-width: 767px) {
   .footer__nav a { color: var(--rc, currentColor); text-shadow: none; }
 }
+
+/* お問い合わせ完了画面：タブレット・スマホ（1200px以下）はタイトルを2行に、下の文も中央に */
+.done__br { display: none; }
+@media (max-width: 1200px) {
+  .done__br { display: inline; }
+  .done__title { line-height: 1.6; }
+}
+@media (max-width: 767px) {
+  .done__title { font-size: 22px; }
+  .done__title + .form-lead { text-align: center; }
+}
