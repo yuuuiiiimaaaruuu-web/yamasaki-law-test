@@ -192,7 +192,7 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
       <!-- 完了画面 -->
       <div class="form-step">
         <p class="done__title">お問い合わせ<br class="done__br">ありがとうございます。</p>
-        <p class="form-lead">内容を確認のうえ、追ってご連絡いたします。</p>
+        <p class="form-lead">内容を確認のうえ、<br class="form-lead__br">追ってご連絡いたします。</p>
         <div class="form-btns"><a href="index.html" class="btn-back">トップページへ戻る</a></div>
       </div>
 
