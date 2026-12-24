@@ -476,8 +476,8 @@ a:hover .link-arrow__txt,
   
   .service-card__img { aspect-ratio: 16 / 9; }
   .service-card__head { margin: 20px 0 10px; }
-  .service-row__head { margin-bottom: 12px; gap: 12px; }
-  .service-row__text {line-height: 1.7; }
+  .service-row__head { margin-bottom: 12px; gap: 16px; }
+  .service-row__text { line-height: 2; }
 
   .advisor {
     margin-top: 80px; margin-inline: calc(12px - var(--gutter));
@@ -2128,11 +2128,11 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   /* TOPのaboutとコラムのタイトル 26px → 36px */
   .about__lead, .column .sec-label__ja { font-size: clamp(26px, calc(26px + (100vw - 375px) * 10 / 392), 36px); }
   /* h3（大） 22px → 24px */
-  .service-card__title, .adv-service__title { font-size: clamp(20px, calc(20px + (100vw - 375px) * 2 / 392), 22px); }
+  .service-card__title, .service-row__title, .adv-service__title { font-size: clamp(20px, calc(20px + (100vw - 375px) * 2 / 392), 22px); }
   /* h3（中） 20px → 22px */
   .st-card__title, .help-card__title, .inh-hcard__head, .inh-consult__ja, .strength-item__head, .ab-principle__title, .sv-group__title { font-size: clamp(20px, calc(20px + (100vw - 375px) * 2 / 392), 22px); }
   /* h3（小） 18px → 20px */
-  .service-row__title, .inh-hcard__ttl, .inh-case__title { font-size: clamp(18px, calc(18px + (100vw - 375px) * 2 / 392), 20px); }
+  .inh-hcard__ttl, .inh-case__title { font-size: clamp(18px, calc(18px + (100vw - 375px) * 2 / 392), 20px); }
   /* ページ見出しの英字（タブレットの16pxにつなぐ） 14px → 16px */
   .page-head__en, .dtl-head__en { font-size: clamp(14px, calc(14px + (100vw - 375px) * 2 / 392), 16px); }
   /* セクションの英字 14px → 15px */
