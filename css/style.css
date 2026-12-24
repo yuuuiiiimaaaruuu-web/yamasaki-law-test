@@ -2628,3 +2628,6 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
   .radios { gap: 16px; }
   .agree-note { line-height: 1.8; }
 }
+
+/* ===== 必須の目印（*）を16pxに（全幅共通） ===== */
+.form-sec .req { font-size: 16px; vertical-align: -1px; }
