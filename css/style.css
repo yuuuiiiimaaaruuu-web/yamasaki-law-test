@@ -2640,8 +2640,8 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
   .field .radios { padding-top: 0; }
 }
 
-/* 同意説明文の「プライバシーポリシー」：ホバーでメインのグリーン */
-.agree-note a, .form-sec .smf-control-description a { text-decoration-color: currentColor; transition: color .3s, text-decoration-color .3s; }
+/* 同意説明文の「プライバシーポリシー」：ホバーで下線が消える（文字色はそのまま） */
+.agree-note a, .form-sec .smf-control-description a { text-decoration-color: currentColor; transition: text-decoration-color .3s; }
 @media (hover: hover) {
-  .agree-note a:hover, .form-sec .smf-control-description a:hover { color: var(--c-green); text-decoration-color: transparent; }  /* ホバーで下線がすっと消える */
+  .agree-note a:hover, .form-sec .smf-control-description a:hover { text-decoration-color: transparent; }  /* ホバーで下線がすっと消える */
 }
