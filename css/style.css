@@ -2571,3 +2571,29 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
   .done__title { font-size: 22px; }
   .done__title + .form-lead { text-align: center; }
 }
+
+/* =========================================================
+   お問い合わせ：本文の幅を680pxにして整える（遠藤さんのデザイン）
+   ========================================================= */
+.form-sec { max-width: calc(680px + var(--gutter) * 2); padding: 80px var(--gutter) 120px; }
+.form-lead { text-align: left; line-height: 1.8; margin-bottom: 64px; }
+.field__label { font-weight: 500; margin-bottom: 12px; }
+.radios { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 0; padding-top: 20px; }
+.input { padding: 18px 20px; line-height: 1.6; }  /* 高さ64px */
+.input--area { min-height: 360px; }
+.field--agree { display: block; }
+.field--agree .field__label { margin: 0 0 12px; }
+.form-btns { margin-top: 56px; }
+.btn-submit, .btn-back { min-width: 240px; height: 40px; font-size: 14px; }
+.done__title + .form-lead { text-align: center; }   /* 完了画面の文は中央のまま */
+@media (max-width: 880px) {
+  .radios { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 4px; }
+}
+@media (max-width: 767px) {
+  .form-sec { padding: 56px var(--gutter) 96px; }
+  .form-lead { margin-bottom: 48px; }
+  .input--area { min-height: 240px; }
+  .btn-submit, .btn-back { height: 48px; }
+}
+.form-note { margin-top: 32px; font-size: 12px; line-height: 1.6; }
+.form-note li + li { margin-top: 0; }
