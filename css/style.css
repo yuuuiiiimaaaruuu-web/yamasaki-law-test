@@ -2641,7 +2641,7 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 }
 
 /* 同意説明文の「プライバシーポリシー」：ホバーでメインのグリーン */
-.agree-note a, .form-sec .smf-control-description a { transition: color .3s; }
+.agree-note a, .form-sec .smf-control-description a { text-decoration-color: currentColor; transition: color .3s, text-decoration-color .3s; }
 @media (hover: hover) {
-  .agree-note a:hover, .form-sec .smf-control-description a:hover { color: var(--c-green); }
+  .agree-note a:hover, .form-sec .smf-control-description a:hover { color: var(--c-green); text-decoration-color: transparent; }  /* ホバーで下線がすっと消える */
 }
