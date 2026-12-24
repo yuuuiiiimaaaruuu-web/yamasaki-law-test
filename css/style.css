@@ -112,17 +112,18 @@ a:hover .link-arrow__txt,
 .header__logo { display: block; position: relative; z-index: 2; line-height: 0; }
 .logo { display: block; height: auto; }
 .header__logo .logo { width: clamp(192px, 13.3333vw, 256px); }  /* ロゴの色は文字色（currentColor）に連動：最初は白 */
-.gnav__list { display: flex; align-items: center; gap: 32px; }
-.gnav__list a { font-size: 14px; font-weight: 350; letter-spacing: .05em; transition: opacity .3s; }
+.gnav__list { display: flex; align-items: center; gap: 24px; }
+.gnav__list a { display: block; font-size: 14px; font-weight: 350; letter-spacing: .05em; transition: opacity .3s; }  /* block：リンクの下に行の高さ分のすき間が出ないように */
 .gnav__list a:hover { opacity: .7; }
 .gnav__contact a {
-  display: inline-block; min-width: 136px; text-align: center;
-  padding: 5px 24px;
+  display: inline-block; min-width: 140px; text-align: center;
+  padding: 4px 20px;
   background: var(--c-green); color: var(--c-white);
 }
 .header.is-scrolled {
   background: var(--c-bg);
   color: var(--c-text);
+  box-shadow: rgba(182, 182, 182, .2) 0 0 9px;  /* 下に薄い影 */
 }
 .header.is-scrolled .header__logo { color: var(--c-text); }  /* ロゴ：最初は白、スクロール後は #444 */
 .header.is-scrolled .gnav__contact a { background: var(--c-green); color: var(--c-white); }
@@ -605,7 +606,7 @@ a:hover .link-arrow__txt,
 .confirm__row { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--c-line); }
 .confirm dt { font-size: 15px; font-weight: 350; }
 .confirm dd { margin: 0; font-size: 15px; line-height: 2; overflow-wrap: anywhere; }
-.done__title { text-align: center; font-family: var(--ff-serif); font-size: 28px; letter-spacing: .06em; margin-bottom: 24px; }
+.done__title { text-align: center; font-family: var(--ff-serif); font-size: 28px; line-height: 1.6; letter-spacing: .06em; margin-bottom: 24px; }
 
 @media (max-width: 767px) {
   .page { padding-top: 74px; }
@@ -2188,7 +2189,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 }
 
 /* ===== 角丸の統一：ボタン・写真 4px／小さな四角（タグ・ラベル・Q・矢印・お問い合わせページ）2px／箱 8px ===== */
-.contact__btn, .gnav__contact a, .help-card__btn, .post-nav__back, .ab-anchors a, .inh-anchors a { border-radius: 4px; }
+.contact__btn, .gnav__contact a, .help-card__btn, .post-nav__back, .ab-anchors a, .inh-anchors a { border-radius: 2px; }
 .hero__tags a, .inh-label, .inh-faq__q, .col-cat__list a, .arrow { border-radius: 2px; }
 .page-contact .input, .page-contact input, .page-contact textarea, .page-contact .btn-submit, .page-contact .btn-back { border-radius: 2px; }
 
@@ -2363,7 +2364,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 881px) {
   .gnav__list > li:not(.gnav__contact):not(.gnav__sub) > a {
-    display: inline-block; overflow: hidden; vertical-align: top; line-height: 1.6;
+    display: block; overflow: hidden; line-height: 1.6;  /* block：リンクの下にすき間が出ないように */
     color: transparent;
     text-shadow: 0 -1.6em 0 var(--rc), 0 0 0 var(--rc);
     transition: text-shadow .3s;
@@ -2532,12 +2533,7 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
   .footer__nav a { color: var(--rc, currentColor); text-shadow: none; }
 }
 
-/* お問い合わせ完了画面：タブレット・スマホ（1200px以下）はタイトルを2行に、下の文も中央に */
-.done__br { display: none; }
-@media (max-width: 1200px) {
-  .done__br { display: inline; }
-  .done__title { line-height: 1.6; }
-}
+/* お問い合わせ完了画面：タイトルはどの幅でも2行（done__brで改行）、スマホは下の文も中央に */
 @media (max-width: 767px) {
   .done__title { font-size: 22px; }
   .done__title + .form-lead { text-align: center; }
