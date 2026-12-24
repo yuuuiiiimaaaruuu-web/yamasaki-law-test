@@ -2614,6 +2614,7 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 @media (min-width: 768px) {
   .form-sec { padding-bottom: 160px; }
   .field:has(.radios), .field--agree { margin-bottom: 24px; }
+  .form-note { margin-top: 24px; }  /* 同意事項の下を24pxに */
 }
 @media (max-width: 767px) {
   .form-btns, .form-btns--2 { flex-direction: column-reverse; align-items: center; gap: 16px; }
