@@ -1020,8 +1020,8 @@ a.tag:hover { background: #f1efe8; }
   .post-body h3 {padding-left: 12px; }
   .post-body h3 + p { margin-top: 16px; }
   .post-body figure { margin-block: 32px; }
-  .post-nav { grid-template-columns: 1fr 1fr; margin-top: 104px; row-gap: 32px; }
-  .post-nav__back { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: 100%;}
+  .post-nav { grid-template-columns: 1fr 1fr; margin-top: 104px; }
+  .post-nav__back { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: 100%; max-width: 200px; padding: 12px 52px; }
 }
 
 /* =========================================================
@@ -1629,7 +1629,11 @@ a.tag:hover { background: #f1efe8; }
 /* 目次：タイトルが折り返しても、数字は1行目と同じ高さ */
 .toc__list li { align-items: flex-start; }
 .toc__num { line-height: 2; }
-@media (max-width: 767px) { .toc { margin-top: 32px; padding: 16px 24px 26px; } }
+@media (max-width: 767px) {
+  .toc { margin-top: 32px; padding: 16px 24px 26px; }
+  .toc__title { padding-bottom: 10px; }
+  .toc__list { gap: 12px; margin-top: 16px; }
+}
 
 @media (max-width: 880px) { .gnav__list .gnav__sub { border-bottom: 0; } }
 
@@ -2124,7 +2128,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   /* TOPのaboutとコラムのタイトル 26px → 36px */
   .about__lead, .column .sec-label__ja { font-size: clamp(26px, calc(26px + (100vw - 375px) * 10 / 392), 36px); }
   /* h3（大） 22px → 24px */
-  .service-card__title, .adv-service__title { font-size: clamp(22px, calc(22px + (100vw - 375px) * 2 / 392), 24px); }
+  .service-card__title, .adv-service__title { font-size: clamp(20px, calc(20px + (100vw - 375px) * 2 / 392), 22px); }
   /* h3（中） 20px → 22px */
   .st-card__title, .help-card__title, .inh-hcard__head, .inh-consult__ja, .strength-item__head, .ab-principle__title, .sv-group__title { font-size: clamp(20px, calc(20px + (100vw - 375px) * 2 / 392), 22px); }
   /* h3（小） 18px → 20px */
@@ -2297,6 +2301,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 }
 .post-nav__back .arrow::before, a.post-nav__back:hover .arrow::before { background-color: #fff; }
 @media (max-width: 767px) {
+  .post-nav__back { min-width: 0; }  /* スマホは最大200px（上の240pxの指定を外す） */
   .post-nav__back .arrow, a.post-nav__back:hover .arrow { margin-top: -10px; }
 }
 @media (min-width: 768px) {
