@@ -105,7 +105,7 @@ if (isset($_GET['done']) && !empty($_SESSION['done'])) {
             if ($ok && !empty($config['autoreply'])) {
                 $re  = oneLine($d['name']) . " 様\n\nこのたびはお問い合わせいただき、ありがとうございます。\n";
                 $re .= "以下の日時にお問い合わせを受け付けました。\n受付日時：{$now}\nカテゴリ：" . oneLine($d['category']) . "\n\n";
-                $re .= "内容を確認のうえ、原則2営業日以内にご連絡いたします。\n";
+                $re .= "内容を確認のうえ、追ってご連絡いたします。\n";
                 $re .= "※このメールは自動送信です。お心当たりのない場合は、お手数ですが破棄してください。\n\n--\n{$fromName}\n";
                 mb_send_mail($email, $prefix . '【' . $fromName . '】お問い合わせを受け付けました', $re, "From: {$fromHdr}\r\n", '-f' . $fromAddr);
             }
@@ -133,7 +133,7 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow"><!-- テスト公開用：本番公開時に削除 -->
   <title>お問い合わせ｜山﨑国際法律事務所</title>
-  <meta name="description" content="山﨑国際法律事務所へのお問い合わせフォームです。原則として2営業日以内にご連絡します。">
+  <meta name="description" content="山﨑国際法律事務所へのお問い合わせフォームです。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+JP:wght@100..900&family=Zen+Kaku+Gothic+New:wght@400;500&family=Zen+Old+Mincho:wght@400;500&display=swap" rel="stylesheet">
@@ -192,7 +192,7 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
       <!-- 完了画面 -->
       <div class="form-step">
         <p class="done__title">お問い合わせありがとうございます。</p>
-        <p class="form-lead">内容を確認し、原則として2営業日以内にご連絡します。</p>
+        <p class="form-lead">内容を確認のうえ、追ってご連絡いたします。</p>
         <div class="form-btns"><a href="index.html" class="btn-back">トップページへ戻る</a></div>
       </div>
 
@@ -215,7 +215,7 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
       <?php else: ?>
       <!-- 入力画面 -->
       <div class="form-step">
-        <p class="form-lead">以下の各項目にご入力いただき、入力内容をご確認のうえ送信してください。<br>当事務所にてお問い合わせ内容を確認し、原則として2営業日以内にご連絡します。<br><span class="req">*</span>は必須項目です。</p>
+        <p class="form-lead">以下の各項目にご入力いただき、入力内容をご確認のうえ送信してください。<br>当事務所にてお問い合わせ内容を確認のうえ、追ってご連絡いたします。<br><span class="req">*</span>は必須項目です。</p>
 
         <form class="form" method="post" action="contact.php" novalidate>
           <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
