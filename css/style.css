@@ -1358,7 +1358,7 @@ a.tag:hover { background: #f1efe8; }
   }
   .gnav__list .gnav__contact { order: -1; border: 0; margin: 0 0 24px; }
   .is-menu-open .header .gnav__contact a, .gnav .gnav__contact a {
-    position: relative; padding: 22px 16px; text-align: center;
+    position: relative; padding: 20px 16px; text-align: center;
     background: #fff; color: var(--c-text); border-radius: 2px;
   }
   .gnav__contact a::after {
