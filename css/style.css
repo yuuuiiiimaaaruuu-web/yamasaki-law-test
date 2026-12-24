@@ -2620,3 +2620,11 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
   .form-btns, .form-btns--2 { flex-direction: column-reverse; align-items: center; gap: 16px; }
   .btn-submit, .btn-back { width: 200px; }
 }
+
+/* ===== お問い合わせ SP調整（遠藤さん指定） ===== */
+@media (max-width: 767px) {
+  .form-sec { padding: 48px var(--gutter) 120px; }
+  .form-lead br.form-lead__br { display: inline; }   /* 「*は必須項目です。」の前で改行 */
+  .radios { gap: 16px; }
+  .agree-note { line-height: 1.8; }
+}
