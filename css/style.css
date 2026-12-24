@@ -2552,7 +2552,7 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 .field--agree .field__label { margin: 0 0 12px; }
 .form-btns { margin-top: 56px; }
 .btn-submit, .btn-back { min-width: 240px; font-size: 14px; }
-.done__title + .form-lead { text-align: center; }   /* 完了画面の文は中央のまま */
+.done__title + .form-lead { text-align: center; margin-bottom: 0; }   /* 完了画面の文は中央のまま、下の余白なし */
 @media (max-width: 880px) {
   .radios { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 4px; }
 }
@@ -2579,6 +2579,7 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 .btn-submit, .btn-back { min-width: 200px; height: 48px; font-size: 15px; }
 @media (min-width: 768px) {
   .form-sec { padding-bottom: 160px; }
+  .form-sec:has([data-screen="complete"]), .form-sec:has(#stepDone:not([hidden])) { padding-bottom: 120px; }  /* 完了画面 */
 }
 @media (max-width: 767px) {
   .form-btns, .form-btns--2 { gap: 16px; }
@@ -2588,6 +2589,7 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 /* ===== お問い合わせ SP調整（遠藤さん指定） ===== */
 @media (max-width: 767px) {
   .form-sec { padding: 48px var(--gutter) 120px; }
+  .form-sec:has([data-screen="complete"]), .form-sec:has(#stepDone:not([hidden])) { padding-bottom: 80px; }  /* 完了画面 */
   .form-lead br.form-lead__br { display: inline; }   /* 「*は必須項目です。」の前で改行 */
   .radios { gap: 16px; }
   .agree-note { line-height: 1.8; }
