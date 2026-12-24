@@ -1549,7 +1549,40 @@ a.tag:hover { background: #f1efe8; }
 @media (max-width: 767px) { .contact__en::before { width: 4px; height: 4px; vertical-align: .2em; } }
 
 /* ===== 追加調整 ===== */
-.privacy-sec { min-height: 40vh; }
+/* プライバシーポリシー */
+.pp { padding: 96px var(--gutter) 160px; }
+.pp__inner { max-width: 900px; margin-inline: auto; font-size: 15px; line-height: 2; letter-spacing: .005em; }
+.pp__sec { margin-top: 88px; }
+.pp__ttl { font-size: 20px; font-weight: 400; line-height: 1.6; }
+.pp__sec > * + * { margin-top: 16px; }
+.pp__sec > .pp__ttl + * { margin-top: 24px; }
+.pp__inner a { color: var(--c-green); text-decoration: underline; text-underline-offset: 3px; }
+.pp__info { line-height: 1.8; }
+.pp__info div { display: flex; }
+.pp__info dt, .pp__info dd { width: auto; margin: 0; padding: 0; flex: none; }
+.pp__info dd { flex: 1 1 auto; min-width: 0; }
+.pp__info dt::after { content: "："; }
+.pp__list { counter-reset: pp; }
+.pp__list > li { position: relative; padding-left: 2.6em; counter-increment: pp; }
+.pp__list > li::before { content: "(" counter(pp) ")"; position: absolute; left: 0; }
+.pp__list--block > li + li { margin-top: 12px; }
+.pp__item-ttl { display: block; }
+.pp__num { counter-reset: ppn; }
+.pp__num > li { position: relative; padding-left: 1.6em; counter-increment: ppn; }
+.pp__num > li + li { margin-top: 8px; }
+.pp__num > li::before { content: counter(ppn) "."; position: absolute; left: 0; }
+.pp__dots { margin: 8px 0 4px; }
+.pp__dots > li { position: relative; padding-left: 1.2em; }
+.pp__dots > li::before { content: ""; position: absolute; left: .3em; top: .95em; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.pp__date { margin-top: 88px; }
+@media (max-width: 767px) {
+  .pp { padding: 56px 20px 96px; }
+  .pp__inner { font-size: 14px; }
+  .pp__sec, .pp__date { margin-top: 56px; }
+  .pp__ttl { font-size: 18px; }
+  .pp__info div { display: block; }
+  .pp__info dt::after { content: "："; }
+}
 /* 下層ページのタイトルも、先頭の文字を英語の左端にそろえる */
 .page-head__title, .dtl-head__title { margin-left: -.1em; }
 @media (max-width: 767px) {
