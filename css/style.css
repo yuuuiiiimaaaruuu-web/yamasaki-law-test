@@ -1556,7 +1556,7 @@ a.tag:hover { background: #f1efe8; }
 .pp__ttl { font-size: 20px; font-weight: 400; line-height: 1.6; }
 .pp__sec > * + * { margin-top: 16px; }
 .pp__sec > .pp__ttl + * { margin-top: 24px; }
-.pp__inner a { color: var(--c-green); text-decoration: underline; text-underline-offset: 3px; }
+.pp__inner a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }  /* 本文と同じ色・同じ色の下線 */
 .pp__info { line-height: 1.8; }
 .pp__info div { display: flex; }
 .pp__info dt, .pp__info dd { width: auto; margin: 0; padding: 0; flex: none; }
@@ -1580,8 +1580,6 @@ a.tag:hover { background: #f1efe8; }
   .pp__inner { font-size: 14px; }
   .pp__sec, .pp__date { margin-top: 56px; }
   .pp__ttl { font-size: 18px; }
-  .pp__info div { display: block; }
-  .pp__info dt::after { content: "："; }
 }
 /* 下層ページのタイトルも、先頭の文字を英語の左端にそろえる */
 .page-head__title, .dtl-head__title { margin-left: -.1em; }
@@ -2552,4 +2550,10 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 @media (max-width: 767px) {
   .adv-service .adv-service__card + .adv-service__card { margin-top: 20px; }
   .adv-service__note { margin-top: 24px; }
+}
+
+/* フッターのメニュー：スマホのレイアウト（767px以下）では、文字が下から入れ替わる動きを止める。
+   PCのブラウザを狭くしたとき、リンクの余白が広がって入れ替わり用の文字が上に見えてしまうため */
+@media (max-width: 767px) {
+  .footer__nav a { color: var(--rc, currentColor); text-shadow: none; }
 }
