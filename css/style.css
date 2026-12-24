@@ -939,7 +939,7 @@ a.tag:hover { background: #f1efe8; }
 .pager__dots { color: #a3a3a3; }
 
 /* ----- 記事 ----- */
-.post { max-width: calc(960px + var(--gutter) * 2); margin-inline: auto; padding: 80px var(--gutter) 160px; }
+.post { max-width: calc(800px + var(--gutter) * 2); margin-inline: auto; padding: 80px var(--gutter) 160px; }
 .post__title {
   margin-top: 16px;
   font-size: 32px; font-weight: 400;letter-spacing: .04em;
@@ -2277,8 +2277,8 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 
 /* ===== タブレット（768〜1200px）：記事内見出し・英字ラベル ===== */
 @media (min-width: 768px) and (max-width: 1200px) {
-  .post-body h2 { font-size: clamp(24px, calc(24px + (100vw - 768px) * 2 / 432), 26px); }
-  .post-body h3 { font-size: clamp(20px, calc(20px + (100vw - 768px) * 2 / 432), 22px); }
+  .post-body h2 { font-size: 22px; }
+  .post-body h3 { font-size: 18px; }
   /* 各セクションの英字ラベル 16→18 */
   .sec-label__en, .sec-head__en, .voice .sec-label__en, .page-about .sec-label__en, .about__head .sec-label__en,
   .svc__en, .dtl-ttl__en, .inh-consult__en, .contact__en, .advisor__en { font-size: clamp(16px, calc(16px + (100vw - 768px) * 2 / 432), 18px); }
