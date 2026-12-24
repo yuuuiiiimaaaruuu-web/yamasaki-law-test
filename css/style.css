@@ -2639,3 +2639,9 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
   .field--agree .field__label { margin-bottom: 20px; }  /* 四角の位置が4px下がっている分を引いて24px */
   .field .radios { padding-top: 0; }
 }
+
+/* 同意説明文の「プライバシーポリシー」：ホバーでメインのグリーン */
+.agree-note a, .form-sec .smf-control-description a { transition: color .3s; }
+@media (hover: hover) {
+  .agree-note a:hover, .form-sec .smf-control-description a:hover { color: var(--c-green); }
+}
