@@ -2512,3 +2512,11 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 
 /* 強みカードの本文：文節ごとの改行をやめ、行いっぱいまで流す（右に余白が残らないように） */
 .page-detail .st-card__text { word-break: normal; text-wrap: pretty; }  /* 最後の行に1文字だけ残るのは防ぐ */
+
+/* 顧問契約に含まれるサービス：カードが複数のときの間隔と、範囲外業務の注記 */
+.adv-service .adv-service__card + .adv-service__card { margin-top: 32px; }
+.adv-service__note { max-width: 1200px; margin: 32px auto 0; font-size: 13px; line-height: 1.8; }
+@media (max-width: 767px) {
+  .adv-service .adv-service__card + .adv-service__card { margin-top: 20px; }
+  .adv-service__note { margin-top: 24px; }
+}

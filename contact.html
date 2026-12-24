@@ -58,12 +58,12 @@
     <section class="form-sec">
       <!-- 入力画面 -->
       <div class="form-step" id="stepInput">
-        <p class="form-lead">ご相談の分野とご状況をご記入のうえ、送信してください。<br>内容を確認し、原則として2営業日以内にご連絡します。<br><span class="req">*</span>は必須項目です。</p>
+        <p class="form-lead">以下の各項目にご入力いただき、入力内容をご確認のうえ送信してください。<br>当事務所にてお問い合わせ内容を確認し、原則として2営業日以内にご連絡します。<br><span class="req">*</span>は必須項目です。</p>
 
         <!-- ※送信先（メール送信の仕組み）は未接続です。本番ではフォームサービス等と接続します -->
         <form class="form" id="contactForm" novalidate>
           <fieldset class="field">
-            <legend class="field__label">ご相談内容<span class="req">*</span></legend>
+            <legend class="field__label">カテゴリ<span class="req">*</span></legend>
             <div class="radios">
               <label class="radio"><input type="radio" name="category" value="一般企業法務" required checked><span>一般企業法務</span></label>
               <label class="radio"><input type="radio" name="category" value="国際取引" required><span>国際取引</span></label>
@@ -73,7 +73,7 @@
               <label class="radio"><input type="radio" name="category" value="顧問契約について" required><span>顧問契約について</span></label>
               <label class="radio"><input type="radio" name="category" value="その他" required><span>その他</span></label>
             </div>
-            <p class="field__error">ご相談内容を選択してください</p>
+            <p class="field__error">カテゴリを選択してください</p>
           </fieldset>
 
           <div class="field">

@@ -13,7 +13,7 @@ $config = is_file($configFile) ? require $configFile : null;
 
 const CATEGORIES = ['一般企業法務', '国際取引', 'M&A', '観光法務', '相続・事業承継', '顧問契約について', 'その他'];
 const LABELS = [
-    'category' => 'ご相談内容', 'name' => 'お名前', 'kana' => 'ふりがな', 'company' => '会社名',
+    'category' => 'カテゴリ', 'name' => 'お名前', 'kana' => 'ふりがな', 'company' => '会社名',
     'tel' => '電話番号', 'email' => 'メールアドレス', 'opponent' => '相手方の名称', 'message' => 'お問い合わせ内容',
 ];
 
@@ -40,7 +40,7 @@ function collect(): array {
 }
 function validate(array $d, bool $agree): array {
     $e = [];
-    if (!in_array($d['category'], CATEGORIES, true)) $e['category'] = 'ご相談内容を選択してください';
+    if (!in_array($d['category'], CATEGORIES, true)) $e['category'] = 'カテゴリを選択してください';
     if ($d['name'] === '' || mb_strlen($d['name']) > 100) $e['name'] = 'お名前を入力してください';
     if ($d['kana'] === '' || mb_strlen($d['kana']) > 100) $e['kana'] = 'ふりがなを入力してください';
     if (mb_strlen($d['company']) > 100) $e['company'] = '会社名は100文字以内で入力してください';
@@ -104,7 +104,7 @@ if (isset($_GET['done']) && !empty($_SESSION['done'])) {
             // ② 自動返信（相談内容の全文は載せない：アドレス誤入力時の情報漏えい対策）
             if ($ok && !empty($config['autoreply'])) {
                 $re  = oneLine($d['name']) . " 様\n\nこのたびはお問い合わせいただき、ありがとうございます。\n";
-                $re .= "以下の日時にお問い合わせを受け付けました。\n受付日時：{$now}\nご相談内容：" . oneLine($d['category']) . "\n\n";
+                $re .= "以下の日時にお問い合わせを受け付けました。\n受付日時：{$now}\nカテゴリ：" . oneLine($d['category']) . "\n\n";
                 $re .= "内容を確認のうえ、原則2営業日以内にご連絡いたします。\n";
                 $re .= "※このメールは自動送信です。お心当たりのない場合は、お手数ですが破棄してください。\n\n--\n{$fromName}\n";
                 mb_send_mail($email, $prefix . '【' . $fromName . '】お問い合わせを受け付けました', $re, "From: {$fromHdr}\r\n", '-f' . $fromAddr);
@@ -215,7 +215,7 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
       <?php else: ?>
       <!-- 入力画面 -->
       <div class="form-step">
-        <p class="form-lead">ご相談の分野とご状況をご記入のうえ、送信してください。<br>内容を確認し、原則として2営業日以内にご連絡します。<br><span class="req">*</span>は必須項目です。</p>
+        <p class="form-lead">以下の各項目にご入力いただき、入力内容をご確認のうえ送信してください。<br>当事務所にてお問い合わせ内容を確認し、原則として2営業日以内にご連絡します。<br><span class="req">*</span>は必須項目です。</p>
 
         <form class="form" method="post" action="contact.php" novalidate>
           <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
@@ -224,7 +224,7 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
           <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
           <fieldset class="field<?= fieldError($errors, 'category') ?>">
-            <legend class="field__label">ご相談内容<span class="req">*</span></legend>
+            <legend class="field__label">カテゴリ<span class="req">*</span></legend>
             <div class="radios">
               <?php foreach (CATEGORIES as $c): ?>
               <label class="radio"><input type="radio" name="category" value="<?= h($c) ?>" required<?= $old['category'] === $c ? ' checked' : '' ?>><span><?= h($c) ?></span></label>
