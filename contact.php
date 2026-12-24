@@ -215,7 +215,7 @@ function errMsg(array $errors, string $key): string { return isset($errors[$key]
       <?php else: ?>
       <!-- 入力画面 -->
       <div class="form-step">
-        <p class="form-lead">以下の各項目にご入力いただき、入力内容をご確認のうえ送信してください。<br>当事務所にてお問い合わせ内容を確認のうえ、追ってご連絡いたします。<br><span class="req">*</span>は必須項目です。</p>
+        <p class="form-lead">以下の各項目にご入力いただき、入力内容をご確認のうえ送信してください。<br>当事務所にてお問い合わせ内容を確認のうえ、追ってご連絡いたします。<br class="form-lead__br"><span class="req">*</span>は必須項目です。</p>
 
         <form class="form" method="post" action="contact.php" novalidate>
           <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
