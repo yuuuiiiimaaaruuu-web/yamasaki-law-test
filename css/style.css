@@ -600,7 +600,7 @@ a:hover .link-arrow__txt,
 .confirm__row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--c-line); }
 .confirm dt { font-size: 15px; font-weight: 350; }
 .confirm dd { margin: 0; font-size: 15px; line-height: 2; overflow-wrap: anywhere; }
-.done__title { text-align: center; font-family: var(--ff-serif); font-size: 28px; letter-spacing: .06em; margin-bottom: 32px; }
+.done__title { text-align: center; font-family: var(--ff-serif); font-size: 28px; letter-spacing: .06em; margin-bottom: 24px; }
 
 @media (max-width: 767px) {
   .page { padding-top: 74px; }
