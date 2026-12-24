@@ -1550,13 +1550,13 @@ a.tag:hover { background: #f1efe8; }
 
 /* ===== 追加調整 ===== */
 /* プライバシーポリシー */
-.pp { padding: 96px var(--gutter) 160px; }
-.pp__inner { max-width: 900px; margin-inline: auto; font-size: 15px; line-height: 2; letter-spacing: .005em; }
-.pp__sec { margin-top: 88px; }
-.pp__ttl { font-size: 20px; font-weight: 400; line-height: 1.6; }
+.pp { padding: 80px var(--gutter) 160px; }
+.pp__inner { max-width: 900px; margin-inline: auto; font-size: 15px; line-height: 1.8; letter-spacing: .005em; }
+.pp__sec { margin-top: 80px; }
+.pp__ttl { font-size: 24px; font-weight: 400; line-height: 1.6; }
 .pp__sec > * + * { margin-top: 16px; }
 .pp__sec > .pp__ttl + * { margin-top: 24px; }
-.pp__inner a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }  /* 本文と同じ色・同じ色の下線 */
+.pp__inner a { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }  /* 本文と同じ色・同じ色の下線。少し太くしてリンクと分かるように */
 .pp__info { line-height: 1.8; }
 .pp__info div { display: flex; }
 .pp__info dt, .pp__info dd { width: auto; margin: 0; padding: 0; flex: none; }
@@ -1573,13 +1573,16 @@ a.tag:hover { background: #f1efe8; }
 .pp__num > li::before { content: counter(ppn) "."; position: absolute; left: 0; }
 .pp__dots { margin: 8px 0 4px; }
 .pp__dots > li { position: relative; padding-left: 1.2em; }
-.pp__dots > li::before { content: ""; position: absolute; left: .3em; top: .95em; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.pp__dots > li::before { content: ""; position: absolute; left: .3em; top: calc(.9em - 2px); width: 4px; height: 4px; border-radius: 50%; background: currentColor; }  /* 1行目の中央（行の高さ1.8の半分）に合わせる */
 .pp__date { margin-top: 88px; }
 @media (max-width: 767px) {
-  .pp { padding: 56px 20px 96px; }
+  .pp { padding: 56px 20px 120px; }
   .pp__inner { font-size: 14px; }
-  .pp__sec, .pp__date { margin-top: 56px; }
+  .pp__sec, .pp__date { margin-top: 64px; }
   .pp__ttl { font-size: 18px; }
+  .pp__sec > .pp__ttl + * { margin-top: 12px; }
+  .pp__list > li { padding-left: 1.6em; }
+  .pp__dots > li::before { background: #A3A19C; }
 }
 /* 下層ページのタイトルも、先頭の文字を英語の左端にそろえる */
 .page-head__title, .dtl-head__title { margin-left: -.1em; }
