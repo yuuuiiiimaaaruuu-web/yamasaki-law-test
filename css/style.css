@@ -2631,3 +2631,4 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 
 /* ===== 必須の目印（*）を16pxに（全幅共通） ===== */
 .form-sec .req { font-size: 16px; vertical-align: -1px; }
+.form-lead .req { margin-left: 0; margin-right: 2px; }   /* 「*は必須項目です。」の*と文字の間 */
