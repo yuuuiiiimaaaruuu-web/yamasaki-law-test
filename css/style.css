@@ -2294,7 +2294,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 .arrow--left { transform: scaleX(-1); }
 
 /* 一覧に戻る：矢印は左端（メニューのお問い合わせボタンと同じ位置関係） */
-.post-nav__back { min-width: 240px; }
+.post-nav__back { min-width: 272px; }  /* スマホは下で0にして、最大240px */
 .post-nav__back .arrow, a.post-nav__back:hover .arrow {
   position: absolute; left: 12px; top: 50%; margin-top: -12px;
   background: transparent; border-color: transparent;  /* 白い枠線は付けない */
