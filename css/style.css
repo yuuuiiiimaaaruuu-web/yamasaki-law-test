@@ -1361,7 +1361,7 @@ a.tag:hover { background: #f1efe8; }
   .gnav__svc { position: relative; }
   .gnav__svc::after { content: ""; position: absolute; left: -16px; right: -16px; top: 100%; height: 32px; }  /* 文字からヘッダーの下まで、マウスを動かしても消えないようにつなぐ */
   .gnav__sub {
-    display: block; position: absolute; top: 100%; left: var(--svc-x, 50%); transform: translateX(-50%);
+    display: block; position: absolute; top: 85%; left: var(--svc-x, 50%); transform: translateX(-50%);
     padding-top: 8px; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s;
   }
   .gnav__svc:hover + .gnav__sub, .gnav__sub:hover,
