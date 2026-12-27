@@ -1897,7 +1897,7 @@ a.tag:hover { background: #f1efe8; }
   .vc { display: block; }
   .vc__side { position: static; height: auto; padding: 24px 0 0; }
   .vc__title { position: static; transform: none; margin-top: 40px; }
-  .vc__meta { position: static; margin-top: 20px; }
+  .vc__meta { position: static; margin-top: 64px; }
   .vc__main { padding: 32px 0 72px; }
   .vc__img { margin-inline: calc(var(--gutter) * -1); }
   .vc__img + .vc-qa { margin-top: 64px; }
