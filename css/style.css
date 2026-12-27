@@ -909,6 +909,8 @@ a:hover .link-arrow__txt,
 }
 a.tag { transition: background-color .3s; }
 a.tag:hover { background: #f1efe8; }
+/* 記事ページのカテゴリーは緑 */
+.post__head .tag, .post__head a.tag:hover { background: var(--c-green); color: var(--c-white); }
 
 /* ----- 一覧 ----- */
 .col-archive {
@@ -949,6 +951,11 @@ a.tag:hover { background: #f1efe8; }
   font-size: 32px; font-weight: 400;letter-spacing: .04em;
   word-break: auto-phrase; text-wrap: pretty;
 }
+/* 記事のタグ（# 付き。複数並ぶ） */
+.post-tags { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 16px; font-size: 13px; line-height: 1.6; letter-spacing: .02em; }
+.post-tags a { transition: opacity .3s; }
+.post-tags a::before { content: "#"; margin-right: 4px; color: #a3a3a3; }
+@media (hover: hover) { .post-tags a:hover { opacity: .6; } }
 
 .toc { margin-top: 32px; padding: 40px; background: transparent; border: 1px solid var(--c-line); border-radius: 8px; }
 .toc[hidden] { display: none; }
@@ -991,6 +998,31 @@ a.tag:hover { background: #f1efe8; }
 .post-body figcaption { margin-top: 10px; font-size: 13px; color: var(--c-gray); }
 .post-body a { color: var(--c-green); text-decoration: underline; text-underline-offset: 3px; }
 .post-body strong { font-weight: 600; }
+/* 記事本文の表（ブロックエディタの「テーブル」）
+   ・見出しの行（テーブルの設定で「ヘッダーセクション」をオン）は緑
+   ・スタイルで「左の列を項目にする」を選んだ表だけ、左の列をベージュにする（比較の表など） */
+.post-body .wp-block-table { overflow-x: auto; }
+.post-body .wp-block-table thead, .post-body .wp-block-table tfoot { border: 0; }
+.post-body table { width: 100%; border-collapse: collapse; background: var(--c-white); font-size: 16px; line-height: 1.7; }
+.post-body th, .post-body td { padding: 14px 20px; border: 1px solid var(--c-line); text-align: center; vertical-align: middle; font-weight: 400; }
+.post-body thead th {
+  background: var(--c-green); color: var(--c-white); border-color: var(--c-green);
+  border-left-color: rgba(255, 255, 255, .7); border-right-color: rgba(255, 255, 255, .7);
+  font-size: 15px; font-weight: 300; letter-spacing: .04em;
+}
+.post-body thead th:first-child { border-left-color: var(--c-green); }
+.post-body thead th:last-child { border-right-color: var(--c-green); }
+.post-body .is-style-item-col tbody tr > :first-child { background: #F1EFE9; }
+/* 表の左右の外側には線を入れない */
+.post-body th:first-child, .post-body td:first-child { border-left: 0; }
+.post-body th:last-child, .post-body td:last-child { border-right: 0; }
+.post-body .wp-block-table figcaption { text-align: left; }
+@media (max-width: 767px) {
+  .post-body table { font-size: 14px; }
+  .post-body th, .post-body td { padding: 14px 10px; }
+  .post-body thead th { font-size: 15px; }
+  .post-body table:has(tr > :nth-child(3)) { min-width: 520px; }
+}
 
 .post-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px;font-size: 13px; letter-spacing: .04em; }
 .post-nav__prev, .post-nav__next { display: inline-flex; align-items: center; width: fit-content; transition: opacity .3s; gap: 16px; }
