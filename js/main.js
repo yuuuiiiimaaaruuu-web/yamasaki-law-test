@@ -185,6 +185,9 @@
     a.classList.toggle('is-current', on);
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
+  // セレクトボックス（1023px以下）も、選んでいるカテゴリーを表示
+  const opt = document.querySelector(`.col-sel option[data-cat="${cat}"]`);
+  if (opt && cat !== 'all') opt.selected = true;
   if (cat === 'all') return;
   let shown = 0;
   list.querySelectorAll('.col-item').forEach((li) => {
@@ -269,3 +272,8 @@
   window.addEventListener('resize', align);
   if (document.fonts) document.fonts.ready.then(align);
 })();
+
+/* コラム一覧のセレクトボックス：選んだらそのページへ */
+document.querySelectorAll('select[data-nav]').forEach((sel) => {
+  sel.addEventListener('change', () => { if (sel.value) location.href = sel.value; });
+});

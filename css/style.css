@@ -935,6 +935,24 @@ a.tag:hover { background: #f1efe8; }
 .col-tags a { color: #7c7c7c; font-size: 13px; letter-spacing: .02em; transition: color .3s; }
 .col-tags a::before { content: "#"; }
 .col-tags a:hover, .col-tags a.is-current { color: var(--c-text); }
+/* 1023px以下：右側の代わりに、一覧の上にセレクトボックス（押すと端末の選択リストが開く） */
+.col-sels { display: none; }
+@media (max-width: 1023px) {
+  .col-archive { display: block; }
+  .col-side { display: none; }
+  .col-sels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .col-sel { position: relative; display: block; }
+  .col-sel select {
+    appearance: none; -webkit-appearance: none;
+    width: 100%; height: 38px; padding: 0 32px 0 10px;
+    background: #e6e4df; border: 0; border-radius: 0;
+    font-family: var(--ff-en); font-size: 15px; letter-spacing: .02em; color: var(--c-text);
+    text-overflow: ellipsis; cursor: pointer;
+  }
+  .col-sel__icon { position: absolute; right: 10px; top: 50%; width: 11px; height: 11px; transform: translateY(-50%); pointer-events: none; }
+  .col-sel__icon::before, .col-sel__icon::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1px; background: var(--c-text); }
+  .col-sel__icon::after { transform: rotate(90deg); }
+}
 
 .col-list { border-top: 1px solid var(--c-line); margin-inline: -16px; }  /* TOPと同じく、ホバー背景を左右に広げる分、線も同じ幅に */
 .col-item { border-bottom: 1px solid var(--c-line); }
@@ -1045,12 +1063,7 @@ a.tag:hover { background: #f1efe8; }
 .post-nav__back:hover { background: #0b4239; }
 
 @media (max-width: 767px) {
-  .col-archive { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px var(--gutter) 80px; }
-  .col-side, .col-archive__main { grid-column: auto; grid-row: auto; }
-  .col-side__ttl, .col-side__tag { display: none; }  /* スマホのタグの置き場所は未定 */
-  .col-cat { margin-inline: calc(var(--gutter) * -1); overflow-x: auto; scrollbar-width: none; }
-  .col-cat::-webkit-scrollbar { display: none; }
-  .col-cat__list { display: flex; gap: 8px; width: max-content; margin-top: 0; padding-inline: var(--gutter); }
+  .col-archive { padding: 40px var(--gutter) 80px; }
   .col-item a { padding: 24px 0; align-items: start; column-gap: 16px; }
   .col-item .arrow { grid-row: 2; align-self: start; margin-top: 10px; }  /* TOPと同じく、矢印はタイトル行（1行目）の高さに */
   .col-item__meta { gap: 14px;}
@@ -1684,14 +1697,6 @@ a.tag:hover { background: #f1efe8; }
 }
 /* 下層ページのタイトルも、先頭の文字を英語の左端にそろえる */
 .page-head__title, .dtl-head__title { margin-left: -.1em; }
-@media (max-width: 767px) {
-  
-  /* コラムのカテゴリー：スマホは横スクロールのボタン（選択中は緑） */
-  .col-cat__list a { display: inline-block; padding: 2px 10px; border: 0; color: var(--c-text); transition: background-color .3s, color .3s; }
-  .col-cat__list a:hover { background: #f1efe8; }
-  .col-cat__list a.is-current { background: var(--c-green); color: var(--c-white); }
-  .col-cat__list a.is-current::before { content: none; }
-}
 @media (max-width: 767px) { .page-privacy .page-head__title { font-size: clamp(32px, calc(32px + (100vw - 375px) * 4 / 392), 36px); } }  /* 1行に収める（375pxで32px→767pxで36px） */
 
 /* 目次：タイトルが折り返しても、数字は1行目と同じ高さ */
@@ -2239,7 +2244,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   /* 本文15pxだったもの（リスト・ラベル含む） 14px → 15px */
   .ab-greeting__text, .ab-greeting__text p, .adv-service__ex-list li, .inh-consult__list li, .inh-hcard__list li, .sv-group__list li, .adv-service__ex-ttl, .field__label, .inh-case__lbl, .inh-case__meta, .inh-case__meta span, .check, .check span, .radio, .radio span, .toc__num, .inh-faq__q { font-size: clamp(14px, calc(14px + (100vw - 375px) * 1 / 392), 15px); }
   /* 本文14pxだったもの 14px → 15px */
-  .col-cat__list a, .post-body p, .post-body li, .help-card__btn, .help-card__btn span, .vc__meta, .vc__meta span, .inh-tag, .st-card__num { font-size: clamp(14px, calc(14px + (100vw - 375px) * 1 / 392), 15px); }
+  .post-body p, .post-body li, .help-card__btn, .help-card__btn span, .vc__meta, .vc__meta span, .inh-tag, .st-card__num { font-size: clamp(14px, calc(14px + (100vw - 375px) * 1 / 392), 15px); }
   /* 15pxの英字・事務所名 15px → 16px */
   .footer__name, .hero__en { font-size: clamp(15px, calc(15px + (100vw - 375px) * 1 / 392), 16px); }
   /* 13px→14px 13px → 14px */
@@ -2277,7 +2282,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 
 /* ===== 角丸の統一：ボタン・写真 4px／小さな四角（タグ・ラベル・Q・矢印・お問い合わせページ）2px／箱 8px ===== */
 .contact__btn, .gnav__contact a, .help-card__btn, .post-nav__back, .ab-anchors a, .inh-anchors a { border-radius: 2px; }
-.hero__tags a, .inh-label, .inh-faq__q, .col-cat__list a, .arrow { border-radius: 2px; }
+.hero__tags a, .inh-label, .inh-faq__q, .arrow { border-radius: 2px; }
 .page-contact .input, .page-contact input, .page-contact textarea, .page-contact .btn-submit, .page-contact .btn-back { border-radius: 2px; }
 
 /* TOP・顧問のセクション末尾のボタン（事務所について・ご依頼者の声の一覧・コラムの一覧）は、背景が緑・矢印が白 */

@@ -57,6 +57,29 @@
     </div>
 
     <section class="col-archive">
+      <div class="col-sels">
+        <label class="col-sel">
+          <select aria-label="カテゴリー" data-nav>
+            <option value="" selected disabled hidden>CATEGORY</option>
+            <option value="column.html" data-cat="all">すべて</option>
+            <option value="column.html?cat=general" data-cat="general">一般企業法務</option>
+            <option value="column.html?cat=international" data-cat="international">国際取引</option>
+            <option value="column.html?cat=ma" data-cat="ma">M&amp;A</option>
+            <option value="column.html?cat=tourism" data-cat="tourism">観光法務</option>
+            <option value="column.html?cat=inheritance" data-cat="inheritance">相続・事業承継</option>
+          </select>
+          <span class="col-sel__icon" aria-hidden="true"></span>
+        </label>
+        <label class="col-sel">
+          <select aria-label="タグ" data-nav>
+            <option value="" selected disabled hidden>TAG</option>
+            <option value="column.html?tag=sample1">#タグが入ります</option>
+            <option value="column.html?tag=sample2">#タグが入ります</option>
+            <option value="column.html?tag=sample3">#タグが入ります</option>
+          </select>
+          <span class="col-sel__icon" aria-hidden="true"></span>
+        </label>
+      </div>
       <aside class="col-side">
         <p class="col-side__ttl">CATEGORY</p>
         <nav class="col-cat" aria-label="カテゴリー">
