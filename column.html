@@ -57,16 +57,27 @@
     </div>
 
     <section class="col-archive">
-      <nav class="col-cat" aria-label="カテゴリー">
-        <ul class="col-cat__list">
-          <li><a href="column.html" class="is-current" aria-current="page" data-cat="all">すべて</a></li>
-          <li><a href="column.html?cat=general" data-cat="general">一般企業法務</a></li>
-          <li><a href="column.html?cat=international" data-cat="international">国際取引</a></li>
-          <li><a href="column.html?cat=ma" data-cat="ma">M&amp;A</a></li>
-          <li><a href="column.html?cat=tourism" data-cat="tourism">観光法務</a></li>
-          <li><a href="column.html?cat=inheritance" data-cat="inheritance">相続・事業承継</a></li>
-        </ul>
-      </nav>
+      <aside class="col-side">
+        <p class="col-side__ttl">CATEGORY</p>
+        <nav class="col-cat" aria-label="カテゴリー">
+          <ul class="col-cat__list">
+            <li><a href="column.html" class="is-current" aria-current="page" data-cat="all">すべて</a></li>
+            <li><a href="column.html?cat=general" data-cat="general">一般企業法務</a></li>
+            <li><a href="column.html?cat=international" data-cat="international">国際取引</a></li>
+            <li><a href="column.html?cat=ma" data-cat="ma">M&amp;A</a></li>
+            <li><a href="column.html?cat=tourism" data-cat="tourism">観光法務</a></li>
+            <li><a href="column.html?cat=inheritance" data-cat="inheritance">相続・事業承継</a></li>
+          </ul>
+        </nav>
+        <div class="col-side__tag">
+          <p class="col-side__ttl">TAG</p>
+          <ul class="col-tags" aria-label="タグ">
+            <li><a href="column.html?tag=sample1">タグが入ります</a></li>
+            <li><a href="column.html?tag=sample2">タグが入ります</a></li>
+            <li><a href="column.html?tag=sample3">タグが入ります</a></li>
+          </ul>
+        </div>
+      </aside>
 
       <div class="col-archive__main">
         <!-- ※記事はダミー。CMS導入時にループで出力 -->
