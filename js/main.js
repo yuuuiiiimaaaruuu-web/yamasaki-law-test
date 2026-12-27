@@ -245,3 +245,27 @@
   window.addEventListener('resize', set);
   if (document.fonts) document.fonts.ready.then(set);
 })();
+
+/* 相続の主な業務内容：2枚のカードが横に並ぶときは、国内と海外で段の高さをそろえる
+   （国内は2列×2段、海外は1列×2段。各段の最初の項目名の高さが左右で同じになるように） */
+(() => {
+  const cards = document.querySelectorAll('.inh-hcard');
+  if (cards.length < 2) return;
+  const grid = cards[0].querySelector('.inh-hcard__body--grid');
+  const other = cards[1].querySelectorAll('.inh-hcard__group');
+  if (!grid || !other.length) return;
+  const mine = grid.querySelectorAll('.inh-hcard__group');
+  const align = () => {
+    [...mine, ...other].forEach((g) => { g.style.minHeight = ''; });
+    if (Math.round(cards[0].getBoundingClientRect().top) !== Math.round(cards[1].getBoundingClientRect().top)) return;  // 縦並びのときはそろえない
+    other.forEach((o, i) => {
+      const row = [mine[i * 2], mine[i * 2 + 1]].filter(Boolean);
+      if (!row.length) return;
+      const h = Math.ceil(Math.max(o.getBoundingClientRect().height, ...row.map((g) => g.getBoundingClientRect().height)));
+      [o, ...row].forEach((g) => { g.style.minHeight = h + 'px'; });
+    });
+  };
+  align();
+  window.addEventListener('resize', align);
+  if (document.fonts) document.fonts.ready.then(align);
+})();
