@@ -155,11 +155,46 @@
       </div>
 
       <nav class="post-nav" aria-label="記事の移動">
-        <a href="#" class="post-nav__prev"><span class="arrow arrow--left" aria-hidden="true"></span>前の記事</a>
-        <a href="column.html" class="post-nav__back"><span class="arrow arrow--left" aria-hidden="true"></span>記事一覧に戻る</a>
-        <a href="#" class="post-nav__next">次の記事<span class="arrow" aria-hidden="true"></span></a>
+        <a href="#" class="post-nav__prev"><span class="arrow arrow--left" aria-hidden="true"></span><span class="post-nav__label">前の記事</span></a>
+        <a href="column.html" class="post-nav__back">記事一覧に戻る</a>
+        <a href="#" class="post-nav__next"><span class="post-nav__label">次の記事</span><span class="arrow" aria-hidden="true"></span></a>
       </nav>
     </article>
+
+    <!-- 関連する記事：CMSでは同じタグ → 同じカテゴリー → 新着の順で3件 -->
+    <section class="column related">
+      <div class="container column__inner">
+        <div class="sec-label">
+          <p class="sec-label__en">Related</p>
+          <h2 class="sec-label__ja">関連する記事</h2>
+        </div>
+        <div class="column__body">
+          <ul class="col-list">
+              <li class="col-item">
+                <a href="column-detail.html">
+                  <div class="col-item__meta"><time datetime="2000-01-01">2000年1月1日</time><span class="tag">一般企業法務</span></div>
+                  <p class="col-item__title">コラムのタイトルが入りますコラムのタイトルが入ります</p>
+                  <span class="arrow" aria-hidden="true"></span>
+                </a>
+              </li>
+              <li class="col-item">
+                <a href="column-detail.html">
+                  <div class="col-item__meta"><time datetime="2000-01-01">2000年1月1日</time><span class="tag">国際取引</span></div>
+                  <p class="col-item__title">コラムのタイトルが入りますコラムのタイトルが入ります</p>
+                  <span class="arrow" aria-hidden="true"></span>
+                </a>
+              </li>
+              <li class="col-item">
+                <a href="column-detail.html">
+                  <div class="col-item__meta"><time datetime="2000-01-01">2000年1月1日</time><span class="tag">M&amp;A</span></div>
+                  <p class="col-item__title">コラムのタイトルが入りますコラムのタイトルが入ります</p>
+                  <span class="arrow" aria-hidden="true"></span>
+                </a>
+              </li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <div class="bg-light">
       <!-- ===== Contact ===== -->
