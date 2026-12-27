@@ -1143,9 +1143,9 @@ a.tag:hover { background: #f1efe8; }
 /* 国内の相続：項目を2列×2段に */
 .inh-hcard__body--grid { display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 36px 32px; }  /* 項目が1行に収まる幅を確保して、残りを2列で分ける */
 .inh-hcard__body--grid .inh-hcard__group + .inh-hcard__group { margin-top: 0; }
-/* 項目名：ベージュの帯 */
+/* 項目名：下に線 */
 .inh-hcard__ttl {
-  margin: 0; padding: 4px 12px; background: #f1efe8;
+  margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--c-line);
   font-family: var(--ff-serif); font-weight: 400; line-height: 1.4;
 }
 .inh-hcard__list { margin-top: 12px; }
