@@ -929,12 +929,18 @@ a.tag:hover { background: #f1efe8; }
 }
 .col-cat__list a:hover, .col-cat__list a.is-current { color: var(--c-text); }
 .col-cat__list a.is-current::before { content: ""; position: absolute; left: 0; top: 50%; width: 10px; height: 1px; background: currentColor; }
-.col-side__tag { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--c-line); }
-.col-tags { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 16px; }
+.col-side__tag { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--c-line); }
+.col-tags { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
 .col-tags li { line-height: 1.6; }
 .col-tags a { color: #7c7c7c; font-size: 13px; letter-spacing: .02em; transition: color .3s; }
 .col-tags a::before { content: "#"; }
 .col-tags a:hover, .col-tags a.is-current { color: var(--c-text); }
+/* カテゴリー・タグを選んだときに、一覧の上に出す見出し */
+.col-archive__ttl { margin: 0 0 32px; font-family: var(--ff-serif); font-weight: 400; font-size: 28px; line-height: 1.4; letter-spacing: .04em; }
+.col-archive__ttl[hidden] { display: none; }
+@media (max-width: 767px) {
+  .col-archive__ttl { margin-bottom: 24px; font-size: 22px; }
+}
 /* 1023px以下：右側の代わりに、一覧の上にセレクトボックス（押すと端末の選択リストが開く） */
 .col-sels { display: none; }
 @media (max-width: 1023px) {
