@@ -1062,16 +1062,17 @@ a.tag:hover { background: #f1efe8; }
 .vc-qa__a { margin: 24px 0 0 -24px;line-height: 2; letter-spacing: .005em; }
 .page-voice .contact-sec { padding-top: 0; }
 
-/* 横並び（1024px以上）：業種は緑のタグ、会社名12px・お名前15px。左右とも下40px、ボックスの下に120px */
+/* 業種は緑のタグ、会社名12px・お名前15px（全幅） */
+.vc__meta .vc__tag {
+  width: fit-content; margin-bottom: 8px; padding: 2px 10px;
+  background: var(--c-green); color: var(--c-white); border-radius: 2px;
+  font-size: 12px; line-height: 1.5;
+}
+.vc__meta .vc__client { font-size: 12px; line-height: 1.8; }
+.vc__meta .vc__client:last-child { font-size: 15px; }
+/* 横並び（1024px以上）：左右とも下40px、ボックスの下に120px */
 @media (min-width: 1024px) {
   .vc { margin-bottom: 120px; }
-  .vc__meta .vc__tag {
-    width: fit-content; margin-bottom: 8px; padding: 2px 10px;
-    background: var(--c-green); color: var(--c-white); border-radius: 2px;
-    font-size: 12px; line-height: 1.5;
-  }
-  .vc__meta .vc__client { font-size: 12px; line-height: 1.8; }
-  .vc__meta .vc__client:last-child { font-size: 15px; }
 }
 
 @media (max-width: 1200px) {
@@ -1087,7 +1088,7 @@ a.tag:hover { background: #f1efe8; }
   .vc { display: block; }
   .vc__side { position: static; height: auto; padding: 24px 0 0; }
   .vc__title { position: static; transform: none; margin-top: 40px; }
-  .vc__meta { position: static; margin-top: 20px; display: flex; justify-content: flex-end; gap: 16px; }
+  .vc__meta { position: static; margin-top: 20px; }
   .vc__main { padding: 32px 0 80px; }
   .vc__img { margin-inline: calc(var(--gutter) * -1); }
   .vc__img img { aspect-ratio: 1994 / 1098; }
@@ -1896,7 +1897,7 @@ a.tag:hover { background: #f1efe8; }
   .vc { display: block; }
   .vc__side { position: static; height: auto; padding: 24px 0 0; }
   .vc__title { position: static; transform: none; margin-top: 40px; }
-  .vc__meta { position: static; display: flex; justify-content: flex-end; gap: 16px; margin-top: 20px; font-size: 14px; }
+  .vc__meta { position: static; margin-top: 20px; }
   .vc__main { padding: 32px 0 72px; }
   .vc__img { margin-inline: calc(var(--gutter) * -1); }
   .vc__img + .vc-qa { margin-top: 64px; }
