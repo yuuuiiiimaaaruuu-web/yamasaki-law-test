@@ -1280,23 +1280,27 @@ a.tag:hover { background: #f1efe8; }
 
 /* 顧問契約に含まれるサービス */
 .adv-service { padding: 96px 0 112px; background: var(--c-green); color: var(--c-white); }
-.adv-service__card {
-  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 64px;
-  max-width: 1200px; margin: 72px auto 0; padding: 56px 48px;
-  background: var(--c-white); color: var(--c-text); border-radius: 8px;
+.adv-service__grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: start;
+  max-width: 1200px; margin: 72px auto 0;
 }
+.adv-service__card { padding-bottom: 40px; background: var(--c-white); color: var(--c-text); border-radius: 8px; overflow: hidden; }
+/* 見出し：カードの横幅いっぱい、下に線。左端に緑の縦線 */
 .adv-service__title {
-  padding: 0 0 0 20px; border-left: 6px solid var(--c-green);
-  font-family: var(--ff-serif); font-weight: 400;line-height: 1.4;
+  position: relative; padding: 14px 40px; border-bottom: 1px solid #dadada;
+  font-family: var(--ff-serif); font-weight: 400; font-size: 20px; line-height: 1.4;
 }
-.adv-service__text { margin-top: 40px; font-size: 15px; line-height: 2; letter-spacing: .005em; }
-.adv-service__ex { margin-top: 40px; padding: 24px 24px 20px; background: #f1efe8; border-radius: 8px; }
+.adv-service__title::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 28px; background: var(--c-green); transform: translateY(-50%); }
+/* 説明文（左）と写真（右） */
+.adv-service__body { display: grid; grid-template-columns: minmax(0, 1fr) 38%; gap: 40px; align-items: start; padding: 24px 40px 0; }
+.adv-service__text { font-size: 15px; line-height: 2; letter-spacing: .005em; }
+.adv-service__ex { margin: 32px 40px 0; padding: 20px 20px 16px; background: #f1efe8; border-radius: 8px; }
 .adv-service__ex-ttl { padding-bottom: 12px; border-bottom: 1px solid #dadada; font-size: 15px;}
 .adv-service__ex-list { margin-top: 14px; }
 .adv-service__ex-list li { position: relative; padding-left: 16px; margin-top: 6px; font-size: 15px; line-height: 2; }
 .adv-service__ex-list li::before { content: ""; position: absolute; left: 0; top: .85em; width: 6px; height: 6px; background: var(--c-green); }
 .adv-service__img { margin: 0; }
-.adv-service__img img { display: block; width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
+.adv-service__img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 
 /* 顧問料 */
 .adv-fee { padding: 120px 0; background: var(--c-white); }
@@ -1326,7 +1330,6 @@ a.tag:hover { background: #f1efe8; }
 
 @media (max-width: 1200px) {
   .adv-intro { padding-right: var(--gutter); }
-  .adv-service__card { gap: 40px; padding: 40px 32px; }
 }
 @media (max-width: 767px) {
   .adv-intro { grid-template-columns: minmax(0, 1fr); row-gap: 32px; padding: 40px 0 0; }
@@ -1335,11 +1338,11 @@ a.tag:hover { background: #f1efe8; }
   .adv-intro__text { margin-top: 24px;line-height: 2; }
   .adv-feat { padding: 80px 0; }
   .adv-service { padding: 72px 0; }
-  .adv-service__card { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 40px; padding: 28px 20px; }
-  .adv-service__title {padding-left: 16px; }
-  .adv-service__text { margin-top: 24px;}
-  .adv-service__ex { margin-top: 24px; padding: 20px 18px 16px; }
-  .adv-service__img img { min-height: 0; aspect-ratio: 4 / 3; }
+  .adv-service__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 40px; }
+  .adv-service__card { padding-bottom: 24px; }
+  .adv-service__title { padding: 14px 20px; }
+  .adv-service__body { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px 20px 0; }  /* 説明文の下に写真 */
+  .adv-service__ex { margin: 24px 20px 0; padding: 20px 18px 16px; }
   .adv-fee { padding: 72px 0; }
   .adv-fee__head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .adv-fee__lead {line-height: 2; }
@@ -1849,10 +1852,9 @@ a.tag:hover { background: #f1efe8; }
 /* 顧問料の表の上余白（タブレット以上） */
 @media (min-width: 768px) { .adv-fee__scroll { margin-top: 40px; } }
 
-/* 顧問契約に含まれるサービス（768〜1023px）：SPと同じ縦並び。写真は16:9で浅く */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .adv-service__card { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .adv-service__img img { min-height: 0; aspect-ratio: 16 / 9; }
+/* 顧問契約に含まれるサービス（タブレット 768〜1200px）：1列。カードの中は説明文と写真の横並びのまま */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .adv-service__grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* フッター（タブレット）：余白を詰める */
@@ -2070,7 +2072,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .inh-faq { padding: 0 0 120px; }
   .help-card { padding: 40px 40px 40px 0; }
   .help-card__more { margin-top: 32px; }
-  .adv-service__card { margin: 40px auto 0; }
+  .adv-service__grid { margin-top: 40px; }
   .adv-fee { padding: 88px 0; }
   .page-advisor .voice { padding: 96px 0 0; }
   .adv-faq { padding: 120px 0; }
@@ -2259,7 +2261,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .contact__title, .dtl-lead__catch, .sv-lead__title, .adv-intro__title, .advisor__title { font-size: clamp(32px, calc(32px + (100vw - 768px) * 4 / 432), 36px); }
   .column .sec-label__ja { font-size: clamp(36px, calc(36px + (100vw - 768px) * 4 / 432), 40px); }
   /* h3 24→26 */
-  .adv-service__title, .ab-profile__name, .inh-hcard__ttl, .ab-principle__title, .vc-qa__q,
+  .ab-profile__name, .inh-hcard__ttl, .ab-principle__title, .vc-qa__q,
   .strength-item__head { font-size: clamp(24px, calc(24px + (100vw - 768px) * 2 / 432), 26px); }
   /* 本文 15→16 */
   .contact__text, .ab-greeting__text, .inh-faq__text, .st-card__text, .inh-case__text, .strength-item__text,
@@ -2405,7 +2407,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .contact__title, .dtl-lead__catch, .sv-lead__title, .adv-intro__title, .advisor__title { font-size: 32px; }
   .column .sec-label__ja { font-size: 40px; }
   /* h3 24px */
-  .adv-service__title, .ab-profile__name, .inh-hcard__ttl, .ab-principle__title, .strength-item__head { font-size: 24px; }
+  .ab-profile__name, .inh-hcard__ttl, .ab-principle__title, .strength-item__head { font-size: 24px; }
   .vc-qa__q { font-size: 20px; }
   /* 本文 15px */
   .contact__text, .ab-greeting__text, .inh-faq__text, .st-card__text, .inh-case__text, .strength-item__text,
@@ -2538,13 +2540,11 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 .page-detail .dtl-help__note { word-break: normal; text-wrap: wrap; }
 
 /* 強みカードの本文：文節ごとの改行をやめ、行いっぱいまで流す（右に余白が残らないように） */
-.page-detail .st-card__text { word-break: normal; text-wrap: pretty; }  /* 最後の行に1文字だけ残るのは防ぐ */
+.page-detail .st-card__text, .page-detail .adv-service__text { word-break: normal; text-wrap: pretty; }  /* 最後の行に1文字だけ残るのは防ぐ */
 
-/* 顧問契約に含まれるサービス：カードが複数のときの間隔と、範囲外業務の注記 */
-.adv-service .adv-service__card + .adv-service__card { margin-top: 32px; }
+/* 顧問契約に含まれるサービス：範囲外業務の注記 */
 .adv-service__note { max-width: 1200px; margin: 32px auto 0; font-size: 13px; line-height: 1.8; }
 @media (max-width: 767px) {
-  .adv-service .adv-service__card + .adv-service__card { margin-top: 20px; }
   .adv-service__note { margin-top: 24px; }
 }
 
