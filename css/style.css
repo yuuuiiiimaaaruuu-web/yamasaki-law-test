@@ -2214,7 +2214,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   /* セクションタイトル（h2） 24px → 32px */
   .sec-label__ja, .sec-head__ja, .page-about .sec-label__ja, .voice .sec-label__ja, .adv-intro__title, .dtl-ttl__ja, .svc__title, .contact__title, .advisor__title { font-size: clamp(24px, calc(24px + (100vw - 375px) * 8 / 392), 32px); }
   /* TOPのaboutとコラムのタイトル 26px → 36px */
-  .about__lead, .column .sec-label__ja { font-size: clamp(26px, calc(26px + (100vw - 375px) * 10 / 392), 36px); }
+  .about__lead, .column:not(.related) .sec-label__ja { font-size: clamp(26px, calc(26px + (100vw - 375px) * 10 / 392), 36px); }
   /* h3（大） 22px → 24px */
   .service-card__title, .service-row__title, .adv-service__title { font-size: clamp(20px, calc(20px + (100vw - 375px) * 2 / 392), 22px); }
   /* h3（中） 20px → 22px */
@@ -2341,11 +2341,11 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 /* ===== タブレット（768〜1200px）の文字サイズ整理：768pxの値 → 1200pxの値へ可変 ===== */
 @media (min-width: 768px) and (max-width: 1200px) {
   /* TOP：About・コラムのタイトル 36→40 */
-  .about__lead, .column .sec-label__ja { font-size: clamp(36px, calc(36px + (100vw - 768px) * 4 / 432), 40px); }
+  .about__lead, .column:not(.related) .sec-label__ja { font-size: clamp(36px, calc(36px + (100vw - 768px) * 4 / 432), 40px); }
   /* それ以外のタイトル 32→36 */
   .sec-label__ja, .sec-head__ja, .voice .sec-label__ja, .page-about .sec-label__ja, .dtl-ttl__ja, .svc__title,
   .contact__title, .dtl-lead__catch, .sv-lead__title, .adv-intro__title, .advisor__title { font-size: clamp(32px, calc(32px + (100vw - 768px) * 4 / 432), 36px); }
-  .column .sec-label__ja { font-size: clamp(36px, calc(36px + (100vw - 768px) * 4 / 432), 40px); }
+  .column:not(.related) .sec-label__ja { font-size: clamp(36px, calc(36px + (100vw - 768px) * 4 / 432), 40px); }
   /* h3 24→26 */
   .ab-profile__name, .inh-hcard__ttl, .ab-principle__title, .vc-qa__q,
   .strength-item__head { font-size: clamp(24px, calc(24px + (100vw - 768px) * 2 / 432), 26px); }
@@ -2481,11 +2481,11 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 /* ===== PC（1201px以上）の文字サイズ整理：タブレット（768px）の値にそろえる ===== */
 @media (min-width: 1201px) {
   /* TOP：About・コラムのタイトル 40px */
-  .about__lead, .column .sec-label__ja { font-size: 40px; }
+  .about__lead, .column:not(.related) .sec-label__ja { font-size: 40px; }
   /* それ以外のセクションタイトル 32px */
   .sec-label__ja, .sec-head__ja, .voice .sec-label__ja, .page-about .sec-label__ja, .dtl-ttl__ja, .svc__title,
   .contact__title, .dtl-lead__catch, .sv-lead__title, .adv-intro__title, .advisor__title { font-size: 32px; }
-  .column .sec-label__ja { font-size: 40px; }
+  .column:not(.related) .sec-label__ja { font-size: 40px; }
   /* h3 24px */
   .ab-profile__name, .inh-hcard__ttl, .ab-principle__title, .strength-item__head { font-size: 24px; }
   .vc-qa__q { font-size: 20px; }
