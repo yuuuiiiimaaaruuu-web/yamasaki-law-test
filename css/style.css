@@ -1854,7 +1854,7 @@ a.tag:hover { background: #f1efe8; }
 
 /* 顧問契約に含まれるサービス（タブレット 768〜1200px）：1列。カードの中は説明文と写真の横並びのまま */
 @media (min-width: 768px) and (max-width: 1200px) {
-  .adv-service__grid { grid-template-columns: minmax(0, 1fr); }
+  .adv-service__grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
 }
 
 /* フッター（タブレット）：余白を詰める */
