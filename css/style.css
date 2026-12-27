@@ -1135,17 +1135,21 @@ a.tag:hover { background: #f1efe8; }
 .inh-handle__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1200px; margin: 64px auto 0; }
 .inh-hcard { background: var(--c-white); border-radius: 8px; overflow: hidden; }
 .inh-hcard__head {
-  padding: 20px; background: var(--c-green); color: var(--c-white); text-align: center;
+  padding: 18px 20px; background: var(--c-green); color: var(--c-white); text-align: center;
   font-family: var(--ff-serif); font-weight: 400; font-size: 24px; line-height: 1.4;
 }
 .inh-hcard--blue .inh-hcard__head { background: #073e6b; }
-.inh-hcard__group + .inh-hcard__group { margin-top: 44px; }
+.inh-hcard__group + .inh-hcard__group { margin-top: 36px; }
+/* 国内の相続：項目を2列×2段に */
+.inh-hcard__body--grid { display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 36px 32px; }  /* 項目が1行に収まる幅を確保して、残りを2列で分ける */
+.inh-hcard__body--grid .inh-hcard__group + .inh-hcard__group { margin-top: 0; }
+/* 項目名：ベージュの帯 */
 .inh-hcard__ttl {
-  margin: 0; font-family: var(--ff-serif); font-weight: 400; line-height: 1.6; padding-bottom: 12px;
-  border-bottom: 1px solid var(--c-line);
+  margin: 0; padding: 4px 12px; background: #f1efe8;
+  font-family: var(--ff-serif); font-weight: 400; line-height: 1.4;
 }
 .inh-hcard__list { margin-top: 12px; }
-.inh-hcard__list li { position: relative; padding-left: 16px; margin-top: 6px; font-size: 15px; line-height: 2; }
+.inh-hcard__list li { position: relative; padding-left: 16px; margin-top: 0; font-size: 15px; line-height: 2; }
 .inh-hcard__list li::before { content: ""; position: absolute; left: 0; top: .82em; width: 6px; height: 6px; background: var(--c-green); }
 .inh-hcard--blue .inh-hcard__list li::before { background: #4a78a8; }
 
@@ -1285,8 +1289,8 @@ a.tag:hover { background: #f1efe8; }
 /* 顧問契約に含まれるサービス */
 .adv-service { padding: 96px 0 112px; background: var(--c-green); color: var(--c-white); }
 .adv-service__grid {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: start;
-  max-width: 1200px; margin: 72px auto 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start;
+  max-width: 1200px; margin: 56px auto 0;
 }
 .adv-service__card { padding-bottom: 40px; background: var(--c-white); color: var(--c-text); border-radius: 8px; overflow: hidden; }
 /* 見出し：カードの横幅いっぱい、下に線。左端に緑の縦線 */
@@ -1300,8 +1304,8 @@ a.tag:hover { background: #f1efe8; }
 .adv-service__text { font-size: 15px; line-height: 2; letter-spacing: .005em; }
 .adv-service__ex { margin: 32px 40px 0; padding: 20px 20px 16px; background: #f1efe8; border-radius: 8px; }
 .adv-service__ex-ttl { padding-bottom: 12px; border-bottom: 1px solid #dadada; font-size: 15px;}
-.adv-service__ex-list { margin-top: 14px; }
-.adv-service__ex-list li { position: relative; padding-left: 16px; margin-top: 6px; font-size: 14px; line-height: 2; }
+.adv-service__ex-list { margin-top: 8px; }
+.adv-service__ex-list li { position: relative; padding-left: 16px; margin-top: 0; font-size: 14px; line-height: 2; }
 .adv-service__ex-list li::before { content: ""; position: absolute; left: 0; top: .85em; width: 6px; height: 6px; background: var(--c-green); }
 .adv-service__img { margin: 0; }
 .adv-service__img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -1575,6 +1579,7 @@ a.tag:hover { background: #f1efe8; }
   /* 事業承継・相続 ほか */
   .inh-hcard__list li { padding-left: 16px; margin-top: 0;line-height: 2; }
   .inh-hcard__group + .inh-hcard__group { margin-top: 36px; }
+  .inh-hcard__body--grid { grid-template-columns: minmax(0, 1fr); }  /* スマホは1列 */
 }
 
 @media (max-width: 767px) {
@@ -2326,7 +2331,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 }
 /* PC（1201px以上）は2列。カード内の左右の余白は40px */
 @media (min-width: 1201px) {
-  .inh-hcard__body { padding: 48px clamp(24px, calc(24px + (100vw - 880px) * 16 / 320), 40px) 56px; }
+  .inh-hcard__body { padding: 40px clamp(32px, calc(32px + (100vw - 1201px) * 24 / 239), 56px) 52px; }  /* 1440pxで左右56px */
 }
 /* タブレット幅でも改行する箇所 */
 @media (min-width: 768px) and (max-width: 1200px) {
@@ -2498,7 +2503,7 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
 }
 
 @media (min-width: 768px) {
-  .inh-hcard .inh-hcard__ttl { font-size: 20px; }
+  .inh-hcard .inh-hcard__ttl { font-size: 18px; }
 }
 
 /* 強みカード（タブレット・PC）：横に並んだカードどうしで、タイトルが1行・2行と違っても本文の始まりをそろえる */
