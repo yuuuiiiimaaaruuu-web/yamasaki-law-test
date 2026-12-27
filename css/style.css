@@ -979,7 +979,7 @@ a.tag:hover { background: #f1efe8; }
 .pager__dots { color: #a3a3a3; }
 
 /* ----- 記事 ----- */
-.post { max-width: calc(800px + var(--gutter) * 2); margin-inline: auto; padding: 80px var(--gutter) 160px; }
+.post { max-width: calc(800px + var(--gutter) * 2); margin-inline: auto; padding: 80px var(--gutter) 120px; }
 .post__title {
   margin-top: 16px;
   font-size: 32px; font-weight: 400;letter-spacing: .04em;
@@ -1064,12 +1064,12 @@ a.tag:hover { background: #f1efe8; }
 .post-nav__back {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   background: var(--c-green); color: var(--c-white); transition: background-color .3s;
-  position: relative; height: 48px; padding: 0 52px;  /* 高さはお問い合わせフォームのボタンと同じ48px */
+  position: relative; height: 48px; padding: 0 40px;  /* 高さはお問い合わせフォームのボタンと同じ48px */
 }
 .post-nav__back:hover { background: #0b4239; }
 .post-nav__label { white-space: nowrap; }
 /* 関連する記事：TOPのコラムと同じ一覧。見出しは上、幅は記事本文と同じ800px */
-.related { padding-top: 0; }
+.column.related { padding-top: 0; }  /* TOPのコラムの上の余白（タブレット120px・PC130px）は付けない */
 .related .column__inner { display: block; max-width: calc(800px + var(--gutter) * 2); }
 .related .column__body { margin-top: 48px; }
 
@@ -2382,12 +2382,12 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 .arrow--left { transform: scaleX(-1); }
 
 /* 一覧に戻る（矢印なし） */
-.post-nav__back { min-width: 272px; }
+.post-nav__back { min-width: 200px; }
 @media (max-width: 767px) {
   .post-nav__back { min-width: 0; }
 }
 @media (min-width: 768px) {
-  .post-nav { gap: 40px; margin-top: 28px; }
+  .post-nav { gap: 40px; margin-top: 40px; }
 }
 
 /* ===== 相続：対応内容（海外・国内）のカード ===== */
