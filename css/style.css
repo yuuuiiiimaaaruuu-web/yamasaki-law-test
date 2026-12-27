@@ -1301,7 +1301,7 @@ a.tag:hover { background: #f1efe8; }
 .adv-service__ex { margin: 32px 40px 0; padding: 20px 20px 16px; background: #f1efe8; border-radius: 8px; }
 .adv-service__ex-ttl { padding-bottom: 12px; border-bottom: 1px solid #dadada; font-size: 15px;}
 .adv-service__ex-list { margin-top: 14px; }
-.adv-service__ex-list li { position: relative; padding-left: 16px; margin-top: 6px; font-size: 15px; line-height: 2; }
+.adv-service__ex-list li { position: relative; padding-left: 16px; margin-top: 6px; font-size: 14px; line-height: 2; }
 .adv-service__ex-list li::before { content: ""; position: absolute; left: 0; top: .85em; width: 6px; height: 6px; background: var(--c-green); }
 .adv-service__img { margin: 0; }
 .adv-service__img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
