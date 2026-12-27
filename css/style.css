@@ -1084,7 +1084,7 @@ a.tag:hover { background: #f1efe8; }
 }
 
 @media (max-width: 767px) {
-  .page-voice { padding-top: 64px; }
+  .page-voice { padding-top: 72px; }
   .vc { display: block; }
   .vc__side { position: static; height: auto; padding: 24px 0 0; }
   .vc__title { position: static; transform: none; margin-top: 40px; }
@@ -2378,8 +2378,8 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   /* TOP：取扱業務の一覧は、文章を写真の縦中央に */
   .service-row__body { align-self: center; }
 }
-/* お問い合わせ以外のパンくず上の余白をそろえる（ご依頼者の声） */
-@media (min-width: 768px) and (max-width: 1023px) {
+/* ご依頼者の声のパンくず上の余白を、ほかの下層ページとそろえる（タブレット幅 768〜1200px） */
+@media (min-width: 768px) and (max-width: 1200px) {
   .vc__side { padding-top: 4px; }
 }
 /* 強み（768〜1079px）の余白 */
@@ -2455,7 +2455,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 @media (min-width: 1201px) {
   .page-head { padding-top: 8px; }
   .dtl-head { padding-top: 8px; }
-  .vc__side { padding-top: 96px; }
+  .vc__side { padding-top: 88px; }
 }
 
 /* 強みカードのアイコン（画像・2x書き出し） */
