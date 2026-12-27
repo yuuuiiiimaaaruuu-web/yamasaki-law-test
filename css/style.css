@@ -950,7 +950,7 @@ a.tag:hover { background: #f1efe8; }
   word-break: auto-phrase; text-wrap: pretty;
 }
 
-.toc { margin-top: 40px; padding: 40px; background: transparent; border: 1px solid var(--c-line); border-radius: 8px; }
+.toc { margin-top: 32px; padding: 40px; background: transparent; border: 1px solid var(--c-line); border-radius: 8px; }
 .toc[hidden] { display: none; }
 .toc__title {
   padding-bottom: 14px; border-bottom: 1px solid var(--c-line);
@@ -963,32 +963,30 @@ a.tag:hover { background: #f1efe8; }
 @media (hover: hover) { .toc__list a:hover { text-decoration-color: transparent; } }  /* ホバーで下線が消える（緑にはしない） */
 
 /* 本文（CMSのエディタ出力にもそのまま当たるよう、タグに直接指定） */
-.post-body { margin-top: 64px; font-size: 15px; line-height: 2; letter-spacing: .005em; }
-.post-body > * + * { margin-top: 16px; }
+.post-body { font-size: 15px; line-height: 1.8; letter-spacing: .005em; }
+/* 章（h2ごと）と小見出しのまとまり（h3ごと）は、テーマが自動で箱に包む。余白は箱のパディングとgapだけで決める */
+.post-chapter { display: flex; flex-direction: column; gap: 24px; padding: 28px 0; }   /* 章の上下／章タイトル↔小見出しのまとまり */
+.post-sub { display: flex; flex-direction: column; gap: 20px; }                       /* 小見出し↔文章↔リスト */
 .post-body h2 {
-  margin-top: 40px; padding: 10px 20px;
+  padding: 10px 20px;
   background: #f1efe8;
   font-family: var(--ff-serif); font-weight: 400;
   scroll-margin-top: 104px;
 }
-.post-body > h2:first-child { margin-top: 0; }
 .post-body h3 {
   padding-left: 16px; border-left: 4px solid var(--c-green);
   font-family: var(--ff-serif); font-weight: 400;line-height: 1.6;
 }
-.post-body h2 + h3 { margin-top: 24px; }
-.post-body h3 + p { margin-top: 16px; }
 .post-body p { text-align: justify; }  /* 本文は文節改行せず、行末をそろえる */
-.post-body ul, .post-body ol { display: grid; gap: 6px; }
+.post-body ul, .post-body ol { display: grid; gap: 10px; }
 .post-body ul li { position: relative; padding-left: 18px; }
 .post-body ul li::before {
-  content: ""; position: absolute; left: 2px; top: .95em;
+  content: ""; position: absolute; left: 2px; top: .85em;
   width: 5px; height: 5px; background: var(--c-green);
 }
 .post-body ol { counter-reset: num; }
 .post-body ol li { position: relative; padding-left: 28px; counter-increment: num; }
 .post-body ol li::before { content: counter(num) "."; position: absolute; left: 0; font-family: var(--ff-en); color: var(--c-green); }
-.post-body figure { margin-top: 24px; margin-bottom: 24px; }
 .post-body figure img { width: 100%; }
 .post-body figcaption { margin-top: 10px; font-size: 13px; color: var(--c-gray); }
 .post-body a { color: var(--c-green); text-decoration: underline; text-underline-offset: 3px; }
@@ -1017,13 +1015,12 @@ a.tag:hover { background: #f1efe8; }
   .pager { margin-top: 48px; }
 
   .post { padding: 48px var(--gutter) 96px; }
-  .post-body { margin-top: 48px; font-size: 14px; line-height: 2; }
-  .post-body > * + * { margin-top: 24px; }
-  .post-body h2 { margin-top: 56px; padding: 12px 16px;scroll-margin-top: 80px; }
-  .post-body h2 + h3 { margin-top: 32px; }
+  .post-body { font-size: 14px; }
+  .post-chapter { gap: 16px; padding: 20px 0; }
+  .post-sub { gap: 12px; }
+  .post-body ul, .post-body ol { gap: 2px; }
+  .post-body h2 { padding: 12px 16px;scroll-margin-top: 80px; }
   .post-body h3 {padding-left: 12px; }
-  .post-body h3 + p { margin-top: 16px; }
-  .post-body figure { margin-block: 32px; }
   .post-nav { grid-template-columns: 1fr 1fr; margin-top: 104px; }
   .post-nav__back { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: 100%; max-width: 240px; padding: 12px 52px; }
 }
@@ -1656,7 +1653,7 @@ a.tag:hover { background: #f1efe8; }
 .toc__list li { align-items: flex-start; }
 .toc__num { line-height: 2; }
 @media (max-width: 767px) {
-  .toc { margin-top: 32px; padding: 16px 24px 26px; }
+  .toc { margin-top: 24px; padding: 16px 24px 26px; }
   .toc__title { padding-bottom: 10px; }
   .toc__list { gap: 12px; margin-top: 16px; }
 }
@@ -2055,8 +2052,8 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   /* 取扱業務の個別ページ */
   .dtl-lead { padding: 64px 0 80px; }
   /* 見出しまわり（全下層ページ） */
-  .dtl-head, .page-head { padding-top: 10px; }
-  .vc__side { padding-top: 10px; }
+  .dtl-head, .page-head { padding-top: 4px; }
+  .vc__side { padding-top: 4px; }
   .breadcrumb ol {gap: 0 12px; }
   .dtl-head__en {margin-top: 4px; }
 }
@@ -2453,9 +2450,9 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 
 /* PC：下層ページ見出し上余白を8pxに統一（ご利用者の声のパンくずも同じ位置に） */
 @media (min-width: 1201px) {
-  .page-head { padding-top: 8px; }
-  .dtl-head { padding-top: 8px; }
-  .vc__side { padding-top: 88px; }
+  .page-head { padding-top: 4px; }
+  .dtl-head { padding-top: 4px; }
+  .vc__side { padding-top: 84px; }
 }
 
 /* 強みカードのアイコン（画像・2x書き出し） */
