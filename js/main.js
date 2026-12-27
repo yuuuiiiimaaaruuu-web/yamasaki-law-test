@@ -189,6 +189,9 @@
   const opt = document.querySelector(`.col-sel option[data-cat="${cat}"]`);
   if (opt && cat !== 'all') opt.selected = true;
   if (cat === 'all') return;
+  // 一覧の上に、選んだカテゴリー名を見出しとして出す
+  const ttl = document.querySelector('.col-archive__ttl');
+  if (ttl && opt) { ttl.textContent = opt.textContent; ttl.hidden = false; }
   let shown = 0;
   list.querySelectorAll('.col-item').forEach((li) => {
     const hit = li.dataset.cat === cat;
