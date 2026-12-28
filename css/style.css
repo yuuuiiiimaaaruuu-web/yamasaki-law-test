@@ -1068,6 +1068,20 @@ a.tag:hover { background: #f1efe8; }
 }
 .post-nav__back:hover { background: #0b4239; }
 .post-nav__label { white-space: nowrap; }
+/* 執筆者（記事の最後、一覧に戻るボタンの前） */
+.post-author {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr);
+  margin-top: 40px; padding: 56px 64px;
+  background: #f1efe8; border-radius: 8px;
+}
+.post-author__label { font-size: 14px; line-height: 1.6; letter-spacing: .04em; }
+.post-author__name { font-size: 17px; line-height: 1.6; letter-spacing: .04em; }
+.post-author__role { margin-top: 12px; font-size: 14px; line-height: 1.6; letter-spacing: .04em; }
+.post-author__bio { margin-top: 32px; font-size: 14px; line-height: 2; letter-spacing: .02em; text-align: justify; }
+@media (max-width: 767px) {
+  .post-author { grid-template-columns: minmax(0, 1fr); row-gap: 16px; margin-top: 24px; padding: 32px 24px; }
+  .post-author__bio { margin-top: 24px; }
+}
 /* 関連する記事：TOPのコラムと同じ一覧。見出しは上、幅は記事本文と同じ800px */
 .column.related { padding-top: 0; }  /* TOPのコラムの上の余白（タブレット120px・PC130px）は付けない */
 .related .column__inner { display: block; max-width: calc(800px + var(--gutter) * 2); }
