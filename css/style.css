@@ -2479,17 +2479,14 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
     text-shadow: 0 0 0 var(--rc), 0 1.6em 0 var(--rc);
   }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 881px) {
+/* ヘッダーのメニュー：ホバーで文字がグレーになるだけ（回転の動きはなし） */
+@media (hover: hover) and (pointer: fine) and (min-width: 881px) {
   .gnav__list > li:not(.gnav__contact):not(.gnav__sub) > a {
-    display: block; overflow: hidden; line-height: 1.6;  /* block：リンクの下にすき間が出ないように */
-    color: transparent;
-    text-shadow: 0 -1.6em 0 var(--rc), 0 0 0 var(--rc);
-    transition: text-shadow .3s;
+    display: block; line-height: 1.6;  /* block：リンクの下にすき間が出ないように */
+    transition: color .3s;
   }
-  .gnav__list > li:not(.gnav__contact):not(.gnav__sub) > a:hover {
-    opacity: 1;
-    text-shadow: 0 0 0 var(--rc), 0 1.6em 0 var(--rc);
-  }
+  .header .gnav__list > li:not(.gnav__contact):not(.gnav__sub) > a:hover { opacity: 1; color: rgba(255, 255, 255, .55); }  /* 白文字のとき */
+  .header.is-scrolled .gnav__list > li:not(.gnav__contact):not(.gnav__sub) > a:hover { color: #9a9893; }                 /* 黒文字のとき */
 }
 
 /* ===== PC（1201px以上）の文字サイズ整理：タブレット（768px）の値にそろえる ===== */
