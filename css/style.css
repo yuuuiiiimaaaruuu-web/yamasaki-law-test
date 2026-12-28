@@ -1515,9 +1515,9 @@ a.tag:hover { background: #f1efe8; }
   .gnav__list .gnav__svc { border-bottom: 0; }
   .gnav__list .gnav__svc a { padding-bottom: 8px; }
   .gnav__sub { display: block; }
-  .gnav__sub > ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; padding: 0 10px 8px; }
+  .gnav__sub > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; padding: 0 10px 8px; }  /* 長い項目があっても2列を同じ幅に */
   .gnav__sub li { border-bottom: 1px dashed rgba(255,255,255,.35); }
-  .gnav__list .gnav__sub a { padding: 22px 0;color: rgba(255,255,255,.82); }
+  .gnav__list .gnav__sub a { padding: 22px 0;color: rgba(255,255,255,.82); white-space: normal; }  /* 長い項目は折り返す */
   .gnav__copy { display: block; margin-top: auto; padding-top: 48px; text-align: center; font-family: var(--ff-en);letter-spacing: .04em; color: rgba(255,255,255,.4); }
 }
 
