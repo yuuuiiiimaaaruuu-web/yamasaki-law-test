@@ -49,6 +49,8 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   padding-inline: var(--gutter);
 }
 .sp-only { display: none; }
+.tab-sp-only { display: none; }  /* タブレットとスマホ（1200px以下）だけの改行 */
+@media (max-width: 1200px) { .tab-sp-only { display: inline; } }
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -159,6 +161,11 @@ a:hover .link-arrow__txt,
   font-family: var(--ff-en); font-size: 15px; line-height: 1.75;text-align: right;
 }
 .hero__title { line-height: 0; margin-bottom: 32px; }
+.hero__kw {  /* 見出し（H1）に入れる語。画像の上に文字で出す */
+  display: block; margin-bottom: 16px;
+  font-family: var(--ff-serif); font-weight: 400; font-size: 16px; line-height: 1.6; letter-spacing: .08em;
+  color: var(--c-white); text-shadow: 0 0 12px rgba(0, 0, 0, .3);
+}
 .hero__title img {  /* タイトルはSVG（白）＋ドロップシャドウ */
   display: block; width: clamp(250px, calc(5.47vw + 210px), 290px); height: auto;  /* 画面幅に応じて可変（768px=252px／1280px=280px／上限290px） */
   filter: drop-shadow(0 2px 12px rgba(0,0,0,.28));
@@ -460,6 +467,7 @@ a:hover .link-arrow__txt,
   .hero__en { position: static; text-align: left;line-height: 1.75; margin-bottom: 8px; }
   .hero__title { margin-bottom: 24px; }
   .hero__title img { width: clamp(200px, 66vw, 280px); }  /* スマホも画面幅に応じて可変 */
+  .hero__kw { margin-bottom: 12px; font-size: 14px; }
   .hero__tags { gap: 8px; flex-wrap: wrap; }
   .hero__tags a { min-width: 0; font-size: 15px; padding: 7px 14px; }
   .hero__overlay {
@@ -853,6 +861,7 @@ a:hover .link-arrow__txt,
 }
 .help-card__body { flex: 1; min-width: 0; }
 .help-card__head { padding-left: 36px; border-left: 4px solid var(--c-green); }
+.dtl-ttl__sub { font-size: .7em; letter-spacing: .02em; }  /* 見出しのかっこ書き（顧問料など）は小さく */
 .help-card__title { font-family: var(--ff-serif); font-weight: 400; font-size: 24px;letter-spacing: .04em; }
 .help-card__text { font-size: 15px; line-height: 2; padding-left: 40px; margin-top: 24px; }
 .help-card__img { flex: none; width: 216px; overflow: hidden; background: #ddd; }
