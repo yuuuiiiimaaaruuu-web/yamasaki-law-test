@@ -238,14 +238,19 @@
   mq.addEventListener('change', apply);
 })();
 
-/* PCの「取扱業務」の一覧：「取扱業務」の真下の中央に出すため、その位置をヘッダーに渡す */
+/* PCの「取扱業務」「顧問弁護士」の一覧：それぞれの文字の真下の中央に出すため、位置を一覧に渡す */
 (() => {
-  const svc = document.querySelector('.gnav__svc');
+  const svcs = [...document.querySelectorAll('.gnav__svc')];
   const header = document.querySelector('.header');
-  if (!svc || !header) return;
+  if (!svcs.length || !header) return;
   const set = () => {
-    const r = svc.getBoundingClientRect();
-    header.style.setProperty('--svc-x', Math.round(r.left + r.width / 2 - header.getBoundingClientRect().left) + 'px');
+    const left = header.getBoundingClientRect().left;
+    svcs.forEach((svc) => {
+      const sub = svc.nextElementSibling;
+      if (!sub || !sub.classList.contains('gnav__sub')) return;
+      const r = svc.getBoundingClientRect();
+      sub.style.setProperty('--svc-x', Math.round(r.left + r.width / 2 - left) + 'px');
+    });
   };
   set();
   window.addEventListener('resize', set);
