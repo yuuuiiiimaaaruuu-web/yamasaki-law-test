@@ -1744,7 +1744,7 @@ a.tag:hover { background: #f1efe8; }
 .toc__list li { align-items: flex-start; }
 .toc__num { line-height: 2; }
 @media (max-width: 767px) {
-  .toc { margin-top: 24px; padding: 16px 24px 26px; }
+  .toc { margin-top: 24px; padding: 16px 24px 24px; }
   .toc__title { padding-bottom: 10px; }
   .toc__list { gap: 12px; margin-top: 16px; }
 }
