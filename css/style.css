@@ -964,7 +964,7 @@ a.tag:hover { background: #f1efe8; }
 .col-item { border-bottom: 1px solid var(--c-line); }
 .col-item[hidden] { display: none; }
 .col-item a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; padding: 32px 16px 34px; transition: background-color .3s; }
-.col-item a:hover { background: #f1f0ec; }
+.col-item a:hover { background: #f1efe8; }  /* カテゴリーの背景と同じ色 */
 .col-item__meta, .col-item__title { grid-column: 1; }
 .col-item .arrow { grid-column: 2; grid-row: 1 / span 2; }
 .col-item__meta { display: flex; align-items: center; gap: 22px; font-size: 13px; letter-spacing: .02em; }
