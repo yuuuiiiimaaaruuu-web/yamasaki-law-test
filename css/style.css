@@ -2090,7 +2090,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 /* ===== 強み ===== */
 /* 横並びの幅（1080px以上）：右の一覧の高さを、左の写真の高さにそろえる */
 @media (min-width: 1080px) {
-  .strength { --st-h: clamp(520px, calc(100svh - 358px), 600px); }
+  .strength { --st-h: clamp(460px, calc(100svh - 358px), 600px); }  /* 画面の高さが低いときは、写真を460pxまで小さくして一覧を収める */
   .strength__photos { height: var(--st-h); }
   .strength__list { display: flex; flex-direction: column; min-height: var(--st-h); }
   .strength-item { flex: 1 1 auto; display: flex; flex-direction: column; }
@@ -2214,7 +2214,7 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .strength__photos { height: clamp(120px, calc(100svh - 660px), 600px); }
 }
 @media (min-width: 1080px) and (max-width: 1200px) {
-  .strength { --st-h: clamp(520px, calc(100svh - 358px), 600px); }
+  .strength { --st-h: clamp(460px, calc(100svh - 358px), 600px); }
 }
 /* 経歴ボックス（SP・タブレット） */
 @media (max-width: 1200px) {
