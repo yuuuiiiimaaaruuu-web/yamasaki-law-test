@@ -864,7 +864,8 @@ a:hover .link-arrow__txt,
 .dtl-ttl__sub { font-size: .7em; letter-spacing: .02em; }  /* 見出しのかっこ書き（顧問料など）は小さく */
 .help-card__title { font-family: var(--ff-serif); font-weight: 400; font-size: 24px;letter-spacing: .04em; }
 .help-card__text { font-size: 15px; line-height: 2; padding-left: 40px; margin-top: 24px; }
-.help-card__img { flex: none; width: 216px; overflow: hidden; background: #ddd; }
+.page-detail .help-card__text { word-break: normal; text-wrap: pretty; }  /* 文節改行をやめて行いっぱいに流す（最後の行に1文字だけ残るのは防ぐ） */
+.help-card__img { flex: none; align-self: flex-start; width: 216px; overflow: hidden; background: #ddd; }  /* 写真は文章の高さに伸ばさない */
 .help-card__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .dtl-help__note { font-size: 13px; text-align: left; margin-top: 24px; }
 
@@ -1663,7 +1664,7 @@ a.tag:hover { background: #f1efe8; }
   /* 本文は文節改行をやめて行いっぱいに流す */
   .page-detail p, .page-detail li { word-break: normal; text-wrap: wrap; }
   
-  .help-card__img { width: auto; margin-inline: 24px; }
+  .help-card__img { align-self: stretch; width: auto; margin-inline: 24px; }
 }
 
 /* 下層共通 SP：行間・間隔 */
@@ -2455,9 +2456,6 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
   .sv-detail { padding-top: 120px; }
   .dtl-strength__list { gap: 24px; margin-top: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dtl-help__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  /* 対応できること：写真をカードの高さいっぱいに */
-  .help-card__img { align-self: stretch; }
-  .help-card__img img { height: 100%; aspect-ratio: auto; }
   /* お問い合わせ：ご相談内容は3列 */
   .radios { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; padding-top: 4px; }
   /* TOP：取扱業務の一覧は、文章を写真の縦中央に */
