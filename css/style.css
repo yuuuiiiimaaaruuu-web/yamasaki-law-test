@@ -816,10 +816,11 @@ a:hover .link-arrow__txt,
 /* =========================================================
    下層ページ：業務詳細（国際取引 ほか）
    ========================================================= */
-/* 日本語の改行：文節で改行（Chrome 119+）／最終行に1〜2文字だけ残るのを抑える */
-.page-detail h1, .page-detail h2, .page-detail h3, .page-detail p, .page-detail li {
+/* 日本語の改行：見出しは文節で改行（Chrome 119+）。本文は行いっぱいに流す。どちらも最終行に1〜2文字だけ残るのを抑える */
+.page-detail h1, .page-detail h2, .page-detail h3 {
   word-break: auto-phrase; text-wrap: pretty;
 }
+.page-detail p, .page-detail li { word-break: normal; text-wrap: pretty; }
 /* 見出しは句読点・かなを詰める */
 .dtl-head__title, .dtl-lead__catch, .dtl-ttl__ja, .help-card__title, .st-card__title { font-feature-settings: "palt"; }
 
