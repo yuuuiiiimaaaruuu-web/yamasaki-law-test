@@ -1091,6 +1091,8 @@ a.tag:hover { background: #f1efe8; }
   background: #f1efe8; border-radius: 8px;
 }
 .post-author__label { font-size: 14px; line-height: 1.6; letter-spacing: .04em; }
+.post-author__photo { width: 88px; margin-top: 16px; }  /* 執筆者の写真（事務所案内と同じ写真） */
+.post-author__photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
 .post-author__name { font-size: 17px; line-height: 1.6; letter-spacing: .04em; }
 .post-author__role { margin-top: 8px; font-size: 14px; line-height: 1.6; letter-spacing: .04em; }
 .post-author__bio { margin-top: 24px; font-size: 14px; line-height: 2; letter-spacing: .02em; text-align: justify; }
@@ -1099,6 +1101,7 @@ a.tag:hover { background: #f1efe8; }
 .post-author__more .link-arrow__txt { font-size: 15px; }  /* 全幅で15px */
 @media (max-width: 767px) {
   .post-author { grid-template-columns: minmax(0, 1fr); row-gap: 20px; margin-top: 24px; padding: 36px 24px; }
+  .post-author__photo { width: 80px; margin-top: 12px; }
 }
 /* 関連する記事：TOPのコラムと同じ一覧。見出しは上、幅は記事本文と同じ800px */
 .column.related { padding-top: 0; }  /* TOPのコラムの上の余白（タブレット120px・PC130px）は付けない */
