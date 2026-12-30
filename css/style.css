@@ -1086,8 +1086,8 @@ a.tag:hover { background: #f1efe8; }
 .post-nav__label { white-space: nowrap; }
 /* 執筆者（記事の最後、一覧に戻るボタンの前） */
 .post-author {
-  display: grid; grid-template-columns: 160px minmax(0, 1fr); column-gap: 48px;
-  margin-top: 40px; padding: 56px 64px 48px;
+  display: grid; grid-template-columns: 184px minmax(0, 1fr); column-gap: 48px;  /* 写真の幅184px：経歴までの高さ（約248px）とでおよそ3:4 */
+  margin-top: 40px; padding: 56px 48px 48px;
   background: #f1efe8; border-radius: 8px;
 }
 .post-author__label { font-size: 14px; line-height: 1.6; letter-spacing: .04em; }
