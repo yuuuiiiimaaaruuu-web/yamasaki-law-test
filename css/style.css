@@ -117,6 +117,7 @@ a:hover .link-arrow__txt,
 .gnav__list { display: flex; align-items: center; gap: 24px; }
 .gnav__list a { display: block; font-size: 14px; font-weight: 350; letter-spacing: .05em; transition: opacity .3s; }  /* block：リンクの下に行の高さ分のすき間が出ないように */
 .gnav__list a:hover { opacity: .7; }
+.gnav__area { font-size: 12px; letter-spacing: .05em; line-height: 1; padding: 6px 10px; border: 1px solid currentColor; border-radius: 2px; }  /* お問い合わせの横の「全国対応」 */
 .gnav__contact a {
   display: inline-block; min-width: 140px; text-align: center;
   padding: 4px 20px;
@@ -396,6 +397,7 @@ a:hover .link-arrow__txt,
 .footer__logo .logo { width: clamp(255px, 23.68vw, 341px); }  /* 画面幅に応じて可変 */
 .footer__name { margin-top: 36px; font-size: 15px; line-height: 1.6;}
 .footer__address { margin-top: 12px; font-size: 13px; line-height: 1.6;}
+.footer__tel { margin-top: 4px; font-size: 13px; line-height: 1.6; }
 .footer__nav { grid-area: nav; display: flex; gap: 0;}  /* 画面幅に応じて可変 */
 .footer__col { width: 234px; }
 .footer__col:last-child { width: auto; }
@@ -744,6 +746,8 @@ a:hover .link-arrow__txt,
 .ab-outline-table dt { font-weight: 500; border-bottom: 1px solid var(--c-line); }
 .ab-outline-table dd { border-bottom: 1px solid var(--c-line); }
 .ab-outline-table__row:first-child dt, .ab-outline-table__row:first-child dd { padding-top: 0; }
+.ab-outline-table__map { margin-top: 16px; }
+.ab-outline-table__map iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 4px; }
 
 .page-about .contact-sec { padding: 0; }
 .contact-sec > .container { max-width: none; padding-inline: 0; }  /* 全幅の帯 */
@@ -868,6 +872,7 @@ a:hover .link-arrow__txt,
 .page-detail .help-card__text { word-break: normal; text-wrap: pretty; }  /* 文節改行をやめて行いっぱいに流す（最後の行に1文字だけ残るのは防ぐ） */
 .help-card__img { flex: none; align-self: flex-start; width: 216px; overflow: hidden; background: #ddd; }  /* 写真は文章の高さに伸ばさない */
 .help-card__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.help-card__img--top img { object-position: center top; }  /* 横長に切るとき、頭が切れないよう上をそろえる */
 .dtl-help__note { font-size: 13px; text-align: left; margin-top: 24px; }
 
 /* ----- 3つの強み ----- */
@@ -1506,7 +1511,8 @@ a.tag:hover { background: #f1efe8; }
     content: ""; position: absolute; right: 10px; top: 50%; width: 20px; height: 20px; margin-top: -10px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M0 4h13M9.5.5 13 4 9.5 7.5' fill='none' stroke='white' stroke-opacity='.85' stroke-width='1'/%3E%3C/svg%3E") no-repeat center / 14px 8px;
   }
-  .gnav__list .gnav__contact { order: -1; border: 0; margin: 0 0 24px; }
+  .gnav__list .gnav__contact { order: -2; border: 0; margin: 0 0 24px; }
+  .gnav__list .gnav__area { order: -1; align-self: center; margin: -8px 0 24px; border: 1px solid rgba(255,255,255,.6); }
   .is-menu-open .header .gnav__contact a, .gnav .gnav__contact a {
     position: relative; padding: 20px 16px; text-align: center;
     background: #fff; color: var(--c-text); border-radius: 2px;
