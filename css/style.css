@@ -1212,7 +1212,7 @@ a.tag:hover { background: #f1efe8; }
 .inh-anchors__icon { position: relative; flex: none; width: 24px; height: 24px; overflow: hidden; }
 .inh-anchors__icon::before {
   content: ""; position: absolute; inset: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M4 0v13M.5 9.5 4 13l3.5-3.5' fill='none' stroke='%23444' stroke-width='1'/%3E%3C/svg%3E") no-repeat center / 7px 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23444'/%3E%3C/svg%3E") no-repeat center / 9px 5px;  /* ▾ */
 }
 .inh-anchors a:hover .inh-anchors__icon::before { animation: arrowFlowDown .5s cubic-bezier(.5,0,.3,1); }
 
