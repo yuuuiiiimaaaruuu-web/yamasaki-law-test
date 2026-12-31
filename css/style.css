@@ -2656,7 +2656,7 @@ img.st-card__icon { display: block; width: 60px; height: 60px; background: none;
     grid-column: 2; grid-row: 2; align-self: start;
     display: grid; grid-template-columns: 72px minmax(0, 1fr); row-gap: 0;
     margin-top: 48px; padding: 40px 32px 40px 40px;
-    background: #f2f1ef; border: 1px solid #dad9d7; border-radius: 4px;
+    background: #f1efe8; border: 0; border-radius: 8px;  /* SPと同じ：枠線なし・同じ背景色 */
   }
   .ab-career__label { padding-bottom: 0; border-bottom: 0; font-size: 15px; line-height: 1.6; }
   .ab-career__row { grid-template-columns: 60px minmax(0, 1fr); }
