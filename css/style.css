@@ -397,7 +397,6 @@ a:hover .link-arrow__txt,
 .footer__logo .logo { width: clamp(255px, 23.68vw, 341px); }  /* 画面幅に応じて可変 */
 .footer__name { margin-top: 36px; font-size: 15px; line-height: 1.6;}
 .footer__address { margin-top: 12px; font-size: 13px; line-height: 1.6;}
-.footer__tel { margin-top: 4px; font-size: 13px; line-height: 1.6; }
 .footer__nav { grid-area: nav; display: flex; gap: 0;}  /* 画面幅に応じて可変 */
 .footer__col { width: 234px; }
 .footer__col:last-child { width: auto; }
