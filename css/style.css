@@ -1620,8 +1620,7 @@ a.tag:hover { background: #f1efe8; }
   .ab-outline-table dt, .ab-outline-table dd { margin: 0;line-height: 2; letter-spacing: .005em; }
   .ab-outline-table dt { padding: 16px 0 8px; border-bottom: 0; line-height: 1.6;color: var(--c-gray); }
   .ab-outline-table dd { padding: 0 0 16px; }
-  .ab-outline-table__map { margin-inline: calc(50% - 50vw); }  /* 地図は画面の端から端まで、4:3 */
-  .ab-outline-table__map iframe { aspect-ratio: 4 / 3; border-radius: 0; }
+  .ab-outline-table__map iframe { aspect-ratio: 4 / 3; }  /* 地図はセクションの幅いっぱい、4:3 */
 }
 
 /* ===== 事務所案内 SP：区切り写真はPCと同じ配置で縮小、あいさつ写真は中央 ===== */
