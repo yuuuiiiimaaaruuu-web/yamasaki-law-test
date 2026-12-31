@@ -747,7 +747,7 @@ a:hover .link-arrow__txt,
 .ab-outline-table dd { border-bottom: 1px solid var(--c-line); }
 .ab-outline-table__row:first-child dt, .ab-outline-table__row:first-child dd { padding-top: 0; }
 .ab-outline-table__map { margin-top: 16px; }
-.ab-outline-table__map iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 4px; }
+.ab-outline-table__map iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 4px; }  /* 埋め込みコードの高さ450の指定より、比率を優先 */
 
 .page-about .contact-sec { padding: 0; }
 .contact-sec > .container { max-width: none; padding-inline: 0; }  /* 全幅の帯 */
