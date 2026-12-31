@@ -1610,14 +1610,18 @@ a.tag:hover { background: #f1efe8; }
 @media (max-width: 767px) {
   .ab-anchors a { gap: 8px; }
   /* 弁護士紹介：名前はSPでは写真の下、#444・中央 */
+  .ab-profile__name { margin-top: 2px; line-height: 1.4; }
+  .ab-profile__en { margin-top: 6px; line-height: 1.4; }
   /* 経歴 */
   .ab-career__row { grid-template-columns: 72px minmax(0, 1fr); font-size: 13px; }
-  .ab-career__row + .ab-career__row { margin-top: 6px; }
-  .ab-career__row dd span + span { margin-top: 6px; }
+  .ab-career__row + .ab-career__row { margin-top: 0; }
+  .ab-career__row dd span + span { margin-top: 0; }
   /* 事務所概要 */
   .ab-outline-table dt, .ab-outline-table dd { margin: 0;line-height: 2; letter-spacing: .005em; }
   .ab-outline-table dt { padding: 16px 0 8px; border-bottom: 0; line-height: 1.6;color: var(--c-gray); }
   .ab-outline-table dd { padding: 0 0 16px; }
+  .ab-outline-table__map { margin-inline: calc(50% - 50vw); }  /* 地図は画面の端から端まで、4:3 */
+  .ab-outline-table__map iframe { aspect-ratio: 4 / 3; border-radius: 0; }
 }
 
 /* ===== 事務所案内 SP：区切り写真はPCと同じ配置で縮小、あいさつ写真は中央 ===== */
@@ -1883,6 +1887,7 @@ a.tag:hover { background: #f1efe8; }
 /* セクション見出し（日本語・明朝）の文字間をFVのコピーに合わせて統一（全幅） */
 
 .ab-profile figcaption { margin-top: 12px; }
+@media (max-width: 767px) { .ab-profile figcaption { margin-top: 16px; } }
 
 /* 事務所案内：セクションの縦の余白（768px以上は40px／SPは32px、事務所概要のみ24px） */
 .ab-split:not(.ab-greeting__body) { row-gap: 40px; }
@@ -2229,6 +2234,9 @@ a:hover .arrow::before, .link-arrow:hover .arrow::before { background-color: #ff
 /* 経歴ボックス（SP・タブレット） */
 @media (max-width: 1200px) {
   .ab-career { margin-top: 48px; padding: 24px 32px 32px; grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+}
+@media (max-width: 767px) {
+  .ab-career { padding: 28px 32px 32px; }
 }
 
 /* 業務ページの見出し写真（タブレット）：幅は45%、比率は3:2 */
